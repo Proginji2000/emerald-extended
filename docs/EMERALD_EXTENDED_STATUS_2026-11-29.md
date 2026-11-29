@@ -23,3 +23,9 @@ La cause du « erreur de sauvegarde » est le propriétaire étranger du `.sav` 
 ## NEXT ACTION
 1. Propriétaire : livrer toolchain + ROM (ou compiler lui-même `preflight_fr.sh --build`), puis recette sur Thor avec `debug.txt`.
 2. Lot 2/3 : audit Porymap, Poryscript, PKHeX.Core, pokeemerald-expansion, contrats d'ID et pilote Acte II (documents, sans production).
+
+## Mise à jour (23h, 29/11/2026)
+- Ressources historiques importées et vérifiées (SHA-256) dans p21-ubuntu ; copie intermédiaire supprimée.
+- Préflight PASS ; APK Dev FR compilé depuis `bb0c2a6c` : 6a6d10d4…6b16, signé v3 avec la clé historique (même certificat que l'APK installé). Dépendances ajoutées dans p21-ubuntu : libpng-dev, liens `/opt/devkitpro/devkitARM/bin` vers les outils ARM Ubuntu, Python 3.13 (uv via pip, `build/venv`).
+- Recette physique : `docs/operator/THOR_RECETTE_LOT.md` (non exécutée).
+- GitHub : voir `docs/operator/BROKER_PUBLIC_FORK.md`.
