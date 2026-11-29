@@ -33,3 +33,18 @@ Date : 2026-11-29. Périmètre : lecture du dépôt et recherche publique sans i
 3. Produire cartes, événements, scripts, textes FR, dresseurs et rencontres dans une représentation source reproductible ; convertir vers la décompilation épinglée. Générer données 2D/audio et voxel ; comparer les sorties, inspecter collisions, warps et rendus, y compris coutures. Ce dépôt ne dispose pas encore du convertisseur du manifeste vers le jeu.
 4. Reconstruire et contrôler les bundles et leurs relocalisations, l'ABI, les recettes FR et CRC, puis tester Android et 3DS ; comparer le comportement avant/après. Un passage isolé de `ee_validate.py` ne constitue pas une qualification de build.
 5. Sur copies de sauvegardes appartenant au joueur, qualifier sauvegarde/reprise, interruption, export vanilla depuis une position sûre, reprise, retour arrière et absence/corruption de sidecar ; comparer checksums, équipe, inventaire, flags, RTC et éviter duplication. Vérifier légalité Gen III et PKHeX sur cas positifs et négatifs, puis tests réels requis par `docs/EMERALD_EXTENDED_COMPATIBILITY.md`. Aucun de ces tests n'a été effectué ici.
+
+## Mesures réseau du 29/11/2026 (API GitHub depuis WSL ; champ `license` détecté par GitHub, à confirmer par lecture du fichier LICENSE avant tout réemploi)
+| Dépôt | Licence détectée | Dernière release |
+| --- | --- | --- |
+| huderlem/porymap | LGPL-3.0 | 6.3.1 |
+| huderlem/poryscript | MIT | 3.6.1 |
+| pret/pokeemerald | aucune détectée | aucune |
+| rh-hideout/pokeemerald-expansion | aucune détectée | expansion/1.17.2 |
+| mgba-emu/mgba | MPL-2.0 | 0.10.5 |
+| kwsch/PKHeX | NOASSERTION (multi-fichiers) | 26.10.18 |
+| mapeditor/tiled | NOASSERTION (multi-licences) | v1.12.2 |
+| LibreSprite/LibreSprite | GPL-2.0 | v1.3 |
+| aseprite/aseprite | aucune détectée (licence propriétaire/EULA) | v1.3.18.6 |
+
+« aucune détectée » et « NOASSERTION » signifient NOT MEASURED, jamais « libre ». Outils utilisés hors moteur (éditeurs, génération de données) : pas de redistribution dans l'APK ; tout code ou donnée issu de pokeemerald reste à qualifier avant publication.
