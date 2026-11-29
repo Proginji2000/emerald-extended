@@ -19,6 +19,7 @@
 #include "3ds_assets.h"
 #include "3ds_platform.h"
 #include "../../include/constants/global.h"
+#include "3ds_save_reclaim.h"
 #include "3ds_audio.h"
 #include "gba/flash_internal.h"
 #include "characters.h"
@@ -526,7 +527,19 @@ void Port_SaveInit(void)
         FILE *writable = fopen(path, "r+b");
 
         if (writable == NULL)
-            CtrLog_Write(CTR_LOG_ERROR, "save loaded but not writable: %s (errno=%d)", path, errno);
+        {
+            int err = errno;
+
+            CtrLog_Write(CTR_LOG_ERROR, "save loaded but not writable: %s (errno=%d)", path, err);
+            if (err == EACCES || err == EPERM)
+            {
+                if (CtrSave_ReclaimForeign(path, CTR_DATA_DIR "emerald3ds.sav.tmp",
+                                           CTR_DATA_DIR "emerald3ds.sav.foreign-owner"))
+                    CtrLog_Write(CTR_LOG_FS, "save re-owned: original kept as emerald3ds.sav.foreign-owner");
+                else
+                    CtrLog_Write(CTR_LOG_ERROR, "save could not be re-owned (errno=%d)", errno);
+            }
+        }
         else
             fclose(writable);
     }

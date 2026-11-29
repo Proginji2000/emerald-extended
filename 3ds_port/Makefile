@@ -309,7 +309,7 @@ build/input_test.exe: tests/input_test.c src/3ds_input_decode.c include/3ds_inpu
 
 verify: verify-video
 verify: verify-daynight
-verify: verify-clock-store
+verify: verify-clock-store verify-save-reclaim
 verify: verify-nuzlocke
 verify: verify-night-windows
 verify: verify-night-lamps
@@ -389,6 +389,14 @@ verify-night-windows:
 verify-daynight: build/daynight_test.exe
 	./build/daynight_test.exe
 	"$(PYTHON)" tests/clock_sync_settings_test.py --cc "$(HOSTCC)"
+
+.PHONY: verify-save-reclaim
+verify-save-reclaim: build/save_reclaim_test$(EXESUFFIX)
+	./build/save_reclaim_test$(EXESUFFIX)
+
+build/save_reclaim_test$(EXESUFFIX): tests/save_reclaim_test.c include/3ds_save_reclaim.h
+	@mkdir -p build
+	$(HOSTCC) -std=c99 -O2 -Wall -Wextra -Werror -Iinclude tests/save_reclaim_test.c -o $@
 
 .PHONY: verify-clock-store
 verify-clock-store: build/clock_store_test$(EXESUFFIX)
