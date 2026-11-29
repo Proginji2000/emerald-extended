@@ -4,7 +4,10 @@
 # Rien n'est envoyé sur GitHub. Aucune ressource d'origine n'est modifiée ni supprimée.
 set -euo pipefail
 FR_SHA1=ca666651374d89ca439007bed54d839eb7bd14d0
-OUT=/mnt/c/P21Workspace/import/emerald-dev-private
+# Dossier du profil de Quentin (C:\Users\Quentin\P21Export\emerald) : lecture accordée au seul compte p21-exec,
+# comme operator/Export-RustifiedWindows.ps1. C:\P21Workspace\import n'est pas inscriptible par un compte non administrateur.
+WINPROFILE="$(wslpath "$(cmd.exe /c 'echo %USERPROFILE%' 2>/dev/null | tr -d '\r')")"
+OUT="$WINPROFILE/P21Export/emerald"
 REPO="$HOME/emerald-android-dev"
 mkdir -p "$OUT"
 ROM=""
@@ -19,6 +22,7 @@ cp -n "$REPO/build/android-dev/emerald-android-dev.apk" "$OUT/emerald-android-de
 git -C "$REPO" bundle create "$OUT/emerald-android-dev-historic.bundle" --all
 git -C "$REPO" status --short > "$OUT/historic-git-status.txt"
 git -C "$REPO" rev-parse HEAD > "$OUT/historic-head.txt"
-( cd "$OUT" && sha256sum * > SHA256SUMS.txt )
+( cd "$OUT" && sha256sum emerald-fr.gba debug.keystore emerald-android-dev-0.5.0.3.apk emerald-android-dev-historic.bundle historic-head.txt historic-git-status.txt > SHA256SUMS.txt )
+icacls.exe "$(wslpath -w "$OUT")" /grant 'p21-exec:(OI)(CI)R' >/dev/null && echo "lecture accordée à p21-exec (révocation : icacls <dossier> /remove p21-exec)"
 echo "OK : $OUT"; cat "$OUT/SHA256SUMS.txt"
-echo "Ensuite, supprimez ce dossier quand p21-exec l'a importé (ROM et clé privées)."
+echo "Quand p21-exec a importé les fichiers : supprimez $OUT (ROM et clé privées)."
