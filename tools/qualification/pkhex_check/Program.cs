@@ -55,8 +55,7 @@ try
     }
     report.ActiveSlot = active.Index;
     // La sélection propre à PKHeX doit être comparée au calcul ci-dessus lors de la qualification.
-    var sav = SaveUtil.GetVariantSAV(data);
-    if (sav is not SAV3E) throw new InvalidDataException("PKHeX ne reconnaît pas une sauvegarde Émeraude.");
+    if (!SaveUtil.TryGetSaveFile(data, out var sav) || sav is not SAV3E) throw new InvalidDataException("PKHeX ne reconnaît pas une sauvegarde Émeraude.");
     for (int i = 0; i < sav.PartyCount; i++) AddPokemon(sav.GetPartySlotAtIndex(i), "party", null, i);
     for (int box = 0; box < sav.BoxCount; box++)
         for (int i = 0; i < sav.BoxSlotCount; i++) AddPokemon(sav.GetBoxSlotAtIndex(box, i), "box", box, i);
