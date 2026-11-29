@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "registry": {"flags": [1000000], "vars": [1100000], "trainers": [1200000], "texts": [1300000]},
+  "maps": [
+    {"id": "hameau_fictif", "group": 1000, "num": 0},
+    {"id": "route_fictive", "group": 1000, "num": 1},
+    {"id": "grotte_fictive", "group": 1000, "num": 2}
+  ],
+  "acts": {
+    "I": {"start": "hameau_fictif", "safe": ["hameau_fictif"], "goals": ["route_fictive"], "connections": [{"from": "hameau_fictif", "to": "route_fictive"}, {"from": "route_fictive", "to": "hameau_fictif"}]},
+    "II": {"start": "hameau_fictif", "safe": ["hameau_fictif"], "goals": ["grotte_fictive"], "connections": [{"from": "hameau_fictif", "to": "route_fictive"}, {"from": "route_fictive", "to": "hameau_fictif"}, {"from": "route_fictive", "to": "grotte_fictive"}, {"from": "grotte_fictive", "to": "route_fictive"}]},
+    "III": {"start": "hameau_fictif", "safe": ["hameau_fictif"], "goals": ["route_fictive"], "connections": [{"from": "hameau_fictif", "to": "route_fictive"}, {"from": "route_fictive", "to": "hameau_fictif"}]}
+  }
+}
