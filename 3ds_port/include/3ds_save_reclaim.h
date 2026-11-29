@@ -5,34 +5,38 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <string.h>
+#if defined(__ANDROID__)
+#include <unistd.h>
+#endif
 
 /*
  * A save copied into an Android app's external data by a file-transfer tool
- * is owned by another UID (the media provider): the app can read it but never
- * open it for writing, so every save fails. The directory is the app's own, so
- * the file can be replaced by a copy the app owns. The original is never
- * rewritten or deleted: it is renamed to `foreignPath` and kept as it was.
- * Returns true when `path` now holds a byte-identical, writable copy.
- * `scratch` is a temporary name next to `path`, same directory.
+ * can be readable but not writable by the app (observed on the AYN Thor: the
+ * file belongs to another owner). The directory is the app's own, so the save
+ * is replaced by a copy the app owns.
+ *
+ * Order matters: `path` is never absent. The bytes are first copied to
+ * `foreignPath` (a verified backup, never over an existing file) and to
+ * `scratch`; then `scratch` replaces `path` in one rename. A failure or an
+ * interruption at any step leaves `path` as it was, so the next start sees the
+ * same save. Returns true when `path` now holds a byte-identical copy.
  */
-static inline bool CtrSave_ReclaimForeign(const char *path, const char *scratch,
-                                          const char *foreignPath)
+static inline bool CtrSave_CopyFile(const char *from, const char *to, long *sizeOut)
 {
-    FILE *in = NULL, *out = NULL;
+    FILE *in = fopen(from, "rb"), *out;
     char buf[4096];
     size_t n;
-    bool ok = false;
+    long total = 0;
+    bool ok = true;
 
-    in = fopen(path, "rb");
     if (in == NULL)
         return false;
-    out = fopen(scratch, "wb");
+    out = fopen(to, "wb");
     if (out == NULL)
     {
         fclose(in);
         return false;
     }
-    ok = true;
     while ((n = fread(buf, 1, sizeof(buf), in)) > 0)
     {
         if (fwrite(buf, 1, n, out) != n)
@@ -40,34 +44,53 @@ static inline bool CtrSave_ReclaimForeign(const char *path, const char *scratch,
             ok = false;
             break;
         }
+        total += (long)n;
     }
     if (ferror(in))
         ok = false;
     fclose(in);
+    if (fflush(out) != 0)
+        ok = false;
+#if defined(__ANDROID__)
+    if (ok && fsync(fileno(out)) != 0)
+        ok = false;
+#endif
     if (fclose(out) != 0)
         ok = false;
     if (!ok)
+        remove(to);
+    else if (sizeOut != NULL)
+        *sizeOut = total;
+    return ok;
+}
+
+static inline bool CtrSave_ReclaimForeign(const char *path, const char *scratch,
+                                          const char *foreignPath)
+{
+    FILE *probe;
+    long backupSize = 0, copySize = 0;
+
+    /* Any answer but "does not exist" (even an unreadable file) means taken. */
+    probe = fopen(foreignPath, "rb");
+    if (probe != NULL)
     {
-        remove(scratch);
+        fclose(probe);
         return false;
     }
-    /* Never over an earlier set-aside copy. */
-    in = fopen(foreignPath, "rb");
-    if (in != NULL)
-    {
-        fclose(in);
-        remove(scratch);
+    if (errno != ENOENT)
         return false;
-    }
-    if (rename(path, foreignPath) != 0)
+    if (!CtrSave_CopyFile(path, foreignPath, &backupSize))
+        return false;
+    if (!CtrSave_CopyFile(path, scratch, &copySize) || copySize != backupSize)
     {
         remove(scratch);
+        remove(foreignPath);
         return false;
     }
     if (rename(scratch, path) != 0)
     {
-        rename(foreignPath, path);
         remove(scratch);
+        remove(foreignPath);
         return false;
     }
     return true;

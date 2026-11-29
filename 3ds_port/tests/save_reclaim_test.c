@@ -37,7 +37,7 @@ int main(void)
     assert((f = fopen(sav, "r+b")) != NULL);
     assert(fread(back, 1, sizeof back, f) == sizeof back && !memcmp(back, data, sizeof data));
     fclose(f);
-    assert((f = fopen(aside, "rb")) != NULL);   /* original kept untouched */
+    assert((f = fopen(aside, "rb")) != NULL);   /* verified backup kept */
     assert(fread(back, 1, sizeof back, f) == sizeof back && !memcmp(back, data, sizeof data));
     fclose(f);
     assert(access(tmp, F_OK) != 0);
@@ -46,6 +46,26 @@ int main(void)
     chmod(sav, 0444);
     assert(!CtrSave_ReclaimForeign(sav, tmp, aside));
     assert(access(tmp, F_OK) != 0);
+
+    /* an unreadable earlier set-aside copy is still "taken" */
+    chmod(sav, 0444);
+    chmod(aside, 0000);
+    if (geteuid() != 0)
+    {
+        assert(!CtrSave_ReclaimForeign(sav, tmp, aside));
+        assert(access(tmp, F_OK) != 0);
+    }
+    chmod(aside, 0644);
+
+    /* a failed install leaves the save in place and no residue */
+    remove(aside);
+    assert(mkdir(tmp, 0700) == 0);           /* the scratch name is a directory */
+    assert(!CtrSave_ReclaimForeign(sav, tmp, aside));
+    assert(access(aside, F_OK) != 0);
+    assert((f = fopen(sav, "rb")) != NULL);
+    assert(fread(back, 1, sizeof back, f) == sizeof back && !memcmp(back, data, sizeof data));
+    fclose(f);
+    rmdir(tmp);
 
     /* missing source */
     remove(sav);
