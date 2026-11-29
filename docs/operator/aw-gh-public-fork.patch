@@ -1,0 +1,29 @@
+--- /tmp/claude-1001/-home-codex-qualif-projects/8ebd59e5-884f-5ebd-b5ac-39473e631895/scratchpad/aw-gh	2026-11-29 21:49:30.673103548 +0000
++++ /tmp/claude-1001/-home-codex-qualif-projects/8ebd59e5-884f-5ebd-b5ac-39473e631895/scratchpad/aw-gh	2026-11-29 21:49:30.685103627 +0000
+@@ -132,6 +132,16 @@
+         os.unlink(tmp)
+ 
+ 
++def public_fork(name):
++    """Vrai seulement si l'administrateur a inscrit ce slug comme fork public du propriétaire (source « public-fork »).
++    Tout autre dépôt public reste refusé. Le registre n'est inscriptible que par l'administrateur."""
++    try:
++        with open(os.path.join(REG, name), "rb") as f:
++            return json.loads(f.read(4096)).get("source") == "public-fork"
++    except (OSError, ValueError):
++        return False
++
++
+ def create_private(name):
+     full = "%s/%s" % (OWNER, name)
+     lock = lock_shared()
+@@ -235,7 +245,8 @@
+                 print("dry-run ok %s" % rev)
+                 return 0
+             vis = run([GH, "repo", "view", "%s/%s" % (OWNER, name), "--json", "visibility", "-q", ".visibility"], capture=True)
+-            if vis.returncode != 0 or vis.stdout.strip() != "PRIVATE":
++            v = vis.stdout.strip()
++            if vis.returncode != 0 or not (v == "PRIVATE" or (v == "PUBLIC" and public_fork(name))):
+                 die("dépôt distant absent ou non privé : push refusé", 3)
+             helper = "!%s auth git-credential" % GH
+             return run(g + ["-c", "credential.helper=", "-c", "credential.helper=" + helper, "push",
