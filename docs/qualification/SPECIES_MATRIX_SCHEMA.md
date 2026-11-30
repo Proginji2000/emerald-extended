@@ -15,3 +15,6 @@ Format CSV UTF-8, en-tête, virgules, une ligne par espèce. Une cellule vide si
 | `blocker`, `evidence` | Obstacle connu ; chemin, symbole et lignes ou référence contrôlable pour chaque affirmation. |
 
 Une ligne ne représente pas toutes les méthodes possibles : référencer un inventaire de variantes externe à la matrice avant d'affirmer la couverture. Les recherches locales n'ont pas établi une association précise entre espèces et scripts de starters, cadeaux ou fossiles dans les fichiers disponibles. Ces champs restent vides, y compris pour ces catégories. Les intentions de conception ne sont pas des rencontres implémentées. Vérifier le moteur épinglé et les scripts avant d'ajouter une valeur. Ne jamais inventer une provenance, même si PKHeX accepte un Pokémon.
+
+
+**Mise à jour 2026-11-30.** Les colonnes d'obtention sont désormais remplies depuis l'arbre pokeemerald construit (voir [MATRIX_STATUS.md](MATRIX_STATUS.md)) ; la remarque ci-dessus sur l'absence d'association locale ne vaut plus que pour les dépôts sans cet arbre. Une cellule vide reste « non établi ». `vanilla_status` = classe A/B/C/D/G décrite dans MATRIX_STATUS.md.
