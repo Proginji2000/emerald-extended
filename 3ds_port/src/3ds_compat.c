@@ -470,6 +470,16 @@ void Port_SaveInit(void)
     if (!CtrScenario_SavePath())
         MigrateOldSave();
     file = fopen(path, "rb");
+    if (file == NULL && (errno == EACCES || errno == EPERM) && !CtrScenario_SavePath())
+    {
+        /* The file exists but belongs to another owner and the app cannot even
+         * read it (a save copied in by a file-transfer tool on Android: owner
+         * media_rw, mode 660, measured on the AYN Thor). It is renamed, not
+         * read or written, so it stays as it was and the next save is created
+         * afresh by the app. The directory is the app's own, so rename works. */
+        SetSaveAside(path, "belongs to another owner and cannot be read by the app");
+        return;
+    }
     if (file == NULL)
     {
         /* Created by the first real save, not while starting a new game. */
