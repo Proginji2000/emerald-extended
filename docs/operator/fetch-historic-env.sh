@@ -2,10 +2,11 @@
 # Coordinateur, VM9501. Récupère l'export de Quentin (lecture accordée à p21-exec) et l'installe dans p21-ubuntu.
 # Ne remplace jamais un fichier existant ; vérifie les SHA-256 ; supprime la copie intermédiaire. Rien ne va sur GitHub.
 set -euo pipefail
-SRC='C:\Users\Quentin\P21Export\emerald'
+SRC=${EE_EXPORT_DIR:?dossier d'export Windows de l'opérateur, ex. EE_EXPORT_DIR='C:\\Users\\<compte>\\P21Export\\emerald'}
 t=$(mktemp); trap 'rm -f "$t"; ssh pc-principal "rmdir /s /q C:\\P21Workspace\\emerald-private & del C:\\P21Workspace\\fetch-env.ps1 C:\\P21Workspace\\place-env.sh" </dev/null >/dev/null 2>&1 || true' EXIT
 cat > "$t" <<'PS'
-$ErrorActionPreference = 'Stop'; $s = 'C:\Users\Quentin\P21Export\emerald'; $d = 'C:\P21Workspace\emerald-private'
+param([string]$s)
+$ErrorActionPreference = 'Stop'; $d = 'C:\P21Workspace\emerald-private'
 New-Item -ItemType Directory -Force $d | Out-Null
 Copy-Item "$s\*" $d
 Push-Location $d
@@ -25,6 +26,6 @@ sha1sum ~/gba_roms/emerald-fr.gba | cut -c1-40
 SH
 scp -q "$t" pc-principal:C:/P21Workspace/fetch-env.ps1 </dev/null
 scp -q "$t.sh" pc-principal:C:/P21Workspace/place-env.sh </dev/null; rm -f "$t.sh"
-ssh pc-principal 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\P21Workspace\fetch-env.ps1' </dev/null
+ssh pc-principal "powershell -NoProfile -ExecutionPolicy Bypass -File C:\\P21Workspace\\fetch-env.ps1 -s \"$SRC\"" </dev/null
 ssh pc-principal 'wsl.exe -d p21-ubuntu --cd ~ -- bash -c "tr -d \"\\r\" < /mnt/c/P21Workspace/place-env.sh | bash"' </dev/null | tr -d '\0'
 echo "SHA-1 ROM attendu : ca666651374d89ca439007bed54d839eb7bd14d0 ; suite : preflight_fr.sh --roms ~/gba_roms --build"

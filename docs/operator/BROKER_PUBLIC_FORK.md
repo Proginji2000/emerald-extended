@@ -12,5 +12,5 @@
 - **B — adaptation ciblée du broker** : `aw-gh-public-fork.patch` n'autorise un push vers un dépôt PUBLIC que si l'entrée du registre porte `"source": "public-fork"` (écrite uniquement par l'administrateur). Tous les autres dépôts publics restent refusés. Le patch s'applique proprement à la copie actuelle (vérifié, `py_compile` OK). Le script `broker-public-fork-apply.sh` l'applique, sauvegarde `aw-gh` et inscrit le slug. Effets : toute branche poussée devient publique immédiatement ; les branches de design Extended seraient visibles. Aucun secret ne doit être dans les bundles (ROM, saves, clés exclus).
 
 ## Commande opérateur unique (option B uniquement, `codex-admin`)
-    sudo bash /home/codex-qualif/projects/emerald-android/docs/operator/broker-public-fork-apply.sh
+    sudo bash docs/operator/broker-public-fork-apply.sh
 (Le dépôt doit être lu depuis une branche du checkout ; le script n'utilise que le patch voisin.) Retour arrière : restaurer `/usr/local/libexec/aw-gh.bak-*` et supprimer `/var/lib/gh-broker/registry/emerald-android`.

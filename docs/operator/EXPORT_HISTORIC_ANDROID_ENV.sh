@@ -4,7 +4,7 @@
 # Rien n'est envoyé sur GitHub. Aucune ressource d'origine n'est modifiée ni supprimée.
 set -euo pipefail
 FR_SHA1=ca666651374d89ca439007bed54d839eb7bd14d0
-# Dossier du profil de Quentin (C:\Users\Quentin\P21Export\emerald) : lecture accordée au seul compte p21-exec,
+# Dossier du profil de Quentin (%USERPROFILE%\P21Export\emerald) : lecture accordée au seul compte p21-exec,
 # comme operator/Export-RustifiedWindows.ps1. C:\P21Workspace\import n'est pas inscriptible par un compte non administrateur.
 WINPROFILE="$(wslpath "$(cmd.exe /c 'echo %USERPROFILE%' 2>/dev/null | tr -d '\r')")"
 OUT="$WINPROFILE/P21Export/emerald"
