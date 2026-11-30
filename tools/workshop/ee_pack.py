@@ -487,20 +487,19 @@ def _in_other_headers(tree, name):
     return name in _HEADER_CACHE[tree]
 
 
-def text_limit(tree):
-    """(width_px, source) measured from the tree: the longest vanilla line."""
-    cm = ee_tree.load_charmap(tree)
-    widths = ee_tree.glyph_widths(tree)
-    best, count, pages = ee_tree.vanilla_text_lines(tree, cm, widths)
-    return cm, widths, best, count, pages
-
-
 def check_texts(pack, tree, rep):
     cm = widths = None
     limit = None
+    lines = LINES_PER_PAGE
     if tree:
-        cm, widths, limit, count, _ = text_limit(tree)
-        rep.ok('largeur de texte : max vanilla mesuré %d px sur %d lignes (polices et charmap de l\'arbre)' % (limit, count))
+        cm = ee_tree.load_charmap(tree)
+        widths = ee_tree.glyph_widths(tree)
+        limit, lines = ee_tree.message_window(tree)
+        vmax, count = ee_tree.vanilla_text_lines(tree, widths)
+        rep.ok('texte : fenêtre de message %d px x %d lignes (src/menu.c) ; contrôle : plus longue ligne vanilla '
+               'mesurée %d px sur %d chaînes' % (limit, lines, vmax, count))
+        if vmax > limit:
+            rep.warn('plus longue ligne vanilla (%d px) > fenêtre (%d px) : mesure à revoir' % (vmax, limit))
     else:
         rep.warn('longueur des textes NOT MEASURED (pas d\'arbre)')
     for key, pages in pack['dialogues'].items():
@@ -508,8 +507,8 @@ def check_texts(pack, tree, rep):
             rep.err('dialogue %s : liste de pages non vide attendue' % key)
             continue
         for pi, page in enumerate(pages):
-            if not isinstance(page, list) or not 1 <= len(page) <= LINES_PER_PAGE:
-                rep.err('dialogue %s page %d : 1 à %d lignes' % (key, pi + 1, LINES_PER_PAGE))
+            if not isinstance(page, list) or not 1 <= len(page) <= lines:
+                rep.err('dialogue %s page %d : 1 à %d lignes' % (key, pi + 1, lines))
                 continue
             for line in page:
                 if not isinstance(line, str):

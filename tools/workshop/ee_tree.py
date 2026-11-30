@@ -34,6 +34,8 @@ def load_charmap(tree):
         if not m:
             continue
         token = m.group(1) if m.group(1) is not None else m.group(2)
+        if len(token) == 2 and token[0] == '\\' and token[1] in '\'"\\':
+            token = token[1]
         table[token] = bytes(int(h, 16) for h in m.group(3).split())
     return table
 
@@ -110,44 +112,57 @@ def decode_bytes(data, charmap):
     return ''.join(out)
 
 
-def vanilla_text_lines(tree, charmap, widths, limit_files=None):
-    """Measure every `.byte` text of the tree's map scripts: line widths in px.
+def message_window(tree):
+    """(width_px, lines) of the field message box, from src/menu.c's window template."""
+    text = read_text(Path(tree) / 'src' / 'menu.c')
+    m = re.search(r'sStandardTextBox_WindowTemplates\[\]\s*=\s*\{(.*?)DUMMY_WIN_TEMPLATE', text, re.S)
+    if not m:
+        raise TreeError('sStandardTextBox_WindowTemplates introuvable dans src/menu.c')
+    width = int(re.search(r'\.width\s*=\s*(\d+)', m.group(1)).group(1))
+    height = int(re.search(r'\.height\s*=\s*(\d+)', m.group(1)).group(1))
+    return width * 8, height * 8 // 16
 
-    Returns (max_width, lines_measured, longest_page_lines). The window the
-    text is drawn in is the engine's; the longest vanilla line is a measured
-    upper bound that the game demonstrably fits.
+
+def vanilla_text_lines(tree, widths):
+    """Cross-check: measure every `<Map>_Text_*` string of the tree's map scripts.
+
+    Returns (max_line_px, strings_measured). Control codes 0xFC/0xFD count as
+    placeholders; line breaks are 0xFE/0xFA, page breaks 0xFB.
     """
-    best, count, pages = 0, 0, 0
-    files = sorted((Path(tree) / 'data' / 'maps').glob('*/scripts.inc'))
-    if limit_files:
-        files = files[:limit_files]
-    for path in files:
-        for m in re.finditer(r'^\t\.byte ((?:0x[0-9A-Fa-f]{2},?)+)\s*$', read_text(path), re.M):
-            data = bytes(int(h, 16) for h in re.findall(r'0x([0-9A-Fa-f]{2})', m.group(1)))
-            if not data.endswith(TERMINATOR):
+    best, count = 0, 0
+    for path in sorted((Path(tree) / 'data' / 'maps').glob('*/scripts.inc')):
+        label, rows = None, []
+        for line in read_text(path).splitlines() + ['']:
+            m = re.match(r'^(\w+_Text_\w+)::?\s*$', line)
+            if m:
+                label, rows = m.group(1), []
                 continue
-            # a script label's text is a sequence of .byte rows; rows are
-            # fragments, so only whole strings that end here are measured
-            line, width, nlines = 0, 0, 1
-            i = 0
-            while i < len(data) - 1:
-                b = data[i]
-                if b in (0xFE, 0xFA, 0xFB):
-                    best = max(best, width)
-                    count += 1
-                    width = 0
-                    nlines = nlines + 1 if b != 0xFB else 1
-                    pages = max(pages, nlines)
-                elif b in (0xFC, 0xFD):
-                    i += 2 if b == 0xFD else 3
-                    width += PLACEHOLDER_GLYPHS * 6 if b == 0xFD else 0
+            b = re.match(r'^\t\.byte\s+((?:0x[0-9A-Fa-f]{2},?)+)\s*$', line)
+            if label and b:
+                rows += [int(h, 16) for h in re.findall(r'0x([0-9A-Fa-f]{2})', b.group(1))]
+            elif label and not line.strip() == '':
+                label = None
+            if label and not line.strip() and rows:
+                data = bytes(rows)
+                label, rows = None, []
+                if not data.endswith(TERMINATOR):
                     continue
-                else:
-                    width += widths[b]
-                i += 1
-            best = max(best, width)
-            count += 1
-    return best, count, pages
+                width, i = 0, 0
+                while i < len(data) - 1:
+                    c = data[i]
+                    if c in (0xFE, 0xFA, 0xFB):
+                        best, width = max(best, width), 0
+                    elif c == 0xFD:
+                        width += PLACEHOLDER_GLYPHS * 6
+                        i += 1
+                    elif c == 0xFC:
+                        i += 2 if len(data) > i + 1 and data[i + 1] in (1, 3, 4, 5, 6, 7, 8, 9, 0xA, 0xB, 0xD, 0xE, 0xF, 0x10) else 1
+                    else:
+                        width += widths[c]
+                    i += 1
+                best = max(best, width)
+                count += 1
+    return best, count
 
 
 def defined_names(tree, relpath):
