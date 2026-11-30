@@ -250,7 +250,7 @@ national_dex,species_id,origin_version,origin_language,method,location,level,pre
 249,LUGIA,,,,,,,,,,,,,,,
 250,HO_OH,,,,,,,,,,,,,,,
 251,CELEBI,,,,,,,,,,,,,,,
-252,TREECKO,,,,,,,,,,,,,,,
+252,TREECKO,,,starter (choix de 3),,,,,,,,,,,,"CHANGELOG.md:807 (etiquette du starter de gauche = Treecko) ; patches/pokeemerald/0005-port-hooks.patch:21347 (STARTER_MON_COUNT 3) ; niveau, lieu, version/langue NON etablis dans ce depot"
 253,GROVYLE,,,,,,,,,,,,,,,
 254,SCEPTILE,,,,,,,,,,,,,,,
 255,TORCHIC,,,,,,,,,,,,,,,
@@ -309,7 +309,7 @@ national_dex,species_id,origin_version,origin_language,method,location,level,pre
 308,MEDICHAM,,,,,,,,,,,,,,,
 309,ELECTRIKE,,,,,,,,,,,,,,,
 310,MANECTRIC,,,,,,,,,,,,,,,
-311,PLUSLE,,,,,,,,,,,,,,,
+311,PLUSLE,,,echange PNJ,"Fortree City, maison 1 (FortreeCity_House1)",,"donner VOLBEAT (le PNJ recoit VOLBEAT, le joueur recoit PLUSLE)",,,,,,,,,tools/locales/pt_br/data/maps/FortreeCity_House1/scripts.inc.txt:1 ; tools/locales/pt_br/data/maps/FortreeCity_House1/scripts.inc.txt:27-30 ; niveau/OT/langue/PID NON etablis dans ce depot
 312,MINUN,,,,,,,,,,,,,,,
 313,VOLBEAT,,,,,,,,,,,,,,,
 314,ILLUMISE,,,,,,,,,,,,,,,
@@ -349,7 +349,7 @@ national_dex,species_id,origin_version,origin_language,method,location,level,pre
 348,ARMALDO,,,,,,,,,,,,,,,
 349,FEEBAS,,,,,,,,,,,,,,,
 350,MILOTIC,,,,,,,,,,,,,,,
-351,CASTFORM,,,,,,,,,,,,,,,
+351,CASTFORM,,,cadeau,"Route 119, Institut meteorologique 2F (Route119_WeatherInstitute_2F)",,recompense apres remerciement du PNJ (texte :76-79) ; condition exacte NON etablie,,,,,,,,,tools/locales/pt_br/data/maps/Route119_WeatherInstitute_2F/scripts.inc.txt:76-87 (recoit CASTFORM) ; niveau NON etabli dans ce depot
 352,KECLEON,,,,,,,,,,,,,,,
 353,SHUPPET,,,,,,,,,,,,,,,
 354,BANETTE,,,,,,,,,,,,,,,
@@ -372,7 +372,7 @@ national_dex,species_id,origin_version,origin_language,method,location,level,pre
 371,BAGON,,,,,,,,,,,,,,,
 372,SHELGON,,,,,,,,,,,,,,,
 373,SALAMENCE,,,,,,,,,,,,,,,
-374,BELDUM,,,,,,,,,,,,,,,
+374,BELDUM,,,cadeau,"Mossdeep City, maison de Steven (MossdeepCity_StevensHouse)",,prendre la Poke Ball (texte :31-37),,,,,,,,,tools/locales/pt_br/data/maps/MossdeepCity_StevensHouse/scripts.inc.txt:31-37 ; niveau NON etabli dans ce depot
 375,METANG,,,,,,,,,,,,,,,
 376,METAGROSS,,,,,,,,,,,,,,,
 377,REGIROCK,,,,,,,,,,,,,,,
