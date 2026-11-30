@@ -1,0 +1,243 @@
+{
+  "schema": "ee-pack/1",
+  "id": "aube",
+  "title_fr": "Route fictive Aube",
+  "map": {
+    "name": "EeAube",
+    "id": "MAP_EE_AUBE",
+    "group": "gMapGroup_Extended",
+    "num": 0,
+    "layout_id": "LAYOUT_EE_AUBE",
+    "primary": "gTileset_General",
+    "secondary": "gTileset_Petalburg",
+    "music": "MUS_ROUTE101",
+    "weather": "WEATHER_SUNNY",
+    "map_type": "MAP_TYPE_ROUTE",
+    "region_map_section": "MAPSEC_ROUTE_101",
+    "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+    "requires_flash": false,
+    "allow_cycling": true,
+    "allow_escaping": false,
+    "allow_running": true,
+    "show_map_name": true,
+    "width": 20,
+    "height": 20,
+    "border": [
+      468,
+      469,
+      476,
+      477
+    ],
+    "legend": {
+      ".": {
+        "name": "herbe",
+        "metatile": 1,
+        "collision": 0,
+        "elevation": 3
+      },
+      "g": {
+        "name": "hautes herbes",
+        "metatile": 13,
+        "collision": 0,
+        "elevation": 3,
+        "grass": true
+      },
+      "T": {
+        "name": "arbre",
+        "metatile": 468,
+        "collision": 1,
+        "elevation": 0,
+        "tree": true
+      }
+    },
+    "rows": [
+      "TTTTTTTTTTTTTTTTTTTT",
+      "T..................T",
+      "T..................T",
+      "T..................T",
+      "T..................T",
+      "T..................T",
+      "T......gggggg......T",
+      "T......gggggg......T",
+      "T......gggggg......T",
+      "T......gggggg.......",
+      "T...................",
+      "T...................",
+      "T..................T",
+      "T..................T",
+      "T..................T",
+      "T..................T",
+      "T..................T",
+      "T..................T",
+      "T..................T",
+      "TTTTTTTTTTTTTTTTTTTT"
+    ]
+  },
+  "attach": [
+    {
+      "map": "MAP_ROUTE101",
+      "direction": "right",
+      "offset": -6
+    }
+  ],
+  "npcs": [
+    {
+      "id": "guide",
+      "gfx": "OBJ_EVENT_GFX_BOY_1",
+      "x": 6,
+      "y": 12,
+      "movement": "MOVEMENT_TYPE_LOOK_AROUND",
+      "dialogue": "guide"
+    }
+  ],
+  "signs": [
+    {
+      "id": "panneau",
+      "x": 4,
+      "y": 9,
+      "dialogue": "panneau"
+    }
+  ],
+  "trainers": [
+    {
+      "id": "gamin",
+      "name": "GAMIN",
+      "class": "TRAINER_CLASS_YOUNGSTER",
+      "pic": "TRAINER_PIC_YOUNGSTER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "gfx": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 14,
+      "y": 13,
+      "sight": 3,
+      "movement": "MOVEMENT_TYPE_FACE_LEFT",
+      "party": [
+        {
+          "species": "SPECIES_POOCHYENA",
+          "level": 4
+        },
+        {
+          "species": "SPECIES_WURMPLE",
+          "level": 4
+        }
+      ],
+      "intro": "gamin_intro",
+      "defeat": "gamin_defeat",
+      "post": "gamin_post"
+    }
+  ],
+  "warps": [],
+  "encounters": {
+    "land": {
+      "rate": 20,
+      "mons": [
+        {
+          "species": "SPECIES_ZIGZAGOON",
+          "min": 3,
+          "max": 4
+        },
+        {
+          "species": "SPECIES_ZIGZAGOON",
+          "min": 3,
+          "max": 4
+        },
+        {
+          "species": "SPECIES_ZIGZAGOON",
+          "min": 3,
+          "max": 4
+        },
+        {
+          "species": "SPECIES_ZIGZAGOON",
+          "min": 3,
+          "max": 4
+        },
+        {
+          "species": "SPECIES_WURMPLE",
+          "min": 3,
+          "max": 4
+        },
+        {
+          "species": "SPECIES_WURMPLE",
+          "min": 3,
+          "max": 4
+        },
+        {
+          "species": "SPECIES_WURMPLE",
+          "min": 3,
+          "max": 4
+        },
+        {
+          "species": "SPECIES_WURMPLE",
+          "min": 3,
+          "max": 4
+        },
+        {
+          "species": "SPECIES_POOCHYENA",
+          "min": 3,
+          "max": 4
+        },
+        {
+          "species": "SPECIES_POOCHYENA",
+          "min": 3,
+          "max": 4
+        },
+        {
+          "species": "SPECIES_ZIGZAGOON",
+          "min": 4,
+          "max": 5
+        },
+        {
+          "species": "SPECIES_ZIGZAGOON",
+          "min": 4,
+          "max": 5
+        }
+      ]
+    }
+  },
+  "dialogues": {
+    "guide": [
+      [
+        "Cette route est toute neuve,",
+        "personne ne la connaît encore."
+      ],
+      [
+        "Prends garde aux hautes herbes",
+        "au centre du chemin !"
+      ]
+    ],
+    "panneau": [
+      [
+        "ROUTE FICTIVE",
+        "Vers l'ouest : ROUTE 101"
+      ]
+    ],
+    "gamin_intro": [
+      [
+        "Hé ! Ton regard a croisé",
+        "le mien : on se bat !"
+      ]
+    ],
+    "gamin_defeat": [
+      [
+        "Aïe ! Ma tactique",
+        "s'est envolée..."
+      ]
+    ],
+    "gamin_post": [
+      [
+        "Mes POKéMON se reposent",
+        "déjà. Pas toi ?"
+      ]
+    ]
+  },
+  "acts": {
+    "I": {
+      "open": true
+    },
+    "II": {
+      "open": true
+    },
+    "III": {
+      "open": true
+    }
+  }
+}

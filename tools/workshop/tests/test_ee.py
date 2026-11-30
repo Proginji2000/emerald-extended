@@ -118,6 +118,13 @@ class PackTests(unittest.TestCase):
         self.assertTrue(any('pas implémenté' in e for e in self.errors()))
 
 
+class PilotTests(unittest.TestCase):
+    def test_pilot_pack_validates_offline(self):
+        pack = ee_pack.load(ROOT / 'examples' / 'aube')
+        self.assertEqual(ee_pack.validate(pack).errors, [])
+        self.assertEqual(pack['attach'][0]['offset'], -6)
+
+
 class TextTests(unittest.TestCase):
     def test_charmap_and_encoding(self):
         with tempfile.TemporaryDirectory() as d:
