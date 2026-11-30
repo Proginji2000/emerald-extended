@@ -54,12 +54,25 @@ try
         if (delta < 0x80000000) active = valid[1];
     }
     report.ActiveSlot = active.Index;
-    // La sélection propre à PKHeX doit être comparée au calcul ci-dessus lors de la qualification.
-    if (!SaveUtil.TryGetSaveFile(data, out var sav) || sav is not SAV3E) throw new InvalidDataException("PKHeX ne reconnaît pas une sauvegarde Émeraude.");
+    // Identification par PKHeX : Émeraude exige 0xAC du secteur 0 hors {0,1} et un octet non nul dans [0x890,0xF2C) (SaveUtil.GetVersionG3SAV).
+    var sector0 = data.AsSpan(active.Sectors.First(x => x.Id == 0).Offset, SectorSize);
+    report.GameCode0xAC = BinaryPrimitives.ReadUInt32LittleEndian(sector0[0xAC..]);
+    report.EmeraldRegionNonZero = sector0[0x890..0xF2C].ContainsAnyExcept((byte)0);
+    if (!SaveUtil.TryGetSaveFile(data, out var sav)) throw new InvalidDataException("PKHeX ne reconnaît aucune sauvegarde.");
+    report.DetectedType = sav.GetType().Name;
+    if (sav is not SAV3E) throw new InvalidDataException($"PKHeX détecte {report.DetectedType}, pas SAV3E (0xAC=0x{report.GameCode0xAC:X8}, zone Émeraude non nulle={report.EmeraldRegionNonZero}) : sauvegarde non Émeraude ou ambiguë.");
+    // Slot retenu par PKHeX (champ privé ActiveSlot) comparé au calcul propre : tout désaccord est bloquant.
+    var field = typeof(SAV3).GetField("ActiveSlot", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+    report.PkhexActiveSlot = field?.GetValue(sav) as int?;
+    if (report.PkhexActiveSlot is null) throw new InvalidDataException("Slot PKHeX non lisible (API modifiée) : comparaison impossible.");
+    if (report.PkhexActiveSlot != active.Index) throw new InvalidDataException($"Désaccord de slot : outil={active.Index}, PKHeX={report.PkhexActiveSlot}.");
+    report.PkhexChecksumsValid = sav.ChecksumsValid;
     for (int i = 0; i < sav.PartyCount; i++) AddPokemon(sav.GetPartySlotAtIndex(i), "party", null, i);
     for (int box = 0; box < sav.BoxCount; box++)
         for (int i = 0; i < sav.BoxSlotCount; i++) AddPokemon(sav.GetBoxSlotAtIndex(box, i), "box", box, i);
-    report.Status = report.Pokemon.Any(p => !p.Valid) ? "FAIL" : "ANALYZED_UNQUALIFIED";
+    report.PokemonCount = report.Pokemon.Count;
+    // PASS = structure cohérente + tous les Pokémon analysés légaux selon PKHeX (règles, pas provenance). Aucun Pokémon : PASS_STRUCTURE_ONLY.
+    report.Status = report.Pokemon.Any(p => !p.Valid) ? "FAIL" : report.Pokemon.Count == 0 ? "PASS_STRUCTURE_ONLY" : "PASS";
     code = report.Status == "FAIL" ? 1 : 0;
 }
 catch (Exception ex)
@@ -67,7 +80,7 @@ catch (Exception ex)
     report.Status = "ERROR";
     report.Error = $"{ex.GetType().Name}: {ex.Message}";
 }
-Console.WriteLine(JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true, PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower }));
+Console.WriteLine(JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true, PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
 return code;
 
 void AddPokemon(PKM pk, string area, int? box, int index)
@@ -85,6 +98,12 @@ sealed class Report
     public int? SizeBytes { get; set; }
     public List<Slot> Slots { get; set; } = [];
     public int? ActiveSlot { get; set; }
+    public int? PkhexActiveSlot { get; set; }
+    public string? DetectedType { get; set; }
+    [System.Text.Json.Serialization.JsonPropertyName("game_code_0xac")] public uint? GameCode0xAC { get; set; }
+    public bool? EmeraldRegionNonZero { get; set; }
+    public bool? PkhexChecksumsValid { get; set; }
+    public int PokemonCount { get; set; }
     public List<Pokemon> Pokemon { get; } = [];
     public string? Error { get; set; }
 }
