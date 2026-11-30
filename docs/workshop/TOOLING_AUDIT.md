@@ -53,7 +53,7 @@ Date : 2026-11-29. Périmètre : lecture du dépôt et recherche publique sans i
 
 Faits mesurés, voir `WORKFLOW.md` :
 
-- L'arbre FR construit (`~/projects/emerald-android-dev/build/release-fr`, pokeemerald `76463da`) contient `tools/mapjson/mapjson`, `tools/jsonproc/jsonproc`, `tools/preproc/preproc`, 523 dossiers `data/maps` et 34 groupes de cartes (0 à 33) ; `MAP_GROUPS_COUNT` passe à 35 avec le groupe `gMapGroup_Extended`.
+- L'arbre FR construit (`~/projects/emerald-android-dev/build/release-fr`, pokeemerald `76463da`) contient `tools/mapjson/mapjson`, `tools/jsonproc/jsonproc`, `tools/preproc/preproc`, 523 entrées dans `data/maps` et 34 groupes de cartes (0 à 33) ; `MAP_GROUPS_COUNT` passe à 35 avec le groupe `gMapGroup_Extended`.
 - Dresseurs : `TRAINERS_COUNT 855`, `MAX_TRAINERS_COUNT 864` (`include/constants/opponents.h`).
 - Fenêtre de message : `sStandardTextBox_WindowTemplates`, 27 tuiles x 4 tuiles (`src/menu.c`) ; `MAX_MAP_DATA_SIZE 10240` (`include/fieldmap.h`).
 - Porymap, Poryscript et mGBA : toujours NOT MEASURED ; `ee apply` n'en utilise aucun : il écrit les JSON et `.inc` que `mapjson`/`jsonproc` de l'arbre consomment.
