@@ -34,15 +34,35 @@ Un PNJ est un objet de carte et un ensemble de scripts/dialogues ; une ville, ro
 ## Prototype exécutable
 
 ```sh
-python3 tools/workshop/ee_validate.py tools/workshop/examples/pilot_route.json
-python3 -m unittest discover -s tools/workshop/tests -v
+python3 -I tools/workshop/ee_validate.py tools/workshop/examples/pilot_chapter.json
+python3 -I tools/workshop/ee_validate.py --json tools/workshop/examples/pilot_chapter.json
+python3 -I tools/workshop/ee_validate.py --engine-tree build/upstream tools/workshop/examples/pilot_chapter.json
+python3 -I -m unittest discover -s tools/workshop/tests -v
 ```
+
+Procédure d'un lot : [WORKFLOW_CONTENT.md](WORKFLOW_CONTENT.md).
 
 La racine JSON comporte `schema: 1`, `registry` avec les quatre listes d'entiers virtuels, `maps` avec `id`, `group`, `num`, et exactement les actes `I`, `II`, `III`. Pour chaque acte : `start`, listes non vides `safe` et `goals`, puis `connections` avec objets orientés `{ "from": "…", "to": "…" }`. Une connexion bidirectionnelle exige deux arcs. Le fichier pilote est fictif et sans asset. Les cartes non accessibles dans un acte peuvent exister, mais chaque objectif déclaré doit être accessible depuis `start`. Tout nœud atteint doit avoir un chemin orienté vers au moins une carte `safe`. `safe` doit représenter une sortie ou un lieu réellement sûr, justifié lors de la revue.
 
-Le programme refuse JSON à clés dupliquées, types incorrects pour les champs vérifiés, IDs et couples dupliqués, valeurs hors plages, références inconnues, arcs dupliqués, acte manquant, objectif inaccessible et piège orienté. Sortie 0 = ces contrôles statiques ont réussi ; sortie 1 = erreur de lecture ou de validation. Les champs additionnels ne sont pas validés. L'unicité est locale au manifeste et par domaine ; les noms de scripts, événements, quêtes et rencontres ne sont pas analysés par ce prototype.
+Le programme refuse JSON à clés dupliquées, types incorrects pour les champs vérifiés, IDs et couples dupliqués, valeurs hors plages, références inconnues, arcs dupliqués, acte manquant, objectif inaccessible et piège orienté. Les champs additionnels ne sont pas validés. L'unicité est locale au manifeste et par domaine.
 
-**Limites :** chaque acte représente un seul instant figé choisi par l'auteur ; aucune transition de flags, capacité de déplacement, collision, déplacement orienté intra-carte, warp, sauvegarde/reprise, retour après défaite, temps, récompense, équipe, script ou légalité n'est simulée. Une carte non atteinte n'est pas testée comme point de chargement. Le contrôle ne prouve pas l'absence générale de softlock ; il faut modéliser et tester les états accessibles et les points de reprise réels.
+**Sections facultatives** (listes d'objets à `id` unique) et règles implémentées ; chaque erreur porte un code `rule` :
+
+| Section | Champs | Règles |
+|---|---|---|
+| `npcs` | `map`, `name_fr`, `kind` (`pnj`/`panneau`), `dialogues` | `npc.ref`, `dialogue.ref` |
+| `trainers` | `registry_id`, `class`, `name_fr`, `map`, `victory_flag`, `requires`, `intro`, `defeat`, `party` | `trainer.species` (1–386), `trainer.level` (1–100, ou `{"ref_offset": k}` avec 0 ≤ k ≤ 99 pour `min(100, R+k)`), `trainer.moves` (≤ 4, distinctes, entiers), `trainer.party_size` (1–6), `trainer.ref`, `trainer.duplicate`, `trainers.duplicate` |
+| `encounters` | `map`, `method` (`land`, `water`, `rock_smash`, `fishing`), `slots` (`species`, `min_level`, `max_level`, `weight`) | `encounter.species` (1–386), `encounter.levels`, `encounter.weights` (poids ≥ 1, somme = 100), `encounter.method`, `encounter.ref`, `encounter.duplicate` (couple carte/méthode) |
+| `dialogues` | `text_id`, `speaker` (`narration`, PNJ ou dresseur), `boxes` (liste de boîtes, chacune liste de lignes) | `dialogue.lines_per_box` (≤ 2), `dialogue.control` (pas de `\`, `$`, saut de ligne ou tabulation brut), `dialogue.placeholder` (`{PLAYER}`, `{RIVAL}`, `{STR_VAR_1..3}`), `dialogue.width` (≤ 208 px) et `dialogue.charset` avec `--engine-tree`, `dialogue.ref`, `dialogue.duplicate` |
+| `quests` | `title_fr`, `requires`, `completion_flag`, `steps` (`id`, `requires`, `sets`, `reward`) | `quest.unset_flag` (flag requis jamais posé, quêtes et `trainers.requires` inclus), `quest.flag_set_twice` (étapes et `victory_flag`), `quest.unreachable_step` (cycle ou blocage, point fixe), `quest.reward_duplicate`, `quest.reward_guard` (récompense sans flag posé), `quest.completion`, `quest.ref`, `quest.duplicate` |
+
+Avertissements (sans échec) : `dialogue.unused`, `registry.unused_flag`.
+
+**Limites d'affichage.** FAIT : boîte standard de 27 × 4 tuiles (`patches/pokeemerald/0005-port-hooks.patch:10689-10690`), x = 16..232 (`3ds_port/src/3ds_video.c:1269`, `android_port/src/android_video.c:64`), fenêtre de message 208 × 32 (`3ds_port/src/3ds_video.c:3300`), 208 px également dans `android_port/src/android_video.c:3034` et `tools/localize_portuguese.py:43`. HYPOTHÈSE : deux lignes par boîte, car la hauteur de `FONT_NORMAL` est définie en amont et n'est pas lue ici. Les largeurs de glyphes viennent de `charmap.txt` et `gFontNormalLatinGlyphWidths` (`src/fonts.c`) d'un arbre préparé passé par `--engine-tree` ; sans lui, `dialogue.width_px` est NOT MEASURED. Les variables ont une largeur forfaitaire, comme `tools/localize_portuguese.py:47`.
+
+**Codes de sortie.** 0 = tous les contrôles implémentés réussis (ce n'est pas une acceptation) ; 1 = au moins une règle violée ; 2 = entrée inévaluable (fichier absent ou illisible, JSON mal formé, arbre moteur inutilisable, arguments invalides). `--json` écrit sur la sortie standard un rapport `{tool, schema, manifest, status, exit_code, engine_tree, errors[], warnings[], checked[], not_measured[]}` ; `status` vaut `PASS`, `FAIL` ou `ERROR`.
+
+**Limites :** chaque acte représente un seul instant figé choisi par l'auteur. Le graphe de quêtes vérifie seulement la cohérence statique des flags déclarés dans le manifeste ; les flags posés par le moteur ou par d'autres manifestes ne sont pas connus. Ne sont pas mesurés : borne `MOVES_COUNT` et légalité des capacités par espèce, correspondance Dex national → identifiants internes, créneaux fixes Gen III des rencontres, évolutions et objets tenus. Aucune capacité de déplacement, collision, déplacement orienté intra-carte, warp, sauvegarde/reprise, retour après défaite, temps, récompense, équipe, script ou légalité n'est simulée. Une carte non atteinte n'est pas testée comme point de chargement. Le contrôle ne prouve pas l'absence générale de softlock ; il faut modéliser et tester les états accessibles et les points de reprise réels.
 
 ## Contrôles futurs et critères d'acceptation
 
