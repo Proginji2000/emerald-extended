@@ -87,7 +87,7 @@ Pour exporter, créez une **nouvelle copie** depuis un commit stable. Choisissez
 
 Préservez l'heure logique et les baies ; documentez les ajustements de transport RTC sans altérer arbitrairement leurs compteurs. Produisez 131 072 octets, checksums et slots valides, reçu d'export et rapport local. Testez sur ROM FR originale avant de qualifier l'export.
 
-Au retour, utilisez le reçu et sa base comme relation de parenté. Si la ROM a changé Pokémon, inventaire ou événements, les données vanilla de la branche revenue font autorité pour ces domaines. Conservez la progression Extended de la base, puis réévaluez ses préconditions. Ne ressuscitez aucun Pokémon sorti, échangé ou relâché sur cette branche. Si Extended a aussi progressé depuis l'export, choisissez une branche complète ; ne faites pas l'union des boîtes ou des prix. Un conflit non résolu reste en quarantaine, sans écriture silencieuse.
+Au retour, utilisez le reçu et sa base comme relation de parenté. Si la ROM a changé Pokémon, inventaire ou événements, les données vanilla de la branche revenue font autorité pour ces domaines. Conservez la progression Extended de la base, puis réévaluez ses préconditions. Ne ressuscitez aucun Pokémon sorti, échangé ou relâché sur cette branche. Le gel (ci-dessous) empêche normalement qu'Extended progresse depuis l'export ; si une branche divergente existe malgré tout (annulation reconnue, restauration externe), choisissez une branche complète ; ne faites pas l'union des boîtes ou des prix. Un conflit non résolu reste en quarantaine, sans écriture silencieuse.
 
 ## Équipe temporaire de l'Acte III
 
@@ -103,9 +103,23 @@ Au retour, utilisez le reçu et sa base comme relation de parenté. Si la ROM a 
 
 L'équipe « nouvelle » signifie ici une composition nouvelle. Une équipe de nouvelles captures nécessiterait une décision et des méthodes légales supplémentaires. Le thème d'expédition n'autorise ni réécriture du niveau ni changement d'OT.
 
-Avant export vanilla, la restriction de réserve est suspendue pour cette branche exportée et tous les Pokémon existants restent présents dans la save exportée. Le reçu porte `reserve_suspended=true` ; ce marqueur ne crée pas un cinquième état de `reserve_phase`. Le commit Extended source reste intact. La ROM originale ignore les restrictions Extended. Au réimport, ne réappliquez pas aveuglément le verrou : vérifiez les membres encore présents et les modifications. Si l'identité est ambiguë, passez à `reserve_phase=released` plutôt que créer ou reprendre un Pokémon. Restaurer toute une ancienne paire est une action distincte, pas une restitution d'effectif.
+Avant export vanilla, la restriction de réserve est suspendue pour cette branche exportée et tous les Pokémon existants restent présents dans la save exportée. Le reçu porte `reserve_suspended=true` ; ce marqueur ne crée pas un cinquième état de `reserve_phase`. Le commit Extended source reste intact **et gelé** tant que le reçu est ouvert (voir « Gel de lignée pendant un export »). La ROM originale ignore les restrictions Extended. Au réimport, ne réappliquez pas aveuglément le verrou : vérifiez les membres encore présents et les modifications. Si l'identité est ambiguë, passez à `reserve_phase=released` plutôt que créer ou reprendre un Pokémon. Restaurer toute une ancienne paire est une action distincte, pas une restitution d'effectif.
 
 **Invariant de conservation.** Pour toute opération interne sans capture, échange, évolution ou relâchement, le multiensemble des Pokémon équipe + PC avant/après reste identique ; seules positions et restrictions changent. Pour ces opérations de jeu, comparez aux changements attendus. Objets tenus, lettres et données d'origine suivent le même Pokémon. Le registre ne modifie jamais PID, IV/EV, OT/TID/SID, lieu/niveau/version d'origine ou marqueur d'événement. Une analyse PKHeX est un contrôle complémentaire, pas une preuve de distribution authentique (`docs/EMERALD_EXTENDED_COMPATIBILITY.md:7`).
+
+## Gel de lignée pendant un export (revue croisée M1/M2, P1)
+
+**FAIT — démontré sur modèle.** `tools/qualification/save_model/lineage_model.py` explore toutes les séquences d'opérations (sauvegarde, capture, export, échange et capture vanilla, retour, annulation, restauration) jusqu'à la profondeur 5, avec une panne injectée après chaque étape d'écriture suivie de la reprise. Le protocole actuel (lignée jouable après l'export) produit une duplication : un Pokémon échangé hors de la copie exportée existe encore dans la lignée (5 690 cas, 2 229 violations). Avec le gel (4 582 cas), aucune violation n'apparaît hors annulation reconnue. Le modèle manipule des identifiants opaques, jamais une vraie sauvegarde : le comportement sur Thor et sur ROM FR reste **NOT MEASURED**.
+
+**RECOMMANDATION retenue (non appliquée mécaniquement).** Le gel ne détruit, n'efface ni ne réécrit rien :
+1. L'export ajoute au journal d'abord une intention, puis écrit la copie, puis publie une génération immuable `EXPORTED` qui référence le reçu. La génération d'avant l'export et la copie de travail restent intactes et récupérables.
+2. Tant que le reçu est ouvert, le jeu en mode Extended refuse tout nouveau commit (sauvegarde, capture, récompense). La lignée reste lisible ; seul l'écrit est suspendu.
+3. Le retour d'un reçu ouvert crée une génération `ACTIVE` dont les domaines vanilla viennent de la copie revenue. Les Pokémon sortis sont inscrits au journal. Rejouer le même reçu est refusé (import non lié, en quarantaine).
+4. L'annulation est explicite et reconnue : elle réactive la lignée, ferme le reçu et inscrit `ACK_OUTSIDE_COPY_MAY_EXIST`. Elle ne supprime rien. Le risque de duplication restant est assumé par le joueur et visible dans le journal.
+5. Reprise après panne : l'intention sans publication est annulée (« non publié ») et la copie temporaire de l'application est retirée ; la génération `EXPORTED` sans mention d'export est confirmée ; un retour publié sans mention est confirmé. Aucune génération n'est supprimée.
+6. Journal des sorties (M2) : append-only, hors des générations. Une restauration vers une génération antérieure est refusée tant qu'un reçu est ouvert. Sinon elle crée une nouvelle génération et place en quarantaine, sans les effacer, les Pokémon que le journal déclare sortis ; le joueur peut les récupérer par une décision explicite.
+
+**Limites non supprimables.** Un joueur qui copie des fichiers à la main, ou qui continue à jouer une copie vanilla après la fermeture de son reçu, échappe à tout contrôle de l'application. Cela vaut aussi pour la ROM originale.
 
 ## Qualification attendue
 
