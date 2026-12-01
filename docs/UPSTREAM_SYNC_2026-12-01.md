@@ -18,7 +18,7 @@
 Branche `sync/upstream-android-20261201` du fork `emerald-android` (worktree `emerald-android-wt/sync`), commit `dbc3432f`. Fusion de `59d27b4` dans `integration/ee-20261129` : **2 conflits**, résolus à la main :
 - `3ds_port/src/3ds_extras.c` : bouton Multiplayer amont conservé, `SpeedHalvesText` du fork conservée (`SpeedText` en dérive) ;
 - `README.md` : section du fork conservée, notes 0.5.0.4 reprises.
-Compilation : voir `NEXT` (build WSL lancé ; **NOT MEASURED** tant que non terminé).
+Compilation : **PASS** en WSL (`preflight_fr.sh --build`, 5 min 3 s), APK Dev 0.5.0.4, version code 50004, sortie 0. Non installé sur la Thor ; comportement à l'exécution NOT MEASURED.
 Le dépôt `emerald-extended` a un historique filtré (hash différents) : la reprise se fera par patch ou cherry-pick depuis cette branche, jamais par fusion directe.
 
 ## 3DS (ZallaxDev) : lecture limitée
