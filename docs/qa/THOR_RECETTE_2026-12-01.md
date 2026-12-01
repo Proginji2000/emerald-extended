@@ -6,7 +6,7 @@ Console `a83d49c2` (ADB 5038), paquet `com.cer0.emerald.dev`, APK installé SHA-
 | Contrôle | Résultat | Preuve |
 | --- | --- | --- |
 | Hypothèse « propriétaire étranger » (EE-001/#8) | **CONFIRMÉE** (déjà le 30/11) | `.sav` uid 10026 gid 1023 mode 660 ; au premier lancement `port.log` : `save set aside … belongs to another owner`, le fichier est conservé en `.sav.not-emerald` (SHA inchangé, propriétaire d'origine) ; message à l'écran affiché |
-| Démarrage FR, nouvelle partie, intro | PASS | écran-titre, Pr Seko/Chen-équivalent FR, nom saisi, sortie du camion |
+| Démarrage FR, nouvelle partie, intro | PASS | écran-titre, intro du professeur en français, nom saisi, sortie du camion, maison puis chambre |
 | Sauvegarde en jeu | **PASS** | menu SAUVER (écran bas), « a sauvegardé la partie » ; `emerald3ds.sav` 131 072 octets créé par l'application (uid app) ; aucune ligne `write failed` dans `port.log` |
 | Validité Gen III de la sauvegarde | **PASS** | `pkhex_check` : emplacement 1 complet, compteur 1, 14/14 secteurs valides (signature + somme), emplacement 0 vierge (aucun Pokémon à ce stade) ; analyse « non qualifiée » comme prévu |
 | Fermeture forcée et reprise | **PASS** | `am force-stop` puis relance : même pièce, même position ; SHA de la sauvegarde identique avant/après |
