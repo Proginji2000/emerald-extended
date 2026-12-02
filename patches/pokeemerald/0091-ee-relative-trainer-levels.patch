@@ -1,0 +1,218 @@
+Emerald Extended: relative trainer levels and the difficulty reference (EE-015).
+
+A trainer mon level >= EE_RELATIVE_LEVEL_BASE (200) is read as min(100, R + k),
+k = level - 200, R = VAR_EE_DIFFICULTY_REF (native var 0x409B, logical var:0x0004
+of tools/workshop/data/native_ids.json), frozen by the quest script with the new
+special EeComputeDifficultyRef (median of the three highest non-egg party levels).
+Vanilla trainers (levels 1..100) are unchanged. Readers patched: party creation,
+prize money, battle transition level sum. Used by tools/workshop (ee-pack/2).
+
+--- a/data/specials.inc
++++ b/data/specials.inc
+@@ -543,3 +543,4 @@
+ 	def_special LocalSession_Wait
+ 	def_special LocalSession_CanEnter
+ 	def_special LocalSession_Leave
++	def_special EeComputeDifficultyRef
+--- a/include/battle_main.h
++++ b/include/battle_main.h
+@@ -98,4 +98,9 @@
+ 
+ extern const u8 *const gStatusConditionStringsTable[7][2];
+ 
++// Emerald Extended: relative trainer levels (patch 0091).
++#define EE_RELATIVE_LEVEL_BASE 200
++u8 EeTrainerMonLevel(u8 lvl);
++void EeComputeDifficultyRef(void);
++
+ #endif // GUARD_BATTLE_MAIN_H
+--- a/include/constants/vars.h
++++ b/include/constants/vars.h
+@@ -174,6 +174,7 @@
+ #define VAR_LILYCOVE_CONTEST_LOBBY_STATE                 0x4099
+ #define VAR_RUSTURF_TUNNEL_STATE                         0x409A
+ #define VAR_UNUSED_0x409B                                0x409B // Unused Var
++#define VAR_EE_DIFFICULTY_REF                            VAR_UNUSED_0x409B // Emerald Extended difficulty_ref (var:0x0004), frozen at acceptance
+ #define VAR_ELITE_4_STATE                                0x409C
+ #define VAR_UNUSED_0x409D                                0x409D // Unused Var
+ #define VAR_MOSSDEEP_SPACE_CENTER_STAIR_GUARD_STATE      0x409E
+--- a/src/battle_main.c
++++ b/src/battle_main.c
+@@ -2021,6 +2021,55 @@
+     }
+ }
+ 
++// Emerald Extended: a trainer mon level >= EE_RELATIVE_LEVEL_BASE means min(100, R + k), with
++// k = level - EE_RELATIVE_LEVEL_BASE and R the difficulty reference frozen by the quest script.
++// Vanilla levels (1..100) are returned unchanged.
++u8 EeTrainerMonLevel(u8 lvl)
++{
++    u16 ref, level;
++
++    if (lvl < EE_RELATIVE_LEVEL_BASE)
++        return lvl;
++    ref = VarGet(VAR_EE_DIFFICULTY_REF);
++    if (ref == 0 || ref > MAX_LEVEL)
++        ref = 1;
++    level = ref + (lvl - EE_RELATIVE_LEVEL_BASE);
++    return level > MAX_LEVEL ? MAX_LEVEL : level;
++}
++
++// Emerald Extended (special): R = median of the three highest non-egg party levels; with two
++// members the mean rounded up, with one its level, with none 0 (the script refuses to start).
++void EeComputeDifficultyRef(void)
++{
++    u8 levels[PARTY_SIZE];
++    u8 count = 0, i, j, tmp;
++
++    for (i = 0; i < PARTY_SIZE; i++)
++    {
++        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) == SPECIES_NONE
++         || GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
++            continue;
++        levels[count++] = GetMonData(&gPlayerParty[i], MON_DATA_LEVEL);
++    }
++    for (i = 1; i < count; i++)
++    {
++        for (j = i; j > 0 && levels[j] > levels[j - 1]; j--)
++        {
++            tmp = levels[j];
++            levels[j] = levels[j - 1];
++            levels[j - 1] = tmp;
++        }
++    }
++    if (count == 0)
++        gSpecialVar_Result = 0;
++    else if (count == 1)
++        gSpecialVar_Result = levels[0];
++    else if (count == 2)
++        gSpecialVar_Result = (levels[0] + levels[1] + 1) / 2;
++    else
++        gSpecialVar_Result = levels[1];
++}
++
+ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum, bool8 firstTrainer)
+ {
+     u32 nameHash = 0;
+@@ -2075,7 +2124,7 @@
+ 
+                 personalityValue += nameHash << 8;
+                 fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
+-                CreateMon(&party[i], TRAINER_MON_SPECIES(partyData[i].species), partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
++                CreateMon(&party[i], TRAINER_MON_SPECIES(partyData[i].species), EeTrainerMonLevel(partyData[i].lvl), fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
+                 break;
+             }
+             case F_TRAINER_PARTY_CUSTOM_MOVESET:
+@@ -2087,7 +2136,7 @@
+ 
+                 personalityValue += nameHash << 8;
+                 fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
+-                CreateMon(&party[i], TRAINER_MON_SPECIES(partyData[i].species), partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
++                CreateMon(&party[i], TRAINER_MON_SPECIES(partyData[i].species), EeTrainerMonLevel(partyData[i].lvl), fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
+ 
+ #ifdef PORT_BRIDGE
+                 // A randomized species keeps the moves it learns by level:
+@@ -2110,7 +2159,7 @@
+ 
+                 personalityValue += nameHash << 8;
+                 fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
+-                CreateMon(&party[i], TRAINER_MON_SPECIES(partyData[i].species), partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
++                CreateMon(&party[i], TRAINER_MON_SPECIES(partyData[i].species), EeTrainerMonLevel(partyData[i].lvl), fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
+ 
+                 SetMonData(&party[i], MON_DATA_HELD_ITEM, &partyData[i].heldItem);
+                 break;
+@@ -2124,7 +2173,7 @@
+ 
+                 personalityValue += nameHash << 8;
+                 fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
+-                CreateMon(&party[i], TRAINER_MON_SPECIES(partyData[i].species), partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
++                CreateMon(&party[i], TRAINER_MON_SPECIES(partyData[i].species), EeTrainerMonLevel(partyData[i].lvl), fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
+ 
+                 SetMonData(&party[i], MON_DATA_HELD_ITEM, &partyData[i].heldItem);
+ 
+--- a/src/battle_script_commands.c
++++ b/src/battle_script_commands.c
+@@ -7,6 +7,7 @@
+ #include "3ds_video.h" // CtrVideo_SetLevelUpBox
+ #endif
+ #include "battle.h"
++#include "battle_main.h"
+ #include "battle_message.h"
+ #include "battle_anim.h"
+ #include "battle_ai_script_commands.h"
+@@ -5717,25 +5718,25 @@
+         case 0:
+             {
+                 const struct TrainerMonNoItemDefaultMoves *party = gTrainers[trainerId].party.NoItemDefaultMoves;
+-                lastMonLevel = party[gTrainers[trainerId].partySize - 1].lvl;
++                lastMonLevel = EeTrainerMonLevel(party[gTrainers[trainerId].partySize - 1].lvl);
+             }
+             break;
+         case F_TRAINER_PARTY_CUSTOM_MOVESET:
+             {
+                 const struct TrainerMonNoItemCustomMoves *party = gTrainers[trainerId].party.NoItemCustomMoves;
+-                lastMonLevel = party[gTrainers[trainerId].partySize - 1].lvl;
++                lastMonLevel = EeTrainerMonLevel(party[gTrainers[trainerId].partySize - 1].lvl);
+             }
+             break;
+         case F_TRAINER_PARTY_HELD_ITEM:
+             {
+                 const struct TrainerMonItemDefaultMoves *party = gTrainers[trainerId].party.ItemDefaultMoves;
+-                lastMonLevel = party[gTrainers[trainerId].partySize - 1].lvl;
++                lastMonLevel = EeTrainerMonLevel(party[gTrainers[trainerId].partySize - 1].lvl);
+             }
+             break;
+         case F_TRAINER_PARTY_CUSTOM_MOVESET | F_TRAINER_PARTY_HELD_ITEM:
+             {
+                 const struct TrainerMonItemCustomMoves *party = gTrainers[trainerId].party.ItemCustomMoves;
+-                lastMonLevel = party[gTrainers[trainerId].partySize - 1].lvl;
++                lastMonLevel = EeTrainerMonLevel(party[gTrainers[trainerId].partySize - 1].lvl);
+             }
+             break;
+         }
+--- a/src/battle_setup.c
++++ b/src/battle_setup.c
+@@ -6,6 +6,7 @@
+ #include "port_platform.h"
+ #endif
+ #include "battle.h"
++#include "battle_main.h"
+ #include "battle_setup.h"
+ #include "battle_transition.h"
+ #include "main.h"
+@@ -761,7 +762,7 @@
+             const struct TrainerMonNoItemDefaultMoves *party;
+             party = gTrainers[opponentId].party.NoItemDefaultMoves;
+             for (i = 0; i < count; i++)
+-                sum += party[i].lvl;
++                sum += EeTrainerMonLevel(party[i].lvl);
+         }
+         break;
+     case F_TRAINER_PARTY_CUSTOM_MOVESET:
+@@ -769,7 +770,7 @@
+             const struct TrainerMonNoItemCustomMoves *party;
+             party = gTrainers[opponentId].party.NoItemCustomMoves;
+             for (i = 0; i < count; i++)
+-                sum += party[i].lvl;
++                sum += EeTrainerMonLevel(party[i].lvl);
+         }
+         break;
+     case F_TRAINER_PARTY_HELD_ITEM:
+@@ -777,7 +778,7 @@
+             const struct TrainerMonItemDefaultMoves *party;
+             party = gTrainers[opponentId].party.ItemDefaultMoves;
+             for (i = 0; i < count; i++)
+-                sum += party[i].lvl;
++                sum += EeTrainerMonLevel(party[i].lvl);
+         }
+         break;
+     case F_TRAINER_PARTY_CUSTOM_MOVESET | F_TRAINER_PARTY_HELD_ITEM:
+@@ -785,7 +786,7 @@
+             const struct TrainerMonItemCustomMoves *party;
+             party = gTrainers[opponentId].party.ItemCustomMoves;
+             for (i = 0; i < count; i++)
+-                sum += party[i].lvl;
++                sum += EeTrainerMonLevel(party[i].lvl);
+         }
+         break;
+     }
