@@ -1,0 +1,701 @@
+{
+  "version": 1,
+  "tree_commit": "76463dac15cad36aca5e2b3f6366abf9e53f814f",
+  "constants_sha256": "3aa158d123333220785c64debf9841187dad8f02cfed673de8956f70ced1fb8d",
+  "source": "tools/workshop/ee_ids.py audit (voir docs/workshop/NATIVE_ID_AUDIT.md)",
+  "ranges": {
+    "flag:global": {
+      "logical": [
+        "0x0001",
+        "0x0010"
+      ],
+      "logical_reserved": [
+        "0x0001",
+        "0x0010"
+      ],
+      "bound": 16
+    },
+    "flag:pilot": {
+      "logical": [
+        "0x0100",
+        "0x015C"
+      ],
+      "logical_reserved": [
+        "0x0100",
+        "0x01FF"
+      ],
+      "bound": 93
+    },
+    "var:global": {
+      "logical": [
+        "0x0001",
+        "0x0006"
+      ],
+      "logical_reserved": [
+        "0x0001",
+        "0x0006"
+      ],
+      "bound": 6
+    },
+    "var:pilot": {
+      "logical": [
+        "0x0100",
+        "0x010D"
+      ],
+      "logical_reserved": [
+        "0x0100",
+        "0x01FF"
+      ],
+      "bound": 14
+    }
+  },
+  "flags": {
+    "flag:0x0001": {
+      "native": "0x264",
+      "symbol": "FLAG_UNUSED_0x264",
+      "define": "include/constants/flags.h:659"
+    },
+    "flag:0x0002": {
+      "native": "0x265",
+      "symbol": "FLAG_UNUSED_0x265",
+      "define": "include/constants/flags.h:660"
+    },
+    "flag:0x0003": {
+      "native": "0x266",
+      "symbol": "FLAG_UNUSED_0x266",
+      "define": "include/constants/flags.h:661"
+    },
+    "flag:0x0004": {
+      "native": "0x267",
+      "symbol": "FLAG_UNUSED_0x267",
+      "define": "include/constants/flags.h:662"
+    },
+    "flag:0x0005": {
+      "native": "0x268",
+      "symbol": "FLAG_UNUSED_0x268",
+      "define": "include/constants/flags.h:663"
+    },
+    "flag:0x0006": {
+      "native": "0x269",
+      "symbol": "FLAG_UNUSED_0x269",
+      "define": "include/constants/flags.h:664"
+    },
+    "flag:0x0007": {
+      "native": "0x26A",
+      "symbol": "FLAG_UNUSED_0x26A",
+      "define": "include/constants/flags.h:665"
+    },
+    "flag:0x0008": {
+      "native": "0x26B",
+      "symbol": "FLAG_UNUSED_0x26B",
+      "define": "include/constants/flags.h:666"
+    },
+    "flag:0x0009": {
+      "native": "0x26C",
+      "symbol": "FLAG_UNUSED_0x26C",
+      "define": "include/constants/flags.h:667"
+    },
+    "flag:0x000A": {
+      "native": "0x26D",
+      "symbol": "FLAG_UNUSED_0x26D",
+      "define": "include/constants/flags.h:668"
+    },
+    "flag:0x000B": {
+      "native": "0x26E",
+      "symbol": "FLAG_UNUSED_0x26E",
+      "define": "include/constants/flags.h:669"
+    },
+    "flag:0x000C": {
+      "native": "0x26F",
+      "symbol": "FLAG_UNUSED_0x26F",
+      "define": "include/constants/flags.h:670"
+    },
+    "flag:0x000D": {
+      "native": "0x270",
+      "symbol": "FLAG_UNUSED_0x270",
+      "define": "include/constants/flags.h:671"
+    },
+    "flag:0x000E": {
+      "native": "0x271",
+      "symbol": "FLAG_UNUSED_0x271",
+      "define": "include/constants/flags.h:672"
+    },
+    "flag:0x000F": {
+      "native": "0x272",
+      "symbol": "FLAG_UNUSED_0x272",
+      "define": "include/constants/flags.h:673"
+    },
+    "flag:0x0010": {
+      "native": "0x273",
+      "symbol": "FLAG_UNUSED_0x273",
+      "define": "include/constants/flags.h:674"
+    },
+    "flag:0x0100": {
+      "native": "0x493",
+      "symbol": "FLAG_UNUSED_0x493",
+      "define": "include/constants/flags.h:1225"
+    },
+    "flag:0x0101": {
+      "native": "0x494",
+      "symbol": "FLAG_UNUSED_0x494",
+      "define": "include/constants/flags.h:1226"
+    },
+    "flag:0x0102": {
+      "native": "0x495",
+      "symbol": "FLAG_UNUSED_0x495",
+      "define": "include/constants/flags.h:1227"
+    },
+    "flag:0x0103": {
+      "native": "0x496",
+      "symbol": "FLAG_UNUSED_0x496",
+      "define": "include/constants/flags.h:1228"
+    },
+    "flag:0x0104": {
+      "native": "0x497",
+      "symbol": "FLAG_UNUSED_0x497",
+      "define": "include/constants/flags.h:1229"
+    },
+    "flag:0x0105": {
+      "native": "0x498",
+      "symbol": "FLAG_UNUSED_0x498",
+      "define": "include/constants/flags.h:1230"
+    },
+    "flag:0x0106": {
+      "native": "0x499",
+      "symbol": "FLAG_UNUSED_0x499",
+      "define": "include/constants/flags.h:1231"
+    },
+    "flag:0x0107": {
+      "native": "0x49A",
+      "symbol": "FLAG_UNUSED_0x49A",
+      "define": "include/constants/flags.h:1232"
+    },
+    "flag:0x0108": {
+      "native": "0x49B",
+      "symbol": "FLAG_UNUSED_0x49B",
+      "define": "include/constants/flags.h:1233"
+    },
+    "flag:0x0109": {
+      "native": "0x49C",
+      "symbol": "FLAG_UNUSED_0x49C",
+      "define": "include/constants/flags.h:1234"
+    },
+    "flag:0x010A": {
+      "native": "0x49D",
+      "symbol": "FLAG_UNUSED_0x49D",
+      "define": "include/constants/flags.h:1235"
+    },
+    "flag:0x010B": {
+      "native": "0x49E",
+      "symbol": "FLAG_UNUSED_0x49E",
+      "define": "include/constants/flags.h:1236"
+    },
+    "flag:0x010C": {
+      "native": "0x49F",
+      "symbol": "FLAG_UNUSED_0x49F",
+      "define": "include/constants/flags.h:1237"
+    },
+    "flag:0x010D": {
+      "native": "0x4A0",
+      "symbol": "FLAG_UNUSED_0x4A0",
+      "define": "include/constants/flags.h:1238"
+    },
+    "flag:0x010E": {
+      "native": "0x4A1",
+      "symbol": "FLAG_UNUSED_0x4A1",
+      "define": "include/constants/flags.h:1239"
+    },
+    "flag:0x010F": {
+      "native": "0x4A2",
+      "symbol": "FLAG_UNUSED_0x4A2",
+      "define": "include/constants/flags.h:1240"
+    },
+    "flag:0x0110": {
+      "native": "0x4A3",
+      "symbol": "FLAG_UNUSED_0x4A3",
+      "define": "include/constants/flags.h:1241"
+    },
+    "flag:0x0111": {
+      "native": "0x4A4",
+      "symbol": "FLAG_UNUSED_0x4A4",
+      "define": "include/constants/flags.h:1242"
+    },
+    "flag:0x0112": {
+      "native": "0x4A5",
+      "symbol": "FLAG_UNUSED_0x4A5",
+      "define": "include/constants/flags.h:1243"
+    },
+    "flag:0x0113": {
+      "native": "0x4A6",
+      "symbol": "FLAG_UNUSED_0x4A6",
+      "define": "include/constants/flags.h:1244"
+    },
+    "flag:0x0114": {
+      "native": "0x4A7",
+      "symbol": "FLAG_UNUSED_0x4A7",
+      "define": "include/constants/flags.h:1245"
+    },
+    "flag:0x0115": {
+      "native": "0x4A8",
+      "symbol": "FLAG_UNUSED_0x4A8",
+      "define": "include/constants/flags.h:1246"
+    },
+    "flag:0x0116": {
+      "native": "0x4A9",
+      "symbol": "FLAG_UNUSED_0x4A9",
+      "define": "include/constants/flags.h:1247"
+    },
+    "flag:0x0117": {
+      "native": "0x4AA",
+      "symbol": "FLAG_UNUSED_0x4AA",
+      "define": "include/constants/flags.h:1248"
+    },
+    "flag:0x0118": {
+      "native": "0x4AB",
+      "symbol": "FLAG_UNUSED_0x4AB",
+      "define": "include/constants/flags.h:1249"
+    },
+    "flag:0x0119": {
+      "native": "0x4AC",
+      "symbol": "FLAG_UNUSED_0x4AC",
+      "define": "include/constants/flags.h:1250"
+    },
+    "flag:0x011A": {
+      "native": "0x4AD",
+      "symbol": "FLAG_UNUSED_0x4AD",
+      "define": "include/constants/flags.h:1251"
+    },
+    "flag:0x011B": {
+      "native": "0x4AE",
+      "symbol": "FLAG_UNUSED_0x4AE",
+      "define": "include/constants/flags.h:1252"
+    },
+    "flag:0x011C": {
+      "native": "0x4AF",
+      "symbol": "FLAG_UNUSED_0x4AF",
+      "define": "include/constants/flags.h:1253"
+    },
+    "flag:0x011D": {
+      "native": "0x4B0",
+      "symbol": "FLAG_UNUSED_0x4B0",
+      "define": "include/constants/flags.h:1254"
+    },
+    "flag:0x011E": {
+      "native": "0x4B1",
+      "symbol": "FLAG_UNUSED_0x4B1",
+      "define": "include/constants/flags.h:1255"
+    },
+    "flag:0x011F": {
+      "native": "0x4B2",
+      "symbol": "FLAG_UNUSED_0x4B2",
+      "define": "include/constants/flags.h:1256"
+    },
+    "flag:0x0120": {
+      "native": "0x4B3",
+      "symbol": "FLAG_UNUSED_0x4B3",
+      "define": "include/constants/flags.h:1257"
+    },
+    "flag:0x0121": {
+      "native": "0x4B4",
+      "symbol": "FLAG_UNUSED_0x4B4",
+      "define": "include/constants/flags.h:1258"
+    },
+    "flag:0x0122": {
+      "native": "0x4B5",
+      "symbol": "FLAG_UNUSED_0x4B5",
+      "define": "include/constants/flags.h:1259"
+    },
+    "flag:0x0123": {
+      "native": "0x4B6",
+      "symbol": "FLAG_UNUSED_0x4B6",
+      "define": "include/constants/flags.h:1260"
+    },
+    "flag:0x0124": {
+      "native": "0x4B7",
+      "symbol": "FLAG_UNUSED_0x4B7",
+      "define": "include/constants/flags.h:1261"
+    },
+    "flag:0x0125": {
+      "native": "0x4B8",
+      "symbol": "FLAG_UNUSED_0x4B8",
+      "define": "include/constants/flags.h:1262"
+    },
+    "flag:0x0126": {
+      "native": "0x4B9",
+      "symbol": "FLAG_UNUSED_0x4B9",
+      "define": "include/constants/flags.h:1263"
+    },
+    "flag:0x0127": {
+      "native": "0x4BA",
+      "symbol": "FLAG_UNUSED_0x4BA",
+      "define": "include/constants/flags.h:1264"
+    },
+    "flag:0x0128": {
+      "native": "0x4BB",
+      "symbol": "FLAG_UNUSED_0x4BB",
+      "define": "include/constants/flags.h:1265"
+    },
+    "flag:0x0129": {
+      "native": "0x4BC",
+      "symbol": "FLAG_UNUSED_0x4BC",
+      "define": "include/constants/flags.h:1266"
+    },
+    "flag:0x012A": {
+      "native": "0x4BD",
+      "symbol": "FLAG_UNUSED_0x4BD",
+      "define": "include/constants/flags.h:1267"
+    },
+    "flag:0x012B": {
+      "native": "0x4BE",
+      "symbol": "FLAG_UNUSED_0x4BE",
+      "define": "include/constants/flags.h:1268"
+    },
+    "flag:0x012C": {
+      "native": "0x4BF",
+      "symbol": "FLAG_UNUSED_0x4BF",
+      "define": "include/constants/flags.h:1269"
+    },
+    "flag:0x012D": {
+      "native": "0x4C0",
+      "symbol": "FLAG_UNUSED_0x4C0",
+      "define": "include/constants/flags.h:1270"
+    },
+    "flag:0x012E": {
+      "native": "0x4C1",
+      "symbol": "FLAG_UNUSED_0x4C1",
+      "define": "include/constants/flags.h:1271"
+    },
+    "flag:0x012F": {
+      "native": "0x4C2",
+      "symbol": "FLAG_UNUSED_0x4C2",
+      "define": "include/constants/flags.h:1272"
+    },
+    "flag:0x0130": {
+      "native": "0x4C3",
+      "symbol": "FLAG_UNUSED_0x4C3",
+      "define": "include/constants/flags.h:1273"
+    },
+    "flag:0x0131": {
+      "native": "0x4C4",
+      "symbol": "FLAG_UNUSED_0x4C4",
+      "define": "include/constants/flags.h:1274"
+    },
+    "flag:0x0132": {
+      "native": "0x4C5",
+      "symbol": "FLAG_UNUSED_0x4C5",
+      "define": "include/constants/flags.h:1275"
+    },
+    "flag:0x0133": {
+      "native": "0x4C6",
+      "symbol": "FLAG_UNUSED_0x4C6",
+      "define": "include/constants/flags.h:1276"
+    },
+    "flag:0x0134": {
+      "native": "0x4C7",
+      "symbol": "FLAG_UNUSED_0x4C7",
+      "define": "include/constants/flags.h:1277"
+    },
+    "flag:0x0135": {
+      "native": "0x4C8",
+      "symbol": "FLAG_UNUSED_0x4C8",
+      "define": "include/constants/flags.h:1278"
+    },
+    "flag:0x0136": {
+      "native": "0x4C9",
+      "symbol": "FLAG_UNUSED_0x4C9",
+      "define": "include/constants/flags.h:1279"
+    },
+    "flag:0x0137": {
+      "native": "0x4CA",
+      "symbol": "FLAG_UNUSED_0x4CA",
+      "define": "include/constants/flags.h:1280"
+    },
+    "flag:0x0138": {
+      "native": "0x4CB",
+      "symbol": "FLAG_UNUSED_0x4CB",
+      "define": "include/constants/flags.h:1281"
+    },
+    "flag:0x0139": {
+      "native": "0x4CC",
+      "symbol": "FLAG_UNUSED_0x4CC",
+      "define": "include/constants/flags.h:1282"
+    },
+    "flag:0x013A": {
+      "native": "0x4CD",
+      "symbol": "FLAG_UNUSED_0x4CD",
+      "define": "include/constants/flags.h:1283"
+    },
+    "flag:0x013B": {
+      "native": "0x4CE",
+      "symbol": "FLAG_UNUSED_0x4CE",
+      "define": "include/constants/flags.h:1284"
+    },
+    "flag:0x013C": {
+      "native": "0x4CF",
+      "symbol": "FLAG_UNUSED_0x4CF",
+      "define": "include/constants/flags.h:1285"
+    },
+    "flag:0x013D": {
+      "native": "0x4D0",
+      "symbol": "FLAG_UNUSED_0x4D0",
+      "define": "include/constants/flags.h:1286"
+    },
+    "flag:0x013E": {
+      "native": "0x4D1",
+      "symbol": "FLAG_UNUSED_0x4D1",
+      "define": "include/constants/flags.h:1287"
+    },
+    "flag:0x013F": {
+      "native": "0x4D2",
+      "symbol": "FLAG_UNUSED_0x4D2",
+      "define": "include/constants/flags.h:1288"
+    },
+    "flag:0x0140": {
+      "native": "0x4D3",
+      "symbol": "FLAG_UNUSED_0x4D3",
+      "define": "include/constants/flags.h:1289"
+    },
+    "flag:0x0141": {
+      "native": "0x4D4",
+      "symbol": "FLAG_UNUSED_0x4D4",
+      "define": "include/constants/flags.h:1290"
+    },
+    "flag:0x0142": {
+      "native": "0x4D5",
+      "symbol": "FLAG_UNUSED_0x4D5",
+      "define": "include/constants/flags.h:1291"
+    },
+    "flag:0x0143": {
+      "native": "0x4D6",
+      "symbol": "FLAG_UNUSED_0x4D6",
+      "define": "include/constants/flags.h:1292"
+    },
+    "flag:0x0144": {
+      "native": "0x4D7",
+      "symbol": "FLAG_UNUSED_0x4D7",
+      "define": "include/constants/flags.h:1293"
+    },
+    "flag:0x0145": {
+      "native": "0x4D8",
+      "symbol": "FLAG_UNUSED_0x4D8",
+      "define": "include/constants/flags.h:1294"
+    },
+    "flag:0x0146": {
+      "native": "0x4D9",
+      "symbol": "FLAG_UNUSED_0x4D9",
+      "define": "include/constants/flags.h:1295"
+    },
+    "flag:0x0147": {
+      "native": "0x4DA",
+      "symbol": "FLAG_UNUSED_0x4DA",
+      "define": "include/constants/flags.h:1296"
+    },
+    "flag:0x0148": {
+      "native": "0x4DB",
+      "symbol": "FLAG_UNUSED_0x4DB",
+      "define": "include/constants/flags.h:1297"
+    },
+    "flag:0x0149": {
+      "native": "0x4DC",
+      "symbol": "FLAG_UNUSED_0x4DC",
+      "define": "include/constants/flags.h:1298"
+    },
+    "flag:0x014A": {
+      "native": "0x4DD",
+      "symbol": "FLAG_UNUSED_0x4DD",
+      "define": "include/constants/flags.h:1299"
+    },
+    "flag:0x014B": {
+      "native": "0x4DE",
+      "symbol": "FLAG_UNUSED_0x4DE",
+      "define": "include/constants/flags.h:1300"
+    },
+    "flag:0x014C": {
+      "native": "0x4DF",
+      "symbol": "FLAG_UNUSED_0x4DF",
+      "define": "include/constants/flags.h:1301"
+    },
+    "flag:0x014D": {
+      "native": "0x4E0",
+      "symbol": "FLAG_UNUSED_0x4E0",
+      "define": "include/constants/flags.h:1302"
+    },
+    "flag:0x014E": {
+      "native": "0x4E1",
+      "symbol": "FLAG_UNUSED_0x4E1",
+      "define": "include/constants/flags.h:1303"
+    },
+    "flag:0x014F": {
+      "native": "0x4E2",
+      "symbol": "FLAG_UNUSED_0x4E2",
+      "define": "include/constants/flags.h:1304"
+    },
+    "flag:0x0150": {
+      "native": "0x4E3",
+      "symbol": "FLAG_UNUSED_0x4E3",
+      "define": "include/constants/flags.h:1305"
+    },
+    "flag:0x0151": {
+      "native": "0x4E4",
+      "symbol": "FLAG_UNUSED_0x4E4",
+      "define": "include/constants/flags.h:1306"
+    },
+    "flag:0x0152": {
+      "native": "0x4E5",
+      "symbol": "FLAG_UNUSED_0x4E5",
+      "define": "include/constants/flags.h:1307"
+    },
+    "flag:0x0153": {
+      "native": "0x4E6",
+      "symbol": "FLAG_UNUSED_0x4E6",
+      "define": "include/constants/flags.h:1308"
+    },
+    "flag:0x0154": {
+      "native": "0x4E7",
+      "symbol": "FLAG_UNUSED_0x4E7",
+      "define": "include/constants/flags.h:1309"
+    },
+    "flag:0x0155": {
+      "native": "0x4E8",
+      "symbol": "FLAG_UNUSED_0x4E8",
+      "define": "include/constants/flags.h:1310"
+    },
+    "flag:0x0156": {
+      "native": "0x4E9",
+      "symbol": "FLAG_UNUSED_0x4E9",
+      "define": "include/constants/flags.h:1311"
+    },
+    "flag:0x0157": {
+      "native": "0x4EA",
+      "symbol": "FLAG_UNUSED_0x4EA",
+      "define": "include/constants/flags.h:1312"
+    },
+    "flag:0x0158": {
+      "native": "0x4EB",
+      "symbol": "FLAG_UNUSED_0x4EB",
+      "define": "include/constants/flags.h:1313"
+    },
+    "flag:0x0159": {
+      "native": "0x4EC",
+      "symbol": "FLAG_UNUSED_0x4EC",
+      "define": "include/constants/flags.h:1314"
+    },
+    "flag:0x015A": {
+      "native": "0x4ED",
+      "symbol": "FLAG_UNUSED_0x4ED",
+      "define": "include/constants/flags.h:1315"
+    },
+    "flag:0x015B": {
+      "native": "0x4EE",
+      "symbol": "FLAG_UNUSED_0x4EE",
+      "define": "include/constants/flags.h:1316"
+    },
+    "flag:0x015C": {
+      "native": "0x4EF",
+      "symbol": "FLAG_UNUSED_0x4EF",
+      "define": "include/constants/flags.h:1317"
+    }
+  },
+  "vars": {
+    "var:0x0001": {
+      "native": "0x4083",
+      "symbol": "VAR_UNUSED_0x4083",
+      "define": "include/constants/vars.h:152"
+    },
+    "var:0x0002": {
+      "native": "0x408B",
+      "symbol": "VAR_UNUSED_0x408B",
+      "define": "include/constants/vars.h:160"
+    },
+    "var:0x0003": {
+      "native": "0x4091",
+      "symbol": "VAR_UNUSED_0x4091",
+      "define": "include/constants/vars.h:166"
+    },
+    "var:0x0004": {
+      "native": "0x409B",
+      "symbol": "VAR_UNUSED_0x409B",
+      "define": "include/constants/vars.h:176"
+    },
+    "var:0x0005": {
+      "native": "0x409D",
+      "symbol": "VAR_UNUSED_0x409D",
+      "define": "include/constants/vars.h:178"
+    },
+    "var:0x0006": {
+      "native": "0x40A1",
+      "symbol": "VAR_UNUSED_0x40A1",
+      "define": "include/constants/vars.h:182"
+    },
+    "var:0x0100": {
+      "native": "0x40A8",
+      "symbol": "VAR_UNUSED_0x40A8",
+      "define": "include/constants/vars.h:189"
+    },
+    "var:0x0101": {
+      "native": "0x40B8",
+      "symbol": "VAR_UNUSED_0x40B8",
+      "define": "include/constants/vars.h:205"
+    },
+    "var:0x0102": {
+      "native": "0x40BB",
+      "symbol": "VAR_UNUSED_0x40BB",
+      "define": "include/constants/vars.h:208"
+    },
+    "var:0x0103": {
+      "native": "0x40DB",
+      "symbol": "VAR_UNUSED_0x40DB",
+      "define": "include/constants/vars.h:240"
+    },
+    "var:0x0104": {
+      "native": "0x40DC",
+      "symbol": "VAR_UNUSED_0x40DC",
+      "define": "include/constants/vars.h:241"
+    },
+    "var:0x0105": {
+      "native": "0x40E5",
+      "symbol": "VAR_UNUSED_0x40E5",
+      "define": "include/constants/vars.h:250"
+    },
+    "var:0x0106": {
+      "native": "0x40F8",
+      "symbol": "VAR_UNUSED_0x40F8",
+      "define": "include/constants/vars.h:269"
+    },
+    "var:0x0107": {
+      "native": "0x40F9",
+      "symbol": "VAR_UNUSED_0x40F9",
+      "define": "include/constants/vars.h:270"
+    },
+    "var:0x0108": {
+      "native": "0x40FA",
+      "symbol": "VAR_UNUSED_0x40FA",
+      "define": "include/constants/vars.h:271"
+    },
+    "var:0x0109": {
+      "native": "0x40FB",
+      "symbol": "VAR_UNUSED_0x40FB",
+      "define": "include/constants/vars.h:272"
+    },
+    "var:0x010A": {
+      "native": "0x40FC",
+      "symbol": "VAR_UNUSED_0x40FC",
+      "define": "include/constants/vars.h:273"
+    },
+    "var:0x010B": {
+      "native": "0x40FD",
+      "symbol": "VAR_UNUSED_0x40FD",
+      "define": "include/constants/vars.h:274"
+    },
+    "var:0x010C": {
+      "native": "0x40FE",
+      "symbol": "VAR_UNUSED_0x40FE",
+      "define": "include/constants/vars.h:275"
+    },
+    "var:0x010D": {
+      "native": "0x40FF",
+      "symbol": "VAR_UNUSED_0x40FF",
+      "define": "include/constants/vars.h:276"
+    }
+  }
+}
