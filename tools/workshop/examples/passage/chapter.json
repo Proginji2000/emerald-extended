@@ -65,7 +65,7 @@
    "id": "acces_c",
    "group": 1000,
    "num": 0,
-   "description": "Accès C près de la sortie est de Clémenti-Ville ; variante post-acceptation, géométrie à relever"
+   "description": "Accès C : bord est de Clémenti-Ville (chemin vanilla x=19, y=8..11), connexion gardée vers route_r ; voir docs/workshop/PASSAGE_LEVEL_DESIGN.md"
   },
   {
    "id": "route_r",
@@ -358,7 +358,7 @@
    "id": "ee.pilote.t1",
    "registry_id": 1200256,
    "class": "Promeneur",
-   "name_fr": "Bastien",
+   "name_fr": "Mathis",
    "map": "route_r",
    "requires": [
     1000256
@@ -487,7 +487,7 @@
     ],
     [
      "Rien ne presse : vas-y quand",
-     "tu veux, à Clémenti-Ville."
+     "tu veux, au laboratoire."
     ]
    ]
   },

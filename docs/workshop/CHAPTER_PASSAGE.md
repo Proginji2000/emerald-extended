@@ -10,11 +10,11 @@ Fichiers (`tools/workshop/examples/passage/`) :
 
 ## Ce que le pack implémente maintenant
 
-FAIT (validé par `ee validate`, sans arbre) :
+FAIT (révisé le 2 décembre 2026, `ee validate --tree --strict` PASS sur une copie d'arbre FR ; plan complet et preuves : [PASSAGE_LEVEL_DESIGN.md](PASSAGE_LEVEL_DESIGN.md)) :
 
-- Carte 24 x 20, tuiles vanilla de l'arbre FR déjà utilisées par `aube` (herbe 1, hautes herbes 13, arbre 468). Aucune eau, corniche ni tuile inventée. Bloc d'arbres central = « ouvrage » abstrait ; boucle libre autour ; alcôve de dresseuse à un seul accès ; sens unique absent, retour libre.
-- Attache `MAP_ROUTE101` / `right` / décalage -6, copie de `aube` (arête mesurée sur l'arbre FR). La Route 101 est donc à l'EST de la carte ; le panneau d'accès le dit (« Sortie à l'est »). Sens vérifié sur le retour Thor d'Aube : `right` = voisine à droite de la nouvelle carte.
-- 2 PNJ (technicien, assistante de Seko), 5 panneaux (accès, repères A/B/C, pupitre), 2 dresseurs (promeneur T1, exploratrice T3), table de rencontres de 12 emplacements, dialogues FR en pages de 2 lignes (30 caractères maximum, plafond d'`aube`).
+- Carte 30 x 20 : bassin alimenté par le nord, digue rocheuse avec entrée de l'ouvrage D (fermée en `/1`), berges, boucle sud, alcôve est. Arbres en blocs 2 x 2 réels (468/469/476/477), eau décorative bloquante (ni Surf ni pêche), aucune haute herbe.
+- Attache `MAP_OLDALE_TOWN` / `left` / décalage 0 : la route R prolonge le chemin vanilla sans issue du bord est de Clémenti-Ville (x=19, y=8..11). L'arête ouest de la Route 101 reste réservée à `aube`.
+- 2 PNJ (technicien, assistante), 2 panneaux (accès, repère A), 2 dresseurs (Campeur T1, Pique-niqueuse T3) ; repères B, C et commandes appartiennent à D. Dialogues mesurés au pixel : 152 px au plus pour 216 px.
 - Les repères portent forme et lettre ; leur texte donne la solution `A=0, B=1, C=1` sans exiger la couleur.
 
 Manifeste V2 (validé : PASS, 0 avertissement, 6 points NOT MEASURED) :
@@ -25,17 +25,16 @@ Manifeste V2 (validé : PASS, 0 avertissement, 6 points NOT MEASURED) :
 
 Écarts assumés :
 
-- La spec ne prévoit pas de rencontre sauvage nouvelle. Le pack en porte une, demandée par la tâche : espèces et niveaux 3 à 5 de la Route 101 (déjà dans `aube`), aucune espèce nouvelle. Pour la retirer, supprimer `encounters` et les hautes herbes.
+- Aucune rencontre sauvage, conformément à la spec (la table copiée d'`aube` est supprimée).
 - Niveaux des dresseurs du pack fixes (R = 60 : 63 et 65), car `ee-pack/1` n'a pas de niveau relatif. Le manifeste garde `ref_offset`.
-- Classe, image et sprite des dresseurs, sprite des PNJ et musique : constantes d'`aube` (YOUNGSTER, BOY_1, MUS_ROUTE101) faute d'arbre pour en vérifier d'autres. Espèces `SPECIES_LINOONE/SWELLOW/GRAVELER/ROSELIA` : noms de décompilation usuels, **non vérifiés** ; `ee validate --tree` les contrôle.
-- `aube` et `passage` s'attachent tous deux à `MAP_ROUTE101` côté `right` : ne pas appliquer les deux dans la même copie d'arbre avant d'avoir mesuré un autre bord.
-- Les actes sont tous `open: true` (le verrouillage par acte n'est pas implémenté) : le pack est donc visible aussi en monde I. L'exigence « accès gardé avant II » reste ouverte.
+- **Bloquant pour toute diffusion (P1)** : `ee-pack/1` crée une connexion permanente ; la garde « mission acceptée » exigée avant tout accès n'existe pas encore. Le pack ne s'applique qu'à une copie d'arbre de travail tant que la connexion gardée d'`ee-pack/2` n'est pas livrée.
+- Les actes sont tous `open: true` (le verrouillage par acte n'est pas implémenté).
 
 ## Ce que `ee` ne sait pas exprimer encore
 
 | Besoin | Manque | Travail minimal |
 | --- | --- | --- |
-| Invitation de la mère après les événements post-Ligue | `ee` ne modifie pas les scripts vanilla ; pas de `coord_events` ni de condition de flag | Patch `data/maps/LittlerootTown_PlayersHouse_1F/scripts.inc` posé par le moteur, lisant un flag sidecar ; sinon PNJ conditionné par flag. Ne pas toucher au dialogue d'origine. |
+| Invitation de la mère après les événements post-Ligue | `ee` ne modifie pas les scripts vanilla ; pas de `coord_events` ni de condition de flag | Patch `data/maps/LittlerootTown_BrendansHouse_1F/scripts.inc` et `LittlerootTown_MaysHouse_1F/scripts.inc` (maison selon le personnage)` posé par le moteur, lisant un flag sidecar ; sinon PNJ conditionné par flag. Ne pas toucher au dialogue d'origine. |
 | Intérieur du laboratoire de Seko (seconde carte) | Un pack = une carte ; `warps` vides ; pas de carte liée | Support multi-cartes (`maps[]`) avec warps réciproques et validation des paires ; en attendant, réutiliser un lieu vanilla via adaptateur. |
 | Énigme à 3 vannes, verrou, animation d'eau | Aucun script, flag ni état par PNJ, panneau ou tuile ; pas de tuile dynamique | Scripts `ee` (conditions, `setflag`, `setvar`, changement de metatile), accès sidecar typé, validation du graphe des 8 combinaisons. |
 | Dresseur T2 sur passerelle, annexe basse | Pas de seconde carte ni de zone à deux niveaux | Support multi-cartes ; tuiles de passerelle vanilla à relever. |
