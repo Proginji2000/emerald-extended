@@ -1212,7 +1212,15 @@ def _validate(pack, tree, table, rep):
             err('adapter %s : vise une carte du pack' % ad['map'])
         if tree:
             try:
-                ee_tree.map_json(tree, ad['map'])
+                _, vdata = ee_tree.map_json(tree, ad['map'])
+                vw, vh, vblocks = ee_tree.layout_blocks(tree, vdata['layout'])
+                vtaken = {(o['x'], o['y']) for o in vdata.get('object_events', [])
+                          if not str(o.get('local_id', '')).startswith('LOCALID_EE_')}
+                for o in ad.get('npcs', []) + ad.get('coord_events', []):
+                    if not (0 <= o['x'] < vw and 0 <= o['y'] < vh) or (vblocks[o['y'] * vw + o['x']] >> 10) & 3:
+                        err('adapter %s : %s (%d,%d) hors carte ou tuile bloquante' % (ad['map'], o['id'], o['x'], o['y']))
+                    elif o in ad.get('npcs', []) and (o['x'], o['y']) in vtaken:
+                        err('adapter %s : %s sur un objet vanilla' % (ad['map'], o['id']))
             except ee_tree.TreeError as exc:
                 err('adapter : %s' % exc)
         for c in ad.get('coord_events', []):

@@ -64,3 +64,35 @@ Le rapport suit STATUS / RESULT / CHANGES / VERIFICATION / RISKS / NEXT ACTION. 
 ## Portes non couvertes par ce flux
 
 Le code 0 du validateur n'est pas une acceptation. Restent hors de ce flux et NOT MEASURED : compilation des scripts, rendu FR réel sur Android et 3DS, légalité Gen III complète, sauvegarde/reprise/export, parcours humain sur Thor. Ils suivent `docs/architecture/PILOT_CHAPTER_SPEC.md` (P-01 à P-14) et `docs/workshop/TOOLING_AUDIT.md`.
+
+## Écrire un chapitre de quête (`ee-pack/2`)
+
+**Statut : outillé et compilé sur la copie d'arbre WSL ; jeu, sauvegarde/reprise et Thor NOT MEASURED.** Exemple complet : `tools/workshop/examples/quest_demo/pack.json` (exerce toutes les primitives). Mécanismes moteur réutilisés : [QUEST_MECHANISMS.md](QUEST_MECHANISMS.md). IDs natifs : [NATIVE_ID_AUDIT.md](NATIVE_ID_AUDIT.md). Les packs `ee-pack/1` (Aube) restent acceptés et produisent exactement les mêmes sorties (test `test_quest.AubeNonRegression`, script `tools/workshop/regress_aube.sh`).
+
+### Structure
+
+| Section | Contenu | Règles vérifiées par `ee validate` |
+|---|---|---|
+| `state.flags` / `state.vars` | nom → clé logique (`flag:0x0150`, `var:0x010A`) | clé liée dans `tools/workshop/data/native_ids.json` ; deux noms sur une clé = collision ; à l'`apply`, une clé pilote (`≥ 0x0100`) n'appartient qu'à un pack |
+| `masks` | nom → liste de flags (bit 0 = premier, écrit à droite : `"110"` = A=0, B=1, C=1) | 1 à 16 flags du pack |
+| `maps[]` | cartes `ee-pack/1` + `npcs[].script`, `signs[].script`, `coord_events`, `tile_rules`, `access`, `warps[].to`, `visible_if`/`hide_flag` | accessibilité par scénario de `tile_rules`, softlock, warps réciproques (ou `one_way`), comportement de warp de la tuile lu dans l'arbre, porte (`legend.door`) entrée par le dessous |
+| `access` | `open_if` (doit exiger `FLAG_SYS_GAME_CLEAR`) + `inside` (tuile de la zone) | `open_if` = condition d'une `tile_rule` ; zone inatteignable depuis les connexions publiques tant qu'elle est fausse, atteignable quand tout est ouvert |
+| `scripts` | actions nommées appelées par `{"call": nom}` | graphe d'appel sans cycle |
+| `adapters[]` | carte vanilla `MAP_*` + `npcs`, `signs`, `coord_events` | ajouts seulement ; déclencheur gardé par une var du pack ; tuile libre et non occupée (avec arbre) ; `setmetatile` interdit |
+| `battle_trainers` | dresseurs combattus par script (`{"battle": …}`) | mêmes règles que `trainers` |
+| `puzzle` | `mask`, `lock`, `requires`, `controls`, `solution` | exploration exhaustive des scripts réels des commandes : solution unique, retour à 000 depuis tout état déverrouillé, aucune impasse, verrou impossible sans `requires`, verrou jamais rouvert |
+| `journal` | `step_var`, `max_step`, `entries` (`if` → dialogue, du plus avancé au moins avancé), `default` | chaque entrée affichée pour au moins une étape ; génère le script `journal` |
+| `difficulty` | `var` liée à `var:0x0004` | niveaux `{"ref_offset": k}` ⇒ section présente ; patch 0091 posé par `ee apply --patches` |
+| `dialogues` | pages, ou `{"variants": [{"if", "pages"}], "default"}` | largeur en pixels contre l'arbre ; `{STR_VAR_n}` seulement après un `buffer_*`/`difficulty_preview` du même script |
+
+Actions : `msg`, `ask` (`yes`/`no`), `set`, `clear`, `toggle`, `setvar`, `addvar`, `step`, `if` (`cond`/`then`/`else`), `call`, `setmetatile`, `refresh_tiles`, `redraw`, `sound`, `reward` (`id`, `guard`, `item`/`count`, `money`, `then`, `already`), `battle` (`trainer`, `after`), `warp`, `buffer_number`, `buffer_text`, `difficulty_preview`, `difficulty_freeze` (`fail`), `hide`, `show`, `move_object`, `stop`. Conditions : `flag`, `not_flag`, `var` (`name`, `op`, `value`), `mask` (`name`, `value`), `all`, `any`, `not`. Seuls les flags/vars du pack sont modifiables ; quelques flags/vars vanilla sont lisibles (`FLAG_SYS_GAME_CLEAR`, `VAR_LITTLEROOT_HOUSES_STATE_MAY`…). Profondeur ≤ 6, ≤ 200 actions par script, pas de boucle : tout script termine.
+
+### Procédure
+
+1. Réservez les clés logiques auprès du coordinateur (une plage par chapitre dans `flag:0x0100..0x015C` et `var:0x0100..0x010D`).
+2. Écrivez `pack.json` (modèle : `quest_demo`) ; testez hors arbre : `python3 -I tools/workshop/ee.py validate <pack>`.
+3. Dans WSL, sur **votre** copie d'arbre : `ee validate <pack> --tree <copie> --strict`, puis `ee apply <pack> --tree <copie> --patches <dépôt>/patches/pokeemerald` (idempotent), puis `ee build --tree <copie> --repo <dépôt> --out <copie>/.ee/out`.
+4. Ajoutez vos tests dans `tools/workshop/tests/` ; `python3 -I -m unittest discover -s tools/workshop/tests` doit rester vert.
+5. Rapport : sorties réelles de `validate`, `apply`, `build` ; points NOT MEASURED (jeu, sauvegarde/reprise, Thor).
+
+**STOP** : clé logique non liée, ID natif signalé occupé par `ee_ids.py verify`, besoin de modifier un dialogue ou un flag vanilla, écriture hors de votre copie.
