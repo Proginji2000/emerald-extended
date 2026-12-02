@@ -1,0 +1,358 @@
+{
+  "schema": "ee-pack/1",
+  "id": "passage",
+  "title_fr": "Un passage à rétablir (route R)",
+  "map": {
+    "name": "EePassage",
+    "id": "MAP_EE_PASSAGE",
+    "group": "gMapGroup_Extended",
+    "num": 1,
+    "layout_id": "LAYOUT_EE_PASSAGE",
+    "primary": "gTileset_General",
+    "secondary": "gTileset_Petalburg",
+    "music": "MUS_ROUTE101",
+    "weather": "WEATHER_SUNNY",
+    "map_type": "MAP_TYPE_ROUTE",
+    "region_map_section": "MAPSEC_ROUTE_101",
+    "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+    "requires_flash": false,
+    "allow_cycling": true,
+    "allow_escaping": false,
+    "allow_running": true,
+    "show_map_name": true,
+    "width": 24,
+    "height": 20,
+    "border": [
+      468,
+      469,
+      476,
+      477
+    ],
+    "legend": {
+      ".": {
+        "name": "herbe",
+        "metatile": 1,
+        "collision": 0,
+        "elevation": 3
+      },
+      "g": {
+        "name": "hautes herbes",
+        "metatile": 13,
+        "collision": 0,
+        "elevation": 3,
+        "grass": true
+      },
+      "T": {
+        "name": "arbre",
+        "metatile": 468,
+        "collision": 1,
+        "elevation": 0,
+        "tree": true
+      }
+    },
+    "rows": [
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "T......T...............T",
+      "T......T...............T",
+      "TTT.TTT................T",
+      "T......................T",
+      "T......................T",
+      "T........TTTTTTTTT.....T",
+      "T........TTTTTTTTT.....T",
+      "T........TTTTTTTTT.....T",
+      "T........TTTTTTTTT......",
+      "T........TTTTTTTTT......",
+      "T........TTTTTTTTT......",
+      "T........TTTTTTTTT.....T",
+      "T........TTTTTTTTT.....T",
+      "T......................T",
+      "T...ggggg....ggggggg...T",
+      "T...ggggg....ggggggg...T",
+      "T...ggggg....ggggggg...T",
+      "T......................T",
+      "TTTTTTTTTTTTTTTTTTTTTTTT"
+    ]
+  },
+  "attach": [
+    {
+      "map": "MAP_ROUTE101",
+      "direction": "right",
+      "offset": -6
+    }
+  ],
+  "npcs": [
+    {
+      "id": "technicien",
+      "gfx": "OBJ_EVENT_GFX_BOY_1",
+      "x": 21,
+      "y": 7,
+      "movement": "MOVEMENT_TYPE_LOOK_AROUND",
+      "dialogue": "technicien"
+    },
+    {
+      "id": "assistante",
+      "gfx": "OBJ_EVENT_GFX_BOY_1",
+      "x": 3,
+      "y": 14,
+      "movement": "MOVEMENT_TYPE_LOOK_AROUND",
+      "dialogue": "assistante"
+    }
+  ],
+  "signs": [
+    {
+      "id": "panneau",
+      "x": 22,
+      "y": 8,
+      "dialogue": "panneau"
+    },
+    {
+      "id": "repere_a",
+      "x": 20,
+      "y": 4,
+      "dialogue": "repere_a"
+    },
+    {
+      "id": "repere_b",
+      "x": 11,
+      "y": 3,
+      "dialogue": "repere_b"
+    },
+    {
+      "id": "repere_c",
+      "x": 3,
+      "y": 11,
+      "dialogue": "repere_c"
+    },
+    {
+      "id": "pupitre",
+      "x": 8,
+      "y": 9,
+      "dialogue": "pupitre"
+    }
+  ],
+  "trainers": [
+    {
+      "id": "promeneur",
+      "name": "BASTIEN",
+      "class": "TRAINER_CLASS_YOUNGSTER",
+      "pic": "TRAINER_PIC_YOUNGSTER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "gfx": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 15,
+      "y": 3,
+      "sight": 4,
+      "movement": "MOVEMENT_TYPE_FACE_LEFT",
+      "party": [
+        {
+          "species": "SPECIES_LINOONE",
+          "level": 63
+        },
+        {
+          "species": "SPECIES_SWELLOW",
+          "level": 63
+        }
+      ],
+      "intro": "t1_intro",
+      "defeat": "t1_defeat",
+      "post": "t1_post"
+    },
+    {
+      "id": "exploratr",
+      "name": "SOLENE",
+      "class": "TRAINER_CLASS_YOUNGSTER",
+      "pic": "TRAINER_PIC_YOUNGSTER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "gfx": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 5,
+      "y": 2,
+      "sight": 3,
+      "movement": "MOVEMENT_TYPE_FACE_LEFT",
+      "party": [
+        {
+          "species": "SPECIES_GRAVELER",
+          "level": 65
+        },
+        {
+          "species": "SPECIES_ROSELIA",
+          "level": 65
+        }
+      ],
+      "intro": "t3_intro",
+      "defeat": "t3_defeat",
+      "post": "t3_post"
+    }
+  ],
+  "warps": [],
+  "encounters": {
+    "land": {
+      "rate": 20,
+      "mons": [
+        {
+          "species": "SPECIES_ZIGZAGOON",
+          "min": 3,
+          "max": 4
+        },
+        {
+          "species": "SPECIES_ZIGZAGOON",
+          "min": 3,
+          "max": 4
+        },
+        {
+          "species": "SPECIES_ZIGZAGOON",
+          "min": 3,
+          "max": 4
+        },
+        {
+          "species": "SPECIES_ZIGZAGOON",
+          "min": 3,
+          "max": 4
+        },
+        {
+          "species": "SPECIES_WURMPLE",
+          "min": 3,
+          "max": 4
+        },
+        {
+          "species": "SPECIES_WURMPLE",
+          "min": 3,
+          "max": 4
+        },
+        {
+          "species": "SPECIES_WURMPLE",
+          "min": 3,
+          "max": 4
+        },
+        {
+          "species": "SPECIES_WURMPLE",
+          "min": 3,
+          "max": 4
+        },
+        {
+          "species": "SPECIES_POOCHYENA",
+          "min": 3,
+          "max": 4
+        },
+        {
+          "species": "SPECIES_POOCHYENA",
+          "min": 3,
+          "max": 4
+        },
+        {
+          "species": "SPECIES_ZIGZAGOON",
+          "min": 4,
+          "max": 5
+        },
+        {
+          "species": "SPECIES_ZIGZAGOON",
+          "min": 4,
+          "max": 5
+        }
+      ]
+    }
+  },
+  "dialogues": {
+    "technicien": [
+      [
+        "Cet ouvrage draine le coin.",
+        "Il s'est déréglé, hélas."
+      ],
+      [
+        "Je veux le sécuriser, pas",
+        "me battre. Lis les repères."
+      ],
+      [
+        "Trois vannes : A, B et C.",
+        "Chaque repère donne un indice."
+      ]
+    ],
+    "assistante": [
+      [
+        "Je suis l'assistante de SEKO.",
+        "Je note tout dans mon carnet."
+      ],
+      [
+        "Avant, on coupait par ici.",
+        "Le détour est récent."
+      ],
+      [
+        "Les repères sont gravés de",
+        "formes et de lettres."
+      ]
+    ],
+    "panneau": [
+      [
+        "PASSAGE DU DRAINAGE",
+        "Sortie à l'est : ROUTE 101"
+      ]
+    ],
+    "repere_a": [
+      [
+        "Repère A, triangle :",
+        "l'arrivée doit être fermée."
+      ]
+    ],
+    "repere_b": [
+      [
+        "Repère B, cercle :",
+        "la dérivation reste ouverte."
+      ]
+    ],
+    "repere_c": [
+      [
+        "Repère C, carré :",
+        "la décharge doit s'écouler."
+      ]
+    ],
+    "pupitre": [
+      [
+        "Pupitre des vannes A, B, C.",
+        "Il ne répond pas encore."
+      ]
+    ],
+    "t1_intro": [
+      [
+        "Une balade, puis un combat :",
+        "voilà ma journée idéale !"
+      ]
+    ],
+    "t1_defeat": [
+      [
+        "Belle promenade, en tout cas."
+      ]
+    ],
+    "t1_post": [
+      [
+        "Le chemin du retour est",
+        "libre. Bonne route !"
+      ]
+    ],
+    "t3_intro": [
+      [
+        "Mon coin est discret, mais",
+        "tu l'as trouvé. En garde !"
+      ]
+    ],
+    "t3_defeat": [
+      [
+        "Tu iras plus loin que moi."
+      ]
+    ],
+    "t3_post": [
+      [
+        "Sors par où tu es venu :",
+        "personne ne te retient."
+      ]
+    ]
+  },
+  "acts": {
+    "I": {
+      "open": true
+    },
+    "II": {
+      "open": true
+    },
+    "III": {
+      "open": true
+    }
+  }
+}

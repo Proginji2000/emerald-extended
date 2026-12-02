@@ -1,0 +1,971 @@
+{
+ "schema": 1,
+ "description": "Chapitre pilote EE-015 « Un passage à rétablir » (docs/architecture/PILOT_CHAPTER_SPEC.md ; contenu : docs/workshop/CHAPTER_PASSAGE.md). Manifeste original, sans asset ni texte du jeu. Identifiant virtuel = base du domaine + valeur logique de docs/architecture/ID_ALLOCATION.md (flag:0x0101 -> 1000257). Les flags 0x0103-0x010B sont une proposition de cet exemple dans la plage pilote ; observations et verrou sont des états dérivés de pilot_observations et pilot_puzzle. Les sections save_points et journal sont des données de conception non validées par ee_validate.",
+ "registry": {
+  "flags": [
+   1000001,
+   1000256,
+   1000257,
+   1000258,
+   1000259,
+   1000260,
+   1000261,
+   1000262,
+   1000263,
+   1000264,
+   1000265,
+   1000266,
+   1000267
+  ],
+  "vars": [
+   1100001,
+   1100004,
+   1100005,
+   1100256,
+   1100257,
+   1100258
+  ],
+  "trainers": [
+   1200256,
+   1200257,
+   1200258
+  ],
+  "texts": [
+   1300256,
+   1300257,
+   1300258,
+   1300259,
+   1300260,
+   1300261,
+   1300262,
+   1300263,
+   1300264,
+   1300265,
+   1300266,
+   1300267,
+   1300268,
+   1300269,
+   1300270,
+   1300271,
+   1300272,
+   1300273,
+   1300274,
+   1300275,
+   1300276,
+   1300277,
+   1300278,
+   1300279,
+   1300280,
+   1300281,
+   1300282
+  ]
+ },
+ "maps": [
+  {
+   "id": "acces_c",
+   "group": 1000,
+   "num": 0,
+   "description": "Accès C près de la sortie est de Clémenti-Ville ; variante post-acceptation, géométrie à relever"
+  },
+  {
+   "id": "route_r",
+   "group": 1000,
+   "num": 1,
+   "description": "Route R, location:0x0100 ; réalisée par le pack passage (EePassage), attache provisoire à la route 101"
+  },
+  {
+   "id": "donjon_d",
+   "group": 1000,
+   "num": 2,
+   "description": "Donjon D, deux salles et passerelle haute, location:0x0101 ; non exprimable dans ee pack/1"
+  },
+  {
+   "id": "annexe_d",
+   "group": 1000,
+   "num": 3,
+   "description": "Annexe basse de D, ouverte après drainage ; non exprimable dans ee pack/1"
+  },
+  {
+   "id": "labo_h",
+   "group": 1000,
+   "num": 4,
+   "description": "Laboratoire H de Seko : lieu vanilla réutilisé, clé virtuelle d'adaptateur seulement"
+  },
+  {
+   "id": "maison_joueur",
+   "group": 1000,
+   "num": 5,
+   "description": "Maison du joueur à Bourg-en-Vol : lieu vanilla, déclencheur d'invitation de la mère"
+  }
+ ],
+ "acts": {
+  "I": {
+   "start": "maison_joueur",
+   "safe": [
+    "maison_joueur",
+    "acces_c"
+   ],
+   "goals": [
+    "labo_h"
+   ],
+   "connections": [
+    {
+     "from": "maison_joueur",
+     "to": "acces_c"
+    },
+    {
+     "from": "acces_c",
+     "to": "maison_joueur"
+    },
+    {
+     "from": "acces_c",
+     "to": "labo_h"
+    },
+    {
+     "from": "labo_h",
+     "to": "acces_c"
+    }
+   ]
+  },
+  "II": {
+   "start": "maison_joueur",
+   "safe": [
+    "maison_joueur",
+    "acces_c",
+    "labo_h"
+   ],
+   "goals": [
+    "route_r",
+    "donjon_d",
+    "annexe_d",
+    "labo_h"
+   ],
+   "connections": [
+    {
+     "from": "maison_joueur",
+     "to": "acces_c"
+    },
+    {
+     "from": "acces_c",
+     "to": "maison_joueur"
+    },
+    {
+     "from": "acces_c",
+     "to": "labo_h"
+    },
+    {
+     "from": "labo_h",
+     "to": "acces_c"
+    },
+    {
+     "from": "acces_c",
+     "to": "route_r"
+    },
+    {
+     "from": "route_r",
+     "to": "acces_c"
+    },
+    {
+     "from": "route_r",
+     "to": "donjon_d"
+    },
+    {
+     "from": "donjon_d",
+     "to": "route_r"
+    },
+    {
+     "from": "donjon_d",
+     "to": "annexe_d"
+    },
+    {
+     "from": "annexe_d",
+     "to": "donjon_d"
+    }
+   ]
+  },
+  "III": {
+   "start": "maison_joueur",
+   "safe": [
+    "maison_joueur",
+    "acces_c",
+    "labo_h"
+   ],
+   "goals": [
+    "route_r",
+    "donjon_d",
+    "labo_h"
+   ],
+   "connections": [
+    {
+     "from": "maison_joueur",
+     "to": "acces_c"
+    },
+    {
+     "from": "acces_c",
+     "to": "maison_joueur"
+    },
+    {
+     "from": "acces_c",
+     "to": "labo_h"
+    },
+    {
+     "from": "labo_h",
+     "to": "acces_c"
+    },
+    {
+     "from": "acces_c",
+     "to": "route_r"
+    },
+    {
+     "from": "route_r",
+     "to": "acces_c"
+    },
+    {
+     "from": "route_r",
+     "to": "donjon_d"
+    },
+    {
+     "from": "donjon_d",
+     "to": "route_r"
+    },
+    {
+     "from": "donjon_d",
+     "to": "annexe_d"
+    },
+    {
+     "from": "annexe_d",
+     "to": "donjon_d"
+    }
+   ]
+  }
+ },
+ "npcs": [
+  {
+   "id": "ee.pilote.pnj.mere",
+   "map": "maison_joueur",
+   "name_fr": "Maman",
+   "dialogues": [
+    "ee.pilote.dlg.mere_invitation"
+   ]
+  },
+  {
+   "id": "ee.pilote.pnj.seko",
+   "map": "labo_h",
+   "name_fr": "Seko",
+   "dialogues": [
+    "ee.pilote.dlg.seko_briefing",
+    "ee.pilote.dlg.seko_acceptation",
+    "ee.pilote.dlg.accord_sauvegarde",
+    "ee.pilote.dlg.seko_attente",
+    "ee.pilote.dlg.rapport"
+   ]
+  },
+  {
+   "id": "ee.pilote.pnj.habitante",
+   "map": "acces_c",
+   "name_fr": "Habitante Odile",
+   "dialogues": [
+    "ee.pilote.dlg.habitante"
+   ]
+  },
+  {
+   "id": "ee.pilote.pnj.technicien",
+   "map": "route_r",
+   "name_fr": "Technicien Lucien",
+   "dialogues": [
+    "ee.pilote.dlg.technicien"
+   ]
+  },
+  {
+   "id": "ee.pilote.pnj.assistante",
+   "map": "route_r",
+   "name_fr": "Assistante Maëlle",
+   "dialogues": [
+    "ee.pilote.dlg.assistante"
+   ]
+  },
+  {
+   "id": "ee.pilote.repere.a",
+   "kind": "panneau",
+   "map": "route_r",
+   "name_fr": "Repère A (triangle)",
+   "dialogues": [
+    "ee.pilote.dlg.repere_a"
+   ]
+  },
+  {
+   "id": "ee.pilote.repere.b",
+   "kind": "panneau",
+   "map": "donjon_d",
+   "name_fr": "Repère B (cercle)",
+   "dialogues": [
+    "ee.pilote.dlg.repere_b"
+   ]
+  },
+  {
+   "id": "ee.pilote.repere.c",
+   "kind": "panneau",
+   "map": "donjon_d",
+   "name_fr": "Repère C (carré)",
+   "dialogues": [
+    "ee.pilote.dlg.repere_c"
+   ]
+  },
+  {
+   "id": "ee.pilote.commandes",
+   "kind": "panneau",
+   "map": "donjon_d",
+   "name_fr": "Commandes des vannes",
+   "dialogues": [
+    "ee.pilote.dlg.vanne_neutre",
+    "ee.pilote.dlg.vanne_verrou"
+   ]
+  },
+  {
+   "id": "ee.pilote.appareil",
+   "kind": "panneau",
+   "map": "annexe_d",
+   "name_fr": "Appareil de mesure",
+   "dialogues": [
+    "ee.pilote.dlg.appareil"
+   ]
+  },
+  {
+   "id": "ee.pilote.defaite",
+   "kind": "panneau",
+   "map": "acces_c",
+   "name_fr": "Retour après défaite (ancre de soins)",
+   "dialogues": [
+    "ee.pilote.dlg.echec_retour"
+   ]
+  },
+  {
+   "id": "ee.pilote.carnet",
+   "kind": "panneau",
+   "map": "labo_h",
+   "name_fr": "Carnet d'aventure (entrées)",
+   "dialogues": [
+    "ee.pilote.dlg.carnet_1",
+    "ee.pilote.dlg.carnet_2",
+    "ee.pilote.dlg.carnet_3",
+    "ee.pilote.dlg.carnet_4",
+    "ee.pilote.dlg.carnet_5"
+   ]
+  }
+ ],
+ "trainers": [
+  {
+   "id": "ee.pilote.t1",
+   "registry_id": 1200256,
+   "class": "Promeneur",
+   "name_fr": "Bastien",
+   "map": "route_r",
+   "requires": [
+    1000256
+   ],
+   "victory_flag": 1000263,
+   "intro": "ee.pilote.dlg.t1_intro",
+   "defeat": "ee.pilote.dlg.t1_defaite",
+   "party": [
+    {
+     "species": 264,
+     "level": {
+      "ref_offset": 3
+     },
+     "moves": []
+    },
+    {
+     "species": 277,
+     "level": {
+      "ref_offset": 3
+     },
+     "moves": []
+    }
+   ]
+  },
+  {
+   "id": "ee.pilote.t2",
+   "registry_id": 1200257,
+   "class": "Technicien",
+   "name_fr": "Hugo",
+   "map": "donjon_d",
+   "requires": [
+    1000256
+   ],
+   "victory_flag": 1000264,
+   "intro": "ee.pilote.dlg.t2_intro",
+   "defeat": "ee.pilote.dlg.t2_defaite",
+   "party": [
+    {
+     "species": 82,
+     "level": {
+      "ref_offset": 4
+     },
+     "moves": []
+    },
+    {
+     "species": 279,
+     "level": {
+      "ref_offset": 4
+     },
+     "moves": []
+    }
+   ]
+  },
+  {
+   "id": "ee.pilote.t3",
+   "registry_id": 1200258,
+   "class": "Exploratrice",
+   "name_fr": "Solène",
+   "map": "route_r",
+   "requires": [
+    1000256
+   ],
+   "victory_flag": 1000265,
+   "intro": "ee.pilote.dlg.t3_intro",
+   "defeat": "ee.pilote.dlg.t3_defaite",
+   "party": [
+    {
+     "species": 75,
+     "level": {
+      "ref_offset": 5
+     },
+     "moves": []
+    },
+    {
+     "species": 315,
+     "level": {
+      "ref_offset": 5
+     },
+     "moves": []
+    }
+   ]
+  }
+ ],
+ "encounters": [
+  {
+   "id": "ee.pilote.enc.route_r",
+   "map": "route_r",
+   "method": "land",
+   "slots": [
+    {
+     "species": 263,
+     "min_level": 3,
+     "max_level": 4,
+     "weight": 60
+    },
+    {
+     "species": 265,
+     "min_level": 3,
+     "max_level": 4,
+     "weight": 30
+    },
+    {
+     "species": 261,
+     "min_level": 3,
+     "max_level": 4,
+     "weight": 8
+    },
+    {
+     "species": 263,
+     "min_level": 4,
+     "max_level": 5,
+     "weight": 2
+    }
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "ee.pilote.dlg.mere_invitation",
+   "text_id": 1300269,
+   "speaker": "ee.pilote.pnj.mere",
+   "boxes": [
+    [
+     "Seko est passé te chercher.",
+     "Il aimerait te voir."
+    ],
+    [
+     "Rien ne presse : vas-y quand",
+     "tu veux, à Clémenti-Ville."
+    ]
+   ]
+  },
+  {
+   "id": "ee.pilote.dlg.seko_briefing",
+   "text_id": 1300270,
+   "speaker": "ee.pilote.pnj.seko",
+   "boxes": [
+    [
+     "Un ouvrage près de Clémenti",
+     "détourne le chemin."
+    ],
+    [
+     "Je te demande un relevé.",
+     "Niveau repère : {STR_VAR_1}."
+    ],
+    [
+     "Tu peux refuser. Veux-tu",
+     "accepter la mission ?"
+    ]
+   ]
+  },
+  {
+   "id": "ee.pilote.dlg.seko_acceptation",
+   "text_id": 1300271,
+   "speaker": "ee.pilote.pnj.seko",
+   "boxes": [
+    [
+     "Merci ! Je note ta mission",
+     "dans ton carnet."
+    ],
+    [
+     "Le technicien t'attend",
+     "près de la sortie est."
+    ]
+   ]
+  },
+  {
+   "id": "ee.pilote.dlg.seko_attente",
+   "text_id": 1300272,
+   "speaker": "ee.pilote.pnj.seko",
+   "boxes": [
+    [
+     "Reviens me voir avec le",
+     "relevé de l'ouvrage."
+    ]
+   ]
+  },
+  {
+   "id": "ee.pilote.dlg.rapport",
+   "text_id": 1300262,
+   "speaker": "ee.pilote.pnj.seko",
+   "boxes": [
+    [
+     "Ce relevé est précieux,",
+     "{PLAYER}. Merci !"
+    ],
+    [
+     "Je l'ajoute à ton carnet.",
+     "Ce sigle m'intrigue..."
+    ]
+   ]
+  },
+  {
+   "id": "ee.pilote.dlg.habitante",
+   "text_id": 1300257,
+   "speaker": "ee.pilote.pnj.habitante",
+   "boxes": [
+    [
+     "Avant, on passait tout droit.",
+     "Maintenant, on fait le tour !"
+    ],
+    [
+     "Les repères près de l'eau",
+     "en disent plus que moi."
+    ]
+   ]
+  },
+  {
+   "id": "ee.pilote.dlg.technicien",
+   "text_id": 1300256,
+   "speaker": "ee.pilote.pnj.technicien",
+   "boxes": [
+    [
+     "Le passage est noyé depuis",
+     "que l'ouvrage s'est déréglé."
+    ],
+    [
+     "Les trois repères expliquent",
+     "le rôle de chaque vanne."
+    ]
+   ]
+  },
+  {
+   "id": "ee.pilote.dlg.assistante",
+   "text_id": 1300273,
+   "speaker": "ee.pilote.pnj.assistante",
+   "boxes": [
+    [
+     "Je suis l'assistante de Seko.",
+     "Je note tout dans mon carnet."
+    ],
+    [
+     "Les repères portent une forme",
+     "et une lettre."
+    ]
+   ]
+  },
+  {
+   "id": "ee.pilote.dlg.repere_a",
+   "text_id": 1300258,
+   "speaker": "narration",
+   "boxes": [
+    [
+     "Repère A, triangle :",
+     "l'arrivée doit être fermée."
+    ]
+   ]
+  },
+  {
+   "id": "ee.pilote.dlg.repere_b",
+   "text_id": 1300259,
+   "speaker": "narration",
+   "boxes": [
+    [
+     "Repère B, cercle :",
+     "la dérivation reste ouverte."
+    ]
+   ]
+  },
+  {
+   "id": "ee.pilote.dlg.repere_c",
+   "text_id": 1300260,
+   "speaker": "narration",
+   "boxes": [
+    [
+     "Repère C, carré :",
+     "la décharge doit s'écouler."
+    ]
+   ]
+  },
+  {
+   "id": "ee.pilote.dlg.vanne_neutre",
+   "text_id": 1300261,
+   "speaker": "narration",
+   "boxes": [
+    [
+     "L'eau ne bouge presque pas.",
+     "Rien ne semble verrouillé."
+    ]
+   ]
+  },
+  {
+   "id": "ee.pilote.dlg.vanne_verrou",
+   "text_id": 1300274,
+   "speaker": "narration",
+   "boxes": [
+    [
+     "Le verrou tient le passage",
+     "bas ouvert. Rien à régler."
+    ]
+   ]
+  },
+  {
+   "id": "ee.pilote.dlg.appareil",
+   "text_id": 1300275,
+   "speaker": "narration",
+   "boxes": [
+    [
+     "Un appareil récent, posé sur",
+     "la pierre ancienne."
+    ],
+    [
+     "Un sigle : un trait et un",
+     "demi-cercle, comme un horizon."
+    ]
+   ]
+  },
+  {
+   "id": "ee.pilote.dlg.t1_intro",
+   "text_id": 1300263,
+   "speaker": "ee.pilote.t1",
+   "boxes": [
+    [
+     "Une balade, puis un combat :",
+     "voilà ma journée idéale !"
+    ]
+   ]
+  },
+  {
+   "id": "ee.pilote.dlg.t1_defaite",
+   "text_id": 1300264,
+   "speaker": "ee.pilote.t1",
+   "boxes": [
+    [
+     "Belle promenade, en tout cas."
+    ]
+   ]
+  },
+  {
+   "id": "ee.pilote.dlg.t2_intro",
+   "text_id": 1300265,
+   "speaker": "ee.pilote.t2",
+   "boxes": [
+    [
+     "Personne ne touche aux",
+     "commandes sans mon accord !"
+    ]
+   ]
+  },
+  {
+   "id": "ee.pilote.dlg.t2_defaite",
+   "text_id": 1300266,
+   "speaker": "ee.pilote.t2",
+   "boxes": [
+    [
+     "Bon, tu sais t'y prendre.",
+     "Inspecte, mais prudemment."
+    ]
+   ]
+  },
+  {
+   "id": "ee.pilote.dlg.t3_intro",
+   "text_id": 1300267,
+   "speaker": "ee.pilote.t3",
+   "boxes": [
+    [
+     "Cette annexe cache bien des",
+     "choses. En garde !"
+    ]
+   ]
+  },
+  {
+   "id": "ee.pilote.dlg.t3_defaite",
+   "text_id": 1300268,
+   "speaker": "ee.pilote.t3",
+   "boxes": [
+    [
+     "Tu iras plus loin que moi."
+    ]
+   ]
+  },
+  {
+   "id": "ee.pilote.dlg.carnet_1",
+   "text_id": 1300276,
+   "speaker": "narration",
+   "boxes": [
+    [
+     "Carnet : Seko attend un",
+     "relevé près de Clémenti."
+    ]
+   ]
+  },
+  {
+   "id": "ee.pilote.dlg.carnet_2",
+   "text_id": 1300277,
+   "speaker": "narration",
+   "boxes": [
+    [
+     "Carnet : un technicien parle",
+     "de trois vannes et de repères."
+    ]
+   ]
+  },
+  {
+   "id": "ee.pilote.dlg.carnet_3",
+   "text_id": 1300278,
+   "speaker": "narration",
+   "boxes": [
+    [
+     "Carnet : les trois repères",
+     "sont notés. Régler les vannes."
+    ]
+   ]
+  },
+  {
+   "id": "ee.pilote.dlg.carnet_4",
+   "text_id": 1300279,
+   "speaker": "narration",
+   "boxes": [
+    [
+     "Carnet : passage dégagé.",
+     "L'appareil reste à examiner."
+    ]
+   ]
+  },
+  {
+   "id": "ee.pilote.dlg.carnet_5",
+   "text_id": 1300280,
+   "speaker": "narration",
+   "boxes": [
+    [
+     "Carnet : relevé remis.",
+     "Note : Relevé du passage."
+    ]
+   ]
+  },
+  {
+   "id": "ee.pilote.dlg.accord_sauvegarde",
+   "text_id": 1300281,
+   "speaker": "narration",
+   "boxes": [
+    [
+     "Mission acceptée. La partie",
+     "est enregistrée."
+    ]
+   ]
+  },
+  {
+   "id": "ee.pilote.dlg.echec_retour",
+   "text_id": 1300282,
+   "speaker": "narration",
+   "boxes": [
+    [
+     "Tu reviens à Clémenti-Ville.",
+     "Tes relevés sont conservés."
+    ]
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "ee.pilote.releve",
+   "title_fr": "Un passage à rétablir",
+   "completion_flag": 1000258,
+   "description": "quest:0x0001 ; T2 exigé pour l'inspection (option de la spécification) ; jamais pour quitter D. Étapes 0 à 5 de l'automate pilot_step (voir journal).",
+   "steps": [
+    {
+     "id": "invitation",
+     "requires": [],
+     "sets": [
+      1000266
+     ]
+    },
+    {
+     "id": "briefing",
+     "requires": [
+      1000266
+     ],
+     "sets": [
+      1000267
+     ]
+    },
+    {
+     "id": "acceptation",
+     "requires": [
+      1000267
+     ],
+     "sets": [
+      1000001,
+      1000256
+     ]
+    },
+    {
+     "id": "observation_a",
+     "requires": [
+      1000256
+     ],
+     "sets": [
+      1000259
+     ]
+    },
+    {
+     "id": "observation_b",
+     "requires": [
+      1000256
+     ],
+     "sets": [
+      1000260
+     ]
+    },
+    {
+     "id": "observation_c",
+     "requires": [
+      1000256
+     ],
+     "sets": [
+      1000261
+     ]
+    },
+    {
+     "id": "drainage",
+     "requires": [
+      1000259,
+      1000260,
+      1000261
+     ],
+     "sets": [
+      1000262
+     ]
+    },
+    {
+     "id": "releve",
+     "requires": [
+      1000262,
+      1000264
+     ],
+     "sets": [
+      1000257
+     ]
+    },
+    {
+     "id": "rapport",
+     "requires": [
+      1000257
+     ],
+     "sets": [
+      1000258
+     ],
+     "reward": "ee.reward.pilote_annotation"
+    }
+   ]
+  }
+ ],
+ "journal": [
+  {
+   "pilot_step": 1,
+   "after_step": "acceptation",
+   "text": "ee.pilote.dlg.carnet_1"
+  },
+  {
+   "pilot_step": 1,
+   "after_step": "technicien",
+   "text": "ee.pilote.dlg.carnet_2"
+  },
+  {
+   "pilot_step": 2,
+   "after_step": "observation_c",
+   "text": "ee.pilote.dlg.carnet_3"
+  },
+  {
+   "pilot_step": 3,
+   "after_step": "drainage",
+   "text": "ee.pilote.dlg.carnet_4"
+  },
+  {
+   "pilot_step": 5,
+   "after_step": "rapport",
+   "text": "ee.pilote.dlg.carnet_5",
+   "reward": "reward:0x0100"
+  }
+ ],
+ "save_points": [
+  {
+   "id": "sp_invitation",
+   "after_step": "invitation",
+   "resume": "maison_joueur",
+   "note": "flag seul ; monde I intact"
+  },
+  {
+   "id": "sp_acceptation",
+   "after_step": "acceptation",
+   "resume": "labo_h",
+   "note": "transaction unique : world_state=II, mission_accepted, difficulty_ref, quest, pilot_step=1"
+  },
+  {
+   "id": "sp_observations",
+   "after_step": "observation_c",
+   "resume": "route_r",
+   "note": "pilot_step=2 recalculable depuis pilot_observations"
+  },
+  {
+   "id": "sp_drainage",
+   "after_step": "drainage",
+   "resume": "annexe_d",
+   "note": "verrou posé avant l'état d'eau ; pas de reprise sur eau sans issue"
+  },
+  {
+   "id": "sp_releve",
+   "after_step": "releve",
+   "resume": "annexe_d",
+   "note": "pilot_surveyed=true"
+  },
+  {
+   "id": "sp_rapport",
+   "after_step": "rapport",
+   "resume": "labo_h",
+   "note": "prix, pilot_reported, quête, historique : une transaction idempotente"
+  }
+ ]
+}
