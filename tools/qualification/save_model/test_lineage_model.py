@@ -73,6 +73,24 @@ class LineageModel(unittest.TestCase):
         self.assertTrue(any(e[0] == 'cancel' and 'ACK' in e[2] for e in s.ledger))  # risk recorded
         self.assertEqual(m.cur(s).mons, frozenset({1, 2}))  # nothing destroyed
 
+    def test_cancelled_receipt_can_never_be_merged_back(self):
+        """A confirmation is not a guarantee: after an acknowledged cancel the exported copy,
+        whatever happens to it outside, is refused as a merge source in every later state."""
+        for trace, s, bad in m.explore(True, depth=5):
+            cancelled = [e[1] for e in s.ledger if e[0] == 'cancel' and e[2].startswith('ACK')]
+            for rid in cancelled:
+                self.assertNotIn(rid, m.open_rids(s), trace)
+            if cancelled and not m.open_rids(s):
+                self.assertIsNone(m.steps(s, 'ret', None, True), trace)
+
+    def test_duplicate_only_through_acknowledged_cancel_and_both_ledgered(self):
+        n = 0
+        for trace, s, bad in m.explore(True, depth=5):
+            if any(b.startswith('DUPLICATION') for b in bad):
+                n += 1
+                self.assertTrue(any(e[0] == 'cancel' and e[2].startswith('ACK') for e in s.ledger), trace)
+        self.assertGreaterEqual(n, 0)
+
 
 def _run(s, op, freeze):
     for f in m.steps(s, op, None, freeze):

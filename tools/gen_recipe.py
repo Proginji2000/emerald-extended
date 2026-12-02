@@ -26,6 +26,7 @@ to --max-literal and --max-game-literal as before.
 
 from __future__ import annotations
 
+import json
 import argparse
 import bisect
 import struct
@@ -1055,11 +1056,31 @@ def main() -> None:
     if args.gba_elf:
         syms = vtree_manifest.gba_symbols(args.nm, args.gba_elf)
         out.vtree = vtree_manifest.metadata(args.decomp, syms)
-        missing = [m["folder"] for m in out.vtree["maps"] if m["rom"] is None]
-        missing += [l["id"] for l in out.vtree["layouts"] if "name" in l and l["rom"] is None]
+        # Content added by the Extended workshop (`ee apply`) has no ROM symbol by construction:
+        # its data is carried as literals. Every other missing symbol is still an error.
+        ee_file = args.decomp / ".ee" / "applied.json"
+        ee_applied = json.loads(ee_file.read_text(encoding="utf-8")) if ee_file.exists() else {}
+        ee_maps = {v["map"] for v in ee_applied.values()}
+        ee_layouts = {v["layout"] for v in ee_applied.values()}
+        missing = [m["folder"] for m in out.vtree["maps"] if m["rom"] is None and m["id"] not in ee_maps]
+        missing += [l["id"] for l in out.vtree["layouts"]
+                    if "name" in l and l["rom"] is None and l["id"] not in ee_layouts]
+        ee_paths = [f for v in ee_applied.values() for f in v.get("files", [])]
+
+        def ee_owned(rel):
+            """True for a file the workshop wrote (original content, carried as literals)."""
+            return any(rel == f or (f.endswith("/") and rel.startswith(f)) for f in ee_paths)
+
+        if ee_applied:
+            print("gen_recipe: workshop content without ROM symbol: %s" % sorted(ee_maps | ee_layouts))
+            # The voxel tree is read from the ROM by symbol: workshop maps are left out of it
+            # (they stay in the game data; their voxel view is not precompiled).
+            out.vtree["maps"] = [m for m in out.vtree["maps"] if m["id"] not in ee_maps]
+            out.vtree["layouts"] = [l for l in out.vtree["layouts"] if l["id"] not in ee_layouts]
         if missing:
             raise SystemExit("gen_recipe: no ROM symbol for %s" % missing[:5])
         lit_before = len(cover.literals)
+        ee_lit = 0  # literal bytes legitimately added by workshop-owned inputs
         for rel in vtree_manifest.binary_inputs(args.decomp):
             data = (args.decomp / rel).read_bytes()
             crc = zlib.crc32(data) & 0xFFFFFFFF
@@ -1074,11 +1095,12 @@ def main() -> None:
                     ops = [["Z", off]]
             if ops is None:
                 ops, patches, stats = cover.run(data, None)
-            if stats["literal"]:
+            if stats["literal"] and not ee_owned(rel):
                 raise SystemExit("gen_recipe: voxel input %s is not in the ROM (%d literal bytes)"
                                  % (rel, stats["literal"]))
+            ee_lit += stats["literal"]
             out.inputs.append({"path": rel, "size": len(data), "crc": crc, "ops": ops})
-        if len(cover.literals) != lit_before:
+        if len(cover.literals) - lit_before != ee_lit:
             raise SystemExit("gen_recipe: voxel inputs must not need literals")
         print("gen_recipe: %d voxel generator inputs, %d maps, %d layouts"
               % (len(out.inputs), len(out.vtree["maps"]), len(out.vtree["layouts"])))
