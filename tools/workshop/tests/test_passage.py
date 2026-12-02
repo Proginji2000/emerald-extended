@@ -1,0 +1,123 @@
+"""Chapter « Un passage à rétablir » : pack ee-pack/1 + manifeste V2 (examples/passage)."""
+import importlib
+import json
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+ee_pack = importlib.import_module('ee_pack')
+PASSAGE = ROOT / 'examples' / 'passage'
+MAX_CHARS = 30  # même plafond que le pack aube (mesuré 208 px sur l'arbre FR) ; mesure réelle : ee validate --tree
+FLAG_RANGE = (1000256, 1000511)
+VAR_RANGE = (1100256, 1100511)
+TRAINER_RANGE = (1200256, 1200511)
+TEXT_FLOOR = 1300256
+
+
+def load_manifest():
+    return json.loads((PASSAGE / 'chapter.json').read_text(encoding='utf-8'))
+
+
+class PassagePack(unittest.TestCase):
+    def setUp(self):
+        self.pack = ee_pack.load(PASSAGE / 'pack.json')
+
+    def test_pack_validates_without_tree(self):
+        rep = ee_pack.validate(self.pack)
+        self.assertEqual(rep.errors, [])
+        self.assertTrue(any('NOT MEASURED' in w for w in rep.warnings))
+
+    def test_cli_validate_exit_zero(self):
+        res = subprocess.run([sys.executable, '-I', str(ROOT / 'ee.py'), 'validate', str(PASSAGE)],
+                             capture_output=True, text=True)
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        self.assertIn('PASS', res.stdout)
+
+    def test_content_floor(self):
+        p = self.pack
+        self.assertGreaterEqual(len(p['npcs']), 2)
+        self.assertGreaterEqual(len(p['trainers']), 2)
+        self.assertGreaterEqual(len(p['signs']), 1)
+        # PILOT_CHAPTER_SPEC : aucune rencontre sauvage nouvelle sur R, donc ni table ni hautes herbes
+        self.assertNotIn('encounters', p)
+        self.assertFalse(any(e.get('grass') for e in p['map']['legend'].values()))
+
+    def test_no_collision_hazards_and_distinct_from_aube(self):
+        legend = self.pack['map']['legend']
+        # eau décorative et paroi de l'ouvrage : bloquantes (pas de Surf ni de pêche, aucune CS requise)
+        for e in legend.values():
+            if e['name'].startswith(('eau', 'parement', 'crête', 'pied', 'entrée', 'arbre', 'panneau')):
+                self.assertEqual(e['collision'], 1, e['name'])
+        aube = ee_pack.load(ROOT / 'examples' / 'aube' / 'pack.json')
+        self.assertNotEqual(self.pack['map']['num'], aube['map']['num'])
+        self.assertNotEqual(self.pack['map']['name'], aube['map']['name'])
+        # raccord retenu : bord est libre de Clémenti-Ville (docs/workshop/PASSAGE_LEVEL_DESIGN.md) ;
+        # jamais l'arête ouest de la Route 101 réservée à aube
+        self.assertEqual(self.pack['attach'], [{'map': 'MAP_OLDALE_TOWN', 'direction': 'left', 'offset': 0}])
+        self.assertNotIn('MAP_ROUTE101', {a['map'] for a in self.pack['attach']})
+        self.assertEqual(aube['attach'], [{'map': 'MAP_ROUTE101', 'direction': 'right', 'offset': -6}])
+
+    def test_trees_are_whole_2x2_blocks(self):
+        m = self.pack['map']
+        quarter = {468: (0, 0), 469: (1, 0), 476: (0, 1), 477: (1, 1)}
+        for y, row in enumerate(m['rows']):
+            for x, ch in enumerate(row):
+                mt = m['legend'][ch]['metatile']
+                if mt in quarter:
+                    self.assertEqual(quarter[mt], (x % 2, y % 2), (x, y))
+
+    def test_dialogue_shape_and_width(self):
+        for key, pages in self.pack['dialogues'].items():
+            for page in pages:
+                self.assertLessEqual(len(page), 2, key)
+                for line in page:
+                    self.assertLessEqual(len(line), MAX_CHARS, '%s : %r' % (key, line))
+
+
+class PassageManifest(unittest.TestCase):
+    def test_validator_passes(self):
+        res = subprocess.run([sys.executable, '-I', str(ROOT / 'ee_validate.py'), '--json',
+                              str(PASSAGE / 'chapter.json')], capture_output=True, text=True)
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        report = json.loads(res.stdout)
+        self.assertEqual(report['status'], 'PASS')
+        self.assertEqual(report['errors'], [])
+
+    def test_ids_in_allocated_ranges(self):
+        reg = load_manifest()['registry']
+        for f in reg['flags']:
+            self.assertTrue(f == 1000001 or FLAG_RANGE[0] <= f <= FLAG_RANGE[1], f)
+        for v in reg['vars']:
+            self.assertTrue(1100001 <= v <= 1100255 or VAR_RANGE[0] <= v <= VAR_RANGE[1], v)
+        for t in reg['trainers']:
+            self.assertTrue(TRAINER_RANGE[0] <= t <= TRAINER_RANGE[1], t)
+        for x in reg['texts']:
+            self.assertGreaterEqual(x, TEXT_FLOOR)
+
+    def test_dialogue_shape_and_width(self):
+        for d in load_manifest()['dialogues']:
+            for box in d['boxes']:
+                self.assertLessEqual(len(box), 2, d['id'])
+                for line in box:
+                    self.assertLessEqual(len(line), MAX_CHARS, '%s : %r' % (d['id'], line))
+
+    def test_chapter_beats_present(self):
+        m = load_manifest()
+        steps = [s['id'] for s in m['quests'][0]['steps']]
+        for needed in ('invitation', 'briefing', 'acceptation', 'drainage', 'releve', 'rapport'):
+            self.assertIn(needed, steps)
+        self.assertEqual(len(m['trainers']), 3)
+        self.assertGreaterEqual(len(m['save_points']), 5)
+        self.assertEqual(sorted(j['pilot_step'] for j in m['journal']), [1, 1, 2, 3, 5])
+
+    def test_pack_trainers_match_manifest_route(self):
+        pack = ee_pack.load(PASSAGE / 'pack.json')
+        route = [t for t in load_manifest()['trainers'] if t['map'] == 'route_r']
+        self.assertEqual(len(route), len(pack['trainers']))
+
+
+if __name__ == '__main__':
+    unittest.main()

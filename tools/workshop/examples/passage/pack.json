@@ -1,0 +1,367 @@
+{
+  "schema": "ee-pack/1",
+  "id": "passage",
+  "title_fr": "Un passage à rétablir (route R)",
+  "map": {
+    "name": "EePassage",
+    "id": "MAP_EE_PASSAGE",
+    "group": "gMapGroup_Extended",
+    "num": 1,
+    "layout_id": "LAYOUT_EE_PASSAGE",
+    "primary": "gTileset_General",
+    "secondary": "gTileset_Petalburg",
+    "music": "MUS_ROUTE101",
+    "weather": "WEATHER_SUNNY",
+    "map_type": "MAP_TYPE_ROUTE",
+    "region_map_section": "MAPSEC_OLDALE_TOWN",
+    "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+    "requires_flash": false,
+    "allow_cycling": true,
+    "allow_escaping": false,
+    "allow_running": true,
+    "show_map_name": false,
+    "width": 30,
+    "height": 20,
+    "border": [
+      468,
+      469,
+      476,
+      477
+    ],
+    "legend": {
+      ",": {
+        "name": "fleurs",
+        "metatile": 4,
+        "collision": 0,
+        "elevation": 3
+      },
+      ".": {
+        "name": "herbe",
+        "metatile": 1,
+        "collision": 0,
+        "elevation": 3
+      },
+      ":": {
+        "name": "berge",
+        "metatile": 2,
+        "collision": 0,
+        "elevation": 3
+      },
+      "<": {
+        "name": "crête bord ouest",
+        "metatile": 115,
+        "collision": 1,
+        "elevation": 0
+      },
+      ">": {
+        "name": "crête bord est",
+        "metatile": 116,
+        "collision": 1,
+        "elevation": 0
+      },
+      "A": {
+        "name": "arbre",
+        "metatile": 468,
+        "collision": 1,
+        "elevation": 0,
+        "tree": true
+      },
+      "B": {
+        "name": "arbre",
+        "metatile": 469,
+        "collision": 1,
+        "elevation": 0,
+        "tree": true
+      },
+      "C": {
+        "name": "arbre",
+        "metatile": 476,
+        "collision": 1,
+        "elevation": 0,
+        "tree": true
+      },
+      "D": {
+        "name": "arbre",
+        "metatile": 477,
+        "collision": 1,
+        "elevation": 0,
+        "tree": true
+      },
+      "K": {
+        "name": "entrée de l ouvrage, haut",
+        "metatile": 159,
+        "collision": 1,
+        "elevation": 0
+      },
+      "R": {
+        "name": "parement rocheux",
+        "metatile": 124,
+        "collision": 1,
+        "elevation": 0
+      },
+      "S": {
+        "name": "panneau",
+        "metatile": 3,
+        "collision": 1,
+        "elevation": 0
+      },
+      "[": {
+        "name": "parement bord ouest",
+        "metatile": 123,
+        "collision": 1,
+        "elevation": 0
+      },
+      "]": {
+        "name": "parement bord est",
+        "metatile": 125,
+        "collision": 1,
+        "elevation": 0
+      },
+      "a": {
+        "name": "eau bord ouest",
+        "metatile": 184,
+        "collision": 1,
+        "elevation": 1
+      },
+      "b": {
+        "name": "pied de paroi",
+        "metatile": 145,
+        "collision": 1,
+        "elevation": 0
+      },
+      "d": {
+        "name": "eau bord est",
+        "metatile": 186,
+        "collision": 1,
+        "elevation": 1
+      },
+      "k": {
+        "name": "entrée de l ouvrage, bas (fermée en /1)",
+        "metatile": 167,
+        "collision": 1,
+        "elevation": 0
+      },
+      "r": {
+        "name": "crête rocheuse",
+        "metatile": 113,
+        "collision": 1,
+        "elevation": 0
+      },
+      "{": {
+        "name": "pied bord ouest",
+        "metatile": 121,
+        "collision": 1,
+        "elevation": 0
+      },
+      "}": {
+        "name": "pied bord est",
+        "metatile": 122,
+        "collision": 1,
+        "elevation": 0
+      },
+      "~": {
+        "name": "eau (décor, non surfable)",
+        "metatile": 161,
+        "collision": 1,
+        "elevation": 1
+      }
+    },
+    "rows": [
+      "ABABABABABa~~~~~~~~dABABABABAB",
+      "CDCDCDCDCDa~~~~~~~~dCDCDCDCDCD",
+      "ABABAB....a~~~~~~~~d........AB",
+      "CDCDCD.S..a~~~~~~~~d........CD",
+      "ABABAB....a~~~~~~~~d........AB",
+      "CDCDCD....::::::::::........CD",
+      "ABABAB..<rrrrrrrrrrrr>..ABABAB",
+      "CDCDCD..[RRRRRKRRRRRR]..CDCDCD",
+      "........{bbbbbkbbbbbb}..ABABAB",
+      "........................CDCDCD",
+      "............................AB",
+      "............................CD",
+      "AB..S.....ABAB..........,...AB",
+      "CD........CDCD..............CD",
+      "AB..,.....ABAB........ABAB..AB",
+      "CD........CDCD........CDCD..CD",
+      "AB..........................AB",
+      "CD........,.................CD",
+      "ABABABABABABABABABABABABABABAB",
+      "CDCDCDCDCDCDCDCDCDCDCDCDCDCDCD"
+    ]
+  },
+  "attach": [
+    {
+      "map": "MAP_OLDALE_TOWN",
+      "direction": "left",
+      "offset": 0
+    }
+  ],
+  "npcs": [
+    {
+      "id": "technicien",
+      "gfx": "OBJ_EVENT_GFX_MAN_3",
+      "x": 16,
+      "y": 9,
+      "movement": "MOVEMENT_TYPE_FACE_DOWN",
+      "dialogue": "technicien"
+    },
+    {
+      "id": "assistante",
+      "gfx": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 4,
+      "y": 9,
+      "movement": "MOVEMENT_TYPE_LOOK_AROUND",
+      "dialogue": "assistante"
+    }
+  ],
+  "signs": [
+    {
+      "id": "panneau",
+      "x": 4,
+      "y": 12,
+      "dialogue": "panneau"
+    },
+    {
+      "id": "repere_a",
+      "x": 7,
+      "y": 3,
+      "dialogue": "repere_a"
+    }
+  ],
+  "trainers": [
+    {
+      "id": "promeneur",
+      "name": "MATHIS",
+      "class": "TRAINER_CLASS_CAMPER",
+      "pic": "TRAINER_PIC_CAMPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "gfx": "OBJ_EVENT_GFX_CAMPER",
+      "x": 19,
+      "y": 16,
+      "sight": 4,
+      "movement": "MOVEMENT_TYPE_FACE_LEFT",
+      "party": [
+        {
+          "species": "SPECIES_LINOONE",
+          "level": 63
+        },
+        {
+          "species": "SPECIES_SWELLOW",
+          "level": 63
+        }
+      ],
+      "intro": "t1_intro",
+      "defeat": "t1_defeat",
+      "post": "t1_post"
+    },
+    {
+      "id": "exploratr",
+      "name": "SOLENE",
+      "class": "TRAINER_CLASS_PICNICKER",
+      "pic": "TRAINER_PIC_PICNICKER",
+      "music": "F_TRAINER_FEMALE | TRAINER_ENCOUNTER_MUSIC_GIRL",
+      "gfx": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 25,
+      "y": 3,
+      "sight": 3,
+      "movement": "MOVEMENT_TYPE_FACE_DOWN",
+      "party": [
+        {
+          "species": "SPECIES_GRAVELER",
+          "level": 65
+        },
+        {
+          "species": "SPECIES_ROSELIA",
+          "level": 65
+        }
+      ],
+      "intro": "t3_intro",
+      "defeat": "t3_defeat",
+      "post": "t3_post"
+    }
+  ],
+  "warps": [],
+  "dialogues": {
+    "technicien": [
+      [
+        "L'ouvrage draine le ruisseau.",
+        "Déréglé, il force un détour."
+      ],
+      [
+        "Je veux le sécuriser, pas",
+        "me battre. Lis les repères."
+      ],
+      [
+        "L'entrée est sous la digue.",
+        "Elle reste close pour l'heure."
+      ]
+    ],
+    "assistante": [
+      [
+        "Le PROF. SEKO m'envoie aussi.",
+        "Je note tes observations."
+      ],
+      [
+        "Avant, ce chemin menait droit",
+        "au ruisseau. Il était envahi."
+      ]
+    ],
+    "panneau": [
+      [
+        "PASSAGE DU DRAINAGE",
+        "Ouest : CLÉMENTI-VILLE"
+      ]
+    ],
+    "repere_a": [
+      [
+        "Repère A, triangle :",
+        "l'arrivée doit être fermée."
+      ]
+    ],
+    "t1_intro": [
+      [
+        "Une balade, puis un combat :",
+        "voilà ma journée idéale !"
+      ]
+    ],
+    "t1_defeat": [
+      [
+        "Belle promenade, en tout cas."
+      ]
+    ],
+    "t1_post": [
+      [
+        "Clémenti-Ville est à",
+        "l'ouest. Bonne route !"
+      ]
+    ],
+    "t3_intro": [
+      [
+        "Mon coin est discret, mais",
+        "tu l'as trouvé. En garde !"
+      ]
+    ],
+    "t3_defeat": [
+      [
+        "Tu iras plus loin que moi."
+      ]
+    ],
+    "t3_post": [
+      [
+        "La berge mène à la digue.",
+        "On voit tout le bassin."
+      ]
+    ]
+  },
+  "acts": {
+    "I": {
+      "open": true
+    },
+    "II": {
+      "open": true
+    },
+    "III": {
+      "open": true
+    }
+  }
+}
