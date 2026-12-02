@@ -199,7 +199,7 @@ def audit(tree, repo=None):
                 continue
             if re.match(r'%sUNUSED_0x[0-9A-Fa-f]+$' % prefix, name):
                 cand[kind].setdefault(v, {'name': name, 'value': v, 'define': '%s:%d' % (rel, n), 'refs': []})
-            else:
+            elif not re.match(r'(?:FLAG|VAR)_EE_', name):   # Extended aliases are checked by the table
                 occupied[kind].setdefault(v, []).append('%s (%s:%d)' % (name, rel, n))
         del text
     # name references anywhere but the defining line
