@@ -448,7 +448,10 @@ def _run1(a, s, pack, names, depth):
     elif k == 'ask':
         return run(v.get('yes', []), s, pack, names, depth=depth + 1) + run(v.get('no', []), s, pack, names, depth=depth + 1)
     elif k == 'call':
-        return run(pack['scripts'][v], s, pack, names, depth=depth + 1)
+        out = run(pack['scripts'][v], s, pack, names, depth=depth + 1)
+        for o in out:
+            o.events = [e for e in o.events if e != 'stop']
+        return out
     elif k in ('setmetatile',):
         s.events.append(('tile', v['x'], v['y'], v['tile']))
     elif k == 'refresh_tiles':
@@ -907,8 +910,12 @@ def check_map(pack, m, names, tree, rep, consts, all_maps):
                         if legend[rows[y][x]]['collision'] == 0 and
                         ((side == 'left' and x == 0) or (side == 'right' and x == w - 1) or
                          (side == 'up' and y == 0) or (side == 'down' and y == h - 1))]
+    attach_entries = list(entries)
+    access = m.get('access')
     wents = warp_entries(m, legend)
     entries += [e for e, _ in wents]
+    if access and not attach_entries:
+        rep.err('%s : access exige une connexion publique (attach)' % where)
     if not entries:
         rep.err('%s : aucune entrée (attach ou warps)' % where)
         return
@@ -938,9 +945,13 @@ def check_map(pack, m, names, tree, rep, consts, all_maps):
                     rep.err('%s : %s %s inaccessible' % (where, kind, e.get('id')))
         rep.ok('%s [%s] : %d tuiles atteintes, %d avec retour' % (where, tag, len(reached), len(back)))
         if access:
+            # The lock is judged from the public entrances (vanilla connections): a warp of the
+            # pack can only be reached from inside the guarded zone.
             ix, iy = access['inside']
-            if bits == tuple(False for _ in bits) and (ix, iy) in reached:
-                rep.err('%s : access : la zone (%d,%d) est atteignable verrou fermé' % (where, ix, iy))
+            lock_idx = [i for i, r in enumerate(m.get('tile_rules', [])) if r.get('if') == access.get('open_if')]
+            public, _ = ee_pack.reachability(sshim, attach_entries, attach_entries)
+            if lock_idx and not bits[lock_idx[0]] and (ix, iy) in public:
+                rep.err('%s [%s] : access : la zone (%d,%d) est atteignable verrou fermé' % (where, tag, ix, iy))
             if bits == tuple(True for _ in bits) and (ix, iy) not in reached:
                 rep.err('%s : access : la zone (%d,%d) reste inaccessible verrou ouvert' % (where, ix, iy))
     if access:
@@ -1128,6 +1139,7 @@ def _validate(pack, tree, table, rep):
     if pack.get('schema') != SCHEMA:
         err('schema : %s attendu' % SCHEMA)
         return
+    expand(pack)
     if not ee_pack.ID_RE.match(str(pack.get('id', ''))):
         err('id : a-z0-9_, 2 à 24 caractères')
         return
@@ -1284,3 +1296,201 @@ def _flag_writes(pack):
 def difficulty_patch_present(tree):
     p = Path(tree) / 'src' / 'battle_main.c'
     return p.exists() and 'EeTrainerMonLevel' in ee_tree.read_text(p)
+
+
+# ---------------------------------------------------------------------------
+# generation
+
+
+def expand(pack):
+    """Derived content: the journal becomes the named script `journal` (idempotent)."""
+    j = pack.get('journal')
+    if j and 'journal' not in pack.setdefault('scripts', {}):
+        acts = [{'if': {'cond': e['if'], 'then': [{'msg': e['dialogue']}, {'stop': True}]}} for e in j.get('entries', [])]
+        pack['scripts']['journal'] = acts + [{'msg': j['default']}]
+    return pack
+
+
+def _text_blocks(pack, names, charmap, encode_text_block):
+    out = []
+    for key, dlg in pack['dialogues'].items():
+        if isinstance(dlg, list):
+            out.append(encode_text_block(names.text(key), dlg, charmap))
+        else:
+            for i, var in enumerate(dlg['variants']):
+                out.append(encode_text_block(names.text(key, i), var['pages'], charmap))
+            out.append(encode_text_block(names.text(key, 'D'), dlg['default'], charmap))
+    return out
+
+
+def _cond_script(names, label, rules):
+    """`rules` = [(cond, [lines when true], [lines when false])] -> a `return` script."""
+    em = Emitter(names, label)
+    for cond, yes, no in rules:
+        t, f, done = em.label(), em.label(), em.label()
+        em.cond(cond, t, f)
+        em.mark(t)
+        for line in yes:
+            em.put(line)
+        em.put('goto %s' % done)
+        em.mark(f)
+        for line in no:
+            em.put(line)
+        em.mark(done)
+    em.put('return')
+    return '%s::\n%s\n' % (label, '\n'.join(em.lines))
+
+
+def object_label(m_or_adapter, obj_id, names, adapter_idx=None):
+    if adapter_idx is None:
+        return '%s_EventScript_%s' % (m_or_adapter['name'], camel(obj_id))
+    return names.obj_label('A%d' % adapter_idx, obj_id)
+
+
+def _entity_script(names, label, e, kind, ctx):
+    if 'script' in e:
+        return compile_script(names, label, e['script'], ctx, kind)
+    dlg = names.pack['dialogues'][e['dialogue']]
+    if isinstance(dlg, list):
+        box = 'MSGBOX_NPC' if kind == 'npc' else 'MSGBOX_SIGN'
+        return '%s::\n\tmsgbox %s, %s\n\tend\n' % (label, names.text(e['dialogue']), box)
+    return compile_script(names, label, [{'msg': e['dialogue']}], ctx, kind)
+
+
+def map_scripts(pack, m, names, ctx, trainer_consts):
+    name = m['name']
+    head = ['%s_MapScripts::' % name]
+    body = []
+    visible = [o for o in m.get('npcs', []) if 'visible_if' in o]
+    if m.get('tile_rules'):
+        head.append('\tmap_script MAP_SCRIPT_ON_LOAD, %s_OnLoad' % name)
+        body.append('%s_OnLoad:\n\tcall %s_EventScript_EeTiles\n\tend\n' % (name, name))
+        rules = []
+        for r in m['tile_rules']:
+            yes = []
+            for x, y, ch in r['set']:
+                e = m['legend'][ch]
+                yes.append('setmetatile %d, %d, %d, %s' % (x, y, e['metatile'], 'TRUE' if e['collision'] else 'FALSE'))
+            rules.append((r['if'], yes, []))
+        body.append(_cond_script(names, '%s_EventScript_EeTiles' % name, rules))
+    if visible:
+        head.append('\tmap_script MAP_SCRIPT_ON_TRANSITION, %s_OnTransition' % name)
+        body.append('%s_OnTransition:\n\tcall %s_EventScript_EeVisible\n\tend\n' % (name, name))
+        body.append(_cond_script(names, '%s_EventScript_EeVisible' % name, [
+            (o['visible_if'], ['clearflag %s' % names.flag(o['hide_flag'])], ['setflag %s' % names.flag(o['hide_flag'])])
+            for o in visible]))
+    head.append('\t.byte 0\n')
+    mctx = dict(ctx, map=m)
+    for o in m.get('npcs', []):
+        body.append(_entity_script(names, object_label(m, o['id'], names), o, 'npc', mctx))
+    for o in m.get('signs', []):
+        body.append(_entity_script(names, object_label(m, o['id'], names), o, 'sign', mctx))
+    for c in m.get('coord_events', []):
+        body.append(compile_script(names, object_label(m, c['id'], names), c['script'], mctx, 'coord'))
+    for t in m.get('trainers', []):
+        body.append('%s::\n\ttrainerbattle_single %s, %s, %s\n\tmsgbox %s, MSGBOX_AUTOCLOSE\n\tend\n' % (
+            object_label(m, t['id'], names), trainer_consts[t['id']], names.text(t['intro']), names.text(t['defeat']),
+            names.text(t['post'])))
+    return '\n'.join(head) + '\n' + '\n'.join(body)
+
+
+def shared_scripts(pack, names, ctx, charmap, encode_text_block, hooks):
+    """Named scripts, adapter scripts, hook wrappers and every text of the pack."""
+    out = ['@ ee-pack/2 %s : scripts partagés et textes' % pack['id'], '']
+    for sname, acts in pack.get('scripts', {}).items():
+        out.append(compile_script(names, names.script(sname), acts, dict(ctx, map=None), 'sub'))
+    for i, ad in enumerate(pack.get('adapters', [])):
+        actx = dict(ctx, map=None)
+        for o in ad.get('npcs', []):
+            out.append(_entity_script(names, object_label(ad, o['id'], names, i), o, 'npc', actx))
+        for o in ad.get('signs', []):
+            out.append(_entity_script(names, object_label(ad, o['id'], names, i), o, 'sign', actx))
+        for c in ad.get('coord_events', []):
+            out.append(compile_script(names, object_label(ad, c['id'], names, i), c['script'], actx, 'coord'))
+        visible = [o for o in ad.get('npcs', []) if 'visible_if' in o]
+        if visible:
+            part = names.obj_label('A%d' % i, 'visible')
+            out.append(_cond_script(names, part, [
+                (o['visible_if'], ['clearflag %s' % names.flag(o['hide_flag'])], ['setflag %s' % names.flag(o['hide_flag'])])
+                for o in visible]))
+            hook = hooks.get(ad['map'])
+            if hook:
+                out.append('%s::\n\tcall %s\n\t%s\n' % (hook['label'], part,
+                                                         'goto %s' % hook['orig'] if hook['orig'] else 'end'))
+    out += _text_blocks(pack, names, charmap, encode_text_block)
+    return '\n'.join(out) + '\n'
+
+
+def object_event(names, o, label, trainer=False):
+    return {'local_id': names.localid(o['id']), 'graphics_id': o['gfx'], 'x': o['x'], 'y': o['y'], 'elevation': 3,
+            'movement_type': o.get('movement', 'MOVEMENT_TYPE_FACE_DOWN'), 'movement_range_x': 0, 'movement_range_y': 0,
+            'trainer_type': 'TRAINER_TYPE_NORMAL' if trainer else 'TRAINER_TYPE_NONE',
+            'trainer_sight_or_berry_tree_id': str(o.get('sight', 0)), 'script': label,
+            'flag': names.flag(o['hide_flag']) if o.get('hide_flag') else '0'}
+
+
+def coord_event(names, c, label):
+    trig = c.get('trigger', {'var': 'VAR_TEMP_1', 'value': 0})
+    return {'type': 'trigger', 'x': c['x'], 'y': c['y'], 'elevation': 0, 'var': names.var(trig['var']),
+            'var_value': str(trig['value']), 'script': label}
+
+
+def map_json_v2(pack, m, names):
+    obj = [object_event(names, o, object_label(m, o['id'], names)) for o in m.get('npcs', [])]
+    obj += [object_event(names, t, object_label(m, t['id'], names), trainer=True) for t in m.get('trainers', [])]
+    bg = [{'type': 'sign', 'x': s['x'], 'y': s['y'], 'elevation': 0, 'player_facing_dir': 'BG_EVENT_PLAYER_FACING_ANY',
+           'script': object_label(m, s['id'], names)} for s in m.get('signs', [])]
+    maps = {x['name']: x for x in pack['maps']}
+    warps = []
+    for wp in m.get('warps', []):
+        dest = maps[wp['to']['map']]
+        idx = [x['id'] for x in dest['warps']].index(wp['to']['warp'])
+        warps.append({'x': wp['x'], 'y': wp['y'], 'elevation': 0, 'dest_map': dest['id'], 'dest_warp_id': str(idx)})
+    return {'id': m['id'], 'name': m['name'], 'layout': m['layout_id'], 'music': m['music'],
+            'region_map_section': m['region_map_section'], 'requires_flash': m['requires_flash'],
+            'weather': m['weather'], 'map_type': m['map_type'], 'allow_cycling': m['allow_cycling'],
+            'allow_escaping': m['allow_escaping'], 'allow_running': m['allow_running'],
+            'show_map_name': m['show_map_name'], 'battle_scene': m['battle_scene'],
+            'connections': [{'map': a['map'], 'offset': a['offset'], 'direction': a['direction']} for a in m.get('attach', [])],
+            'object_events': obj, 'warp_events': warps,
+            'coord_events': [coord_event(names, c, object_label(m, c['id'], names)) for c in m.get('coord_events', [])],
+            'bg_events': bg}
+
+
+def adapt_vanilla_map_json(data, ad, idx, names):
+    """Append the adapter's events to a vanilla map.json; drop this pack's previous ones (idempotent)."""
+    prefix = 'EeQ_%s_' % names.cc
+    lid = 'LOCALID_EE_%s_' % names.up
+    data['object_events'] = [o for o in data.get('object_events', []) if not str(o.get('local_id', '')).startswith(lid)]
+    data['bg_events'] = [b for b in data.get('bg_events', []) if not str(b.get('script', '')).startswith(prefix)]
+    data['coord_events'] = [c for c in data.get('coord_events', []) if not str(c.get('script', '')).startswith(prefix)]
+    data['object_events'] += [object_event(names, o, object_label(ad, o['id'], names, idx)) for o in ad.get('npcs', [])]
+    data['bg_events'] += [{'type': 'sign', 'x': s['x'], 'y': s['y'], 'elevation': 0,
+                           'player_facing_dir': 'BG_EVENT_PLAYER_FACING_ANY',
+                           'script': object_label(ad, s['id'], names, idx)} for s in ad.get('signs', [])]
+    data['coord_events'] += [coord_event(names, c, object_label(ad, c['id'], names, idx)) for c in ad.get('coord_events', [])]
+    return data
+
+
+HOOK_RE = r'^\tmap_script MAP_SCRIPT_ON_TRANSITION, (\w+)(?:\s*@ ee:hook (\w+) orig=(\w+))?\s*$'
+
+
+def hook_on_transition(text, header, label, pack_id):
+    """Redirect a vanilla map's ON_TRANSITION to `label` (which calls our part then goes to the original).
+
+    Returns (new_text, original_label or None). Re-applying keeps the recorded original.
+    """
+    start = text.index(header + '::')
+    end = text.index('\t.byte 0', start)
+    block = text[start:end]
+    m = re.search(HOOK_RE, block, re.M)
+    if m:
+        orig = m.group(3) if m.group(2) == pack_id else m.group(1)
+        if m.group(2) == pack_id and orig == 'none':
+            orig = None
+        new_line = '\tmap_script MAP_SCRIPT_ON_TRANSITION, %s @ ee:hook %s orig=%s' % (label, pack_id, orig or 'none')
+        block = block[:m.start()] + new_line + block[m.end():]
+    else:
+        orig = None
+        block += '\tmap_script MAP_SCRIPT_ON_TRANSITION, %s @ ee:hook %s orig=none\n' % (label, pack_id)
+    return text[:start] + block + text[end:], orig

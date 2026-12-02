@@ -274,6 +274,9 @@ def manifest_for_graph(pack, registry_ids):
 
 
 def validate(pack, tree=None, registry_ids=None):
+    if isinstance(pack, dict) and pack.get('schema') == 'ee-pack/2':
+        import ee_quest  # noqa: E402  (ee-pack/2 lives in its own module; ee-pack/1 below is unchanged)
+        return ee_quest.validate(pack, tree=tree)
     rep = Report()
     err = rep.err
     try:

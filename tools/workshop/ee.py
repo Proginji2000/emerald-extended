@@ -87,7 +87,7 @@ def cmd_prepare_tree(a):
 def cmd_apply(a):
     pack = ee_pack.load(a.pack)
     try:
-        info = ee_apply.apply(pack, a.tree)
+        info = ee_apply.apply(pack, a.tree, patches=a.patches)
     except (ee_apply.ApplyError, ee_tree.TreeError) as exc:
         say('FAIL : %s' % exc)
         return 1
@@ -95,6 +95,9 @@ def cmd_apply(a):
         info['map'], info['group'], info['num'], len(info['trainers'])))
     for k, v in info['trainers'].items():
         say('       %s = %d' % (v['const'], v['value']))
+    if info.get('maps'):
+        say('       cartes : %s ; patch 0091 posé : %s ; crochets : %s' % (
+            ', '.join(info['maps']), info.get('patched'), ', '.join(info.get('hooks', {})) or 'aucun'))
     return 0
 
 
@@ -169,7 +172,7 @@ def cmd_render_2d(a):
     except ImportError as exc:
         say('FAIL : PIL ou voxel_art indisponible (%s) ; lancer avec le Python du venv du projet' % exc)
         return 1
-    m = pack['map']
+    m = pack['map'] if 'map' in pack else pack['maps'][0]
     blocks = ee_tree.read_u16_file(tree / 'data/layouts' / m['name'] / 'map.bin')
     w, h = m['width'], m['height']
     pair = voxel_art.Pair(m['primary'], m['secondary'])
@@ -185,8 +188,9 @@ def cmd_render_2d(a):
                     px[tx, ty] = rgb
             img.paste(tile, (x * cell, y * cell))
     d = ImageDraw.Draw(img)
-    for kind, color, items in (('npc', (255, 255, 0), pack['npcs']), ('trainer', (255, 0, 0), pack['trainers']),
-                               ('sign', (255, 255, 255), pack['signs'])):
+    src = pack if 'map' in pack else m
+    for kind, color, items in (('npc', (255, 255, 0), src.get('npcs', [])), ('trainer', (255, 0, 0), src.get('trainers', [])),
+                               ('sign', (255, 255, 255), src.get('signs', []))):
         for e in items:
             x0, y0 = e['x'] * cell, e['y'] * cell
             d.rectangle([x0 + 3, y0 + 3, x0 + cell - 4, y0 + cell - 4], outline=color, width=2)
@@ -246,6 +250,7 @@ def build_parser():
     s = sub.add_parser('apply')
     s.add_argument('pack')
     s.add_argument('--tree', required=True)
+    s.add_argument('--patches', help='patches/pokeemerald du dépôt (patch 0091 si niveaux relatifs)')
     s.set_defaults(fn=cmd_apply)
     s = sub.add_parser('build')
     s.add_argument('--tree', required=True)

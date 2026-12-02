@@ -29,6 +29,11 @@ class ApplyError(RuntimeError):
     pass
 
 
+def _native_table():
+    path = HERE / 'data' / 'native_ids.json'
+    return json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+
+
 def jload(path):
     return json.loads(Path(path).read_text(encoding='utf-8'))
 
@@ -89,7 +94,8 @@ def allocate(tree, pack, reg):
                 continue
             if pool is None:
                 taken = {v['native'] for p in reg['packs'].values() for v in p[kind].values()}
-                pool = [(n, v) for n, v in ee_tree.unused_pool(tree, kind) if n not in taken]
+                reserved = {e['symbol'] for e in _native_table().get(kind, {}).values()}
+                pool = [(n, v) for n, v in ee_tree.unused_pool(tree, kind) if n not in taken and n not in reserved]
             if not pool:
                 raise ApplyError('plus de %s natif libre vérifié' % kind)
             native, value = pool.pop(0)
@@ -207,7 +213,9 @@ def run(cmd, cwd, what):
     return r.stdout
 
 
-def apply(pack, tree, log=print):
+def apply(pack, tree, log=print, patches=None):
+    if pack.get('schema') == 'ee-pack/2':
+        return apply_v2(pack, tree, patches=patches)
     tree = Path(tree).resolve()
     require_copy(tree)
     rep = ee_pack.validate(pack, tree=str(tree))
@@ -336,3 +344,186 @@ def apply(pack, tree, log=print):
                          'texts': {k: ee_tree.encode_pages(v, cm).hex() for k, v in pack['dialogues'].items()}}
     jdump(applied, state)
     return state[pack['id']]
+
+
+# ---------------------------------------------------------------------------
+# ee-pack/2
+
+
+def ensure_difficulty_patch(tree, patches):
+    import ee_quest
+    if ee_quest.difficulty_patch_present(tree):
+        return False
+    if not patches:
+        raise ApplyError('le pack utilise des niveaux relatifs : patch %s absent de la copie ; relancer avec '
+                         '--patches <dépôt>/patches/pokeemerald' % ee_quest.DIFFICULTY_PATCH)
+    patch = Path(patches) / ee_quest.DIFFICULTY_PATCH
+    run(['git', 'apply', '--whitespace=nowarn', patch], tree, 'git apply ' + patch.name)
+    return True
+
+
+def apply_v2(pack, tree, patches=None):
+    import ee_quest
+    tree = Path(tree).resolve()
+    require_copy(tree)
+    ee_quest.expand(pack)
+    table = ee_quest.load_native_table()
+    uses_relative = any(isinstance(mon.get('level'), dict) for t in ee_quest.map_ctx(pack)['trainers'].values()
+                        for mon in t['party'])
+    patched = ensure_difficulty_patch(tree, patches) if (uses_relative or 'difficulty' in pack) else False
+    rep = ee_quest.validate(pack, tree=str(tree), table=table)
+    if rep.errors:
+        raise ApplyError('validation échouée (%d erreur(s)) : %s' % (len(rep.errors), '; '.join(rep.errors[:5])))
+    names = ee_quest.Names(pack)
+    cm = ee_tree.load_charmap(tree)
+    reg = load_registry(tree)
+    # logical keys: pilot range owned by one pack, global keys shared by name
+    for kind in ('flags', 'vars'):
+        for name, key in pack.get('state', {}).get(kind, {}).items():
+            logical = int(key.split(':0x')[1], 16)
+            for other, e in reg['packs'].items():
+                if other == pack['id']:
+                    continue
+                for oname, okey in e.get('logical', {}).get(kind, {}).items():
+                    if okey == key and (logical >= 0x100 or oname != name):
+                        raise ApplyError('collision : %s (%s) déjà pris par le pack %s (%s)' % (key, name, other, oname))
+    # trainers: one native slot each, same pool as ee-pack/1
+    ctx = ee_quest.map_ctx(pack)
+    shim = {'id': pack['id'], 'trainers': list(ctx['trainers'].values()), 'dialogues': pack['dialogues']}
+    entry = allocate(tree, shim, reg)
+    entry['logical'] = {k: dict(pack.get('state', {}).get(k, {})) for k in ('flags', 'vars')}
+    consts = {tid: v['const'] for tid, v in entry['trainers'].items()}
+    touched = []
+    # aliases (flags.h / vars.h) inside this pack's ee block
+    for kind, rel, prefix in (('flags', 'include/constants/flags.h', 'FLAG'), ('vars', 'include/constants/vars.h', 'VAR')):
+        body = ''
+        for name, key in pack.get('state', {}).get(kind, {}).items():
+            if key == ee_quest.DIFFICULTY_KEY:
+                continue    # VAR_EE_DIFFICULTY_REF comes from patch 0091
+            body += '#define %-44s %s // %s\n' % ('%s_EE_%s_%s' % (prefix, pack['id'].upper(), name.upper()),
+                                                  table[kind][key]['symbol'], key)
+        replace_block(tree / rel, '// ee:begin %s' % pack['id'], '// ee:end %s' % pack['id'], body, anchor=r'^#endif')
+        touched.append(rel)
+    # trainers
+    ops = tree / 'include/constants/opponents.h'
+    defs = parties = entries = ''
+    for tid, t in ctx['trainers'].items():
+        t = dict(t, _pack=pack['id'], party=[dict(mon, level=(ee_quest.RELATIVE_LEVEL_BASE + mon['level']['ref_offset'])
+                                                   if isinstance(mon['level'], dict) else mon['level'])
+                                              for mon in t['party']])
+        const = entry['trainers'][tid]['const']
+        defs += '#define %-35s %d\n' % (const, entry['trainers'][tid]['value'])
+        party, ent = trainer_struct(t, const, cm)
+        parties += party + '\n'
+        entries += ent
+    b, e = '// ee:begin %s' % pack['id'], '// ee:end %s' % pack['id']
+    replace_block(ops, b, e, defs, anchor=r'^// NOTE: Because each Trainer uses a flag')
+    top = max([v['value'] for p in reg['packs'].values() for v in p['trainers'].values()] + [reg['trainers_base'] - 1]) + 1
+    text = ops.read_text(encoding='utf-8')
+    ops.write_text(re.sub(r'(#define TRAINERS_COUNT\s+)\d+', lambda mm: mm.group(1) + str(top), text), encoding='utf-8')
+    replace_block(tree / 'src/data/trainer_parties.h', b, e, parties, anchor=r'\Z')
+    replace_block(tree / 'src/data/trainers.h', '    ' + b, '    ' + e, entries, anchor=r'^\};\s*\Z')
+    touched += ['include/constants/opponents.h', 'src/data/trainer_parties.h', 'src/data/trainers.h']
+    # adapters (vanilla maps): additive events + optional ON_TRANSITION hook
+    hooks = {}
+    adapter_dirs = []
+    for i, ad in enumerate(pack.get('adapters', [])):
+        path, data = ee_tree.map_json(tree, ad['map'])
+        jdump(path, ee_quest.adapt_vanilla_map_json(data, ad, i, names))
+        touched.append(str(path.relative_to(tree)))
+        adapter_dirs.append(path.parent)
+        if any('visible_if' in o for o in ad.get('npcs', [])):
+            sc = path.parent / 'scripts.inc'
+            label = names.obj_label('A%d' % i, 'hook')
+            new, orig = ee_quest.hook_on_transition(sc.read_text(encoding='utf-8'), data['name'] + '_MapScripts',
+                                                    label, pack['id'])
+            sc.write_text(new, encoding='utf-8')
+            hooks[ad['map']] = {'label': label, 'orig': orig}
+            touched.append(str(sc.relative_to(tree)))
+    # maps
+    groups = jload(tree / 'data/maps/map_groups.json')
+    layouts = jload(tree / 'data/layouts/layouts.json')
+    wpath = tree / 'src/data/wild_encounters.json'
+    wild = jload(wpath)
+    grp = wild['wild_encounter_groups'][0]
+    state = {}
+    includes = ''
+    mdirs = []
+    for idx, m in enumerate(pack['maps']):
+        name = m['name']
+        mp = {'map': m}
+        ldir = tree / 'data' / 'layouts' / name
+        ldir.mkdir(parents=True, exist_ok=True)
+        bl = ee_pack.blocks(mp)
+        (ldir / 'map.bin').write_bytes(struct.pack('<%dH' % len(bl), *bl))
+        (ldir / 'border.bin').write_bytes(struct.pack('<4H', *ee_pack.border_blocks(mp)))
+        lay = {'id': m['layout_id'], 'name': name + '_Layout', 'width': m['width'], 'height': m['height'],
+               'primary_tileset': m['primary'], 'secondary_tileset': m['secondary'],
+               'border_filepath': 'data/layouts/%s/border.bin' % name,
+               'blockdata_filepath': 'data/layouts/%s/map.bin' % name}
+        layouts['layouts'] = [x for x in layouts['layouts'] if x.get('id') != lay['id']] + [lay]
+        mdir = tree / 'data' / 'maps' / name
+        mdir.mkdir(parents=True, exist_ok=True)
+        mdirs.append(mdir)
+        jdump(mdir / 'map.json', ee_quest.map_json_v2(pack, m, names))
+        sc = ee_quest.map_scripts(pack, m, names, ctx, consts)
+        if idx == 0:
+            sc += '\n' + ee_quest.shared_scripts(pack, names, ctx, cm, encode_text_block, hooks)
+        (mdir / 'scripts.inc').write_text(sc, encoding='utf-8')
+        includes += '\t.include "data/maps/%s/scripts.inc"\n' % name
+        g = groups.setdefault(m['group'], [])
+        if name not in g:
+            g.append(name)
+        if m['group'] not in groups['group_order']:
+            groups['group_order'].append(m['group'])
+        if m.get('attach') and name not in groups['connections_include_order']:
+            groups['connections_include_order'].append(name)
+        grp['encounters'] = [x for x in grp['encounters'] if x.get('map') != m['id']]
+        enc = m.get('encounters', {}).get('land')
+        if enc:
+            grp['encounters'].append({'map': m['id'], 'base_label': 'gEe' + name[2:], 'land_mons': {
+                'encounter_rate': enc['rate'],
+                'mons': [{'min_level': x['min'], 'max_level': x['max'], 'species': x['species']} for x in enc['mons']]}})
+        for a in m.get('attach', []):
+            path, nmap = ee_tree.map_json(tree, a['map'])
+            nmap['connections'] = [c for c in nmap.get('connections', []) if c['map'] != m['id']] + [
+                {'map': m['id'], 'offset': -a['offset'], 'direction': ee_pack.OPPOSITE[a['direction']]}]
+            jdump(path, nmap)
+            touched.append(str(path.relative_to(tree)))
+            adapter_dirs.append(path.parent)
+        files = ['data/layouts/%s/' % name, 'data/maps/%s/' % name, 'data/layouts/layouts.json',
+                 'data/maps/map_groups.json', 'data/event_scripts.s', 'src/data/wild_encounters.json'] + touched
+        texts = {}
+        if idx == 0:
+            for key, dlg in pack['dialogues'].items():
+                pages = dlg if isinstance(dlg, list) else dlg['default']
+                texts[key] = ee_tree.encode_pages(pages, cm).hex()
+        state['%s:%s' % (pack['id'], name) if idx else pack['id']] = {
+            'map': m['id'], 'layout': m['layout_id'], 'group': m['group'], 'num': g.index(name),
+            'trainers': entry['trainers'] if idx == 0 else {}, 'files': sorted(set(files)),
+            'blockdata_hex': struct.pack('<%dH' % len(bl), *bl).hex(), 'texts': texts, 'schema': 'ee-pack/2'}
+    jdump(tree / 'data/layouts/layouts.json', layouts)
+    jdump(tree / 'data/maps/map_groups.json', groups)
+    jdump(wpath, wild)
+    replace_block(tree / 'data/event_scripts.s', '\t@ ee:begin %s' % pack['id'], '\t@ ee:end %s' % pack['id'],
+                  includes, anchor=r'^\t\.include "data/maps/Route101/scripts\.inc"')
+    mj = tree / 'tools/mapjson/mapjson'
+    jp = tree / 'tools/jsonproc/jsonproc'
+    if not mj.exists() or not jp.exists():
+        raise ApplyError('mapjson/jsonproc absents de l\'arbre (arbre non construit ?)')
+    run([mj, 'layouts', 'emerald', 'data/layouts/layouts.json', 'data/layouts', 'include/constants'], tree, 'mapjson layouts')
+    run([mj, 'groups', 'emerald', 'data/maps/map_groups.json', 'data/maps', 'include/constants'], tree, 'mapjson groups')
+    for d in dict.fromkeys(mdirs + adapter_dirs):
+        run([mj, 'map', 'emerald', d / 'map.json', 'data/layouts/layouts.json', d], tree, 'mapjson map ' + d.name)
+    maps = sorted(str(p) for p in (tree / 'data/maps').glob('*/map.json'))
+    run([mj, 'event_constants', 'emerald'] + maps + ['include/constants/map_event_ids.h'], tree, 'mapjson event_constants')
+    run([jp, 'src/data/wild_encounters.json', 'src/data/wild_encounters.json.txt', 'src/data/wild_encounters.h'],
+        tree, 'jsonproc wild_encounters')
+    save_registry(tree, reg)
+    applied = tree / '.ee' / 'applied.json'
+    old = jload(applied) if applied.exists() else {}
+    old = {k: v for k, v in old.items() if k != pack['id'] and not k.startswith(pack['id'] + ':')}
+    old.update(state)
+    jdump(applied, old)
+    first = state[pack['id']]
+    return dict(first, maps=[s['map'] for s in state.values()], patched=patched, hooks=hooks)
