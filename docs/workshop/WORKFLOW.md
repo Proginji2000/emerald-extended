@@ -56,3 +56,7 @@ Plages natives réservées, vérifiées dans l'arbre : dresseurs 855 à 863 (`TR
 - Le pak produit est un pak de **développement** : la recette (`gen_recipe.py`) du chemin de distribution reconstruit les données depuis la ROM du joueur, qui ne contient pas la nouvelle carte ; l'ajout de contenu neuf à la recette n'est pas essayé (NOT MEASURED).
 - Le nom affiché de la carte réutilise un `MAPSEC` vanilla (`MAPSEC_ROUTE_101`) ; un nouveau nom FR demande une entrée `region_map_sections` et ses tables de textes.
 - Ni sauvegarde, ni exécution du jeu, ni Thor : aucune vérification d'exécution.
+
+## ee-pack/2 (chapitres de quête) — 2026-12-02
+
+`ee validate|apply|build` acceptent aussi `ee-pack/2` (voir `WORKFLOW_CONTENT.md`, `QUEST_MECHANISMS.md`, `NATIVE_ID_AUDIT.md`). `ee apply` prend `--patches <dépôt>/patches/pokeemerald` pour poser le patch 0091 (niveaux relatifs) dans la copie. Mesuré sur une copie dédiée : `quest_demo` validé (`--strict`, code 0), appliqué deux fois à l'identique, compilé (`ee build`, pak vérifié : layouts des deux cartes et textes présents). **Attention** : `ee build --repo` doit pointer un `android_port` du même âge que le `3ds_port` de l'arbre ; avec l'`android_port` de la branche d'intégration actuelle, l'édition de liens échoue sur 6 symboles `CtrVideo_*` absents de l'arbre (sans lien avec l'atelier). Jeu, sauvegarde/reprise, Thor : NOT MEASURED.
