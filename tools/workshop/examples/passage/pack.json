@@ -13,14 +13,14 @@
     "music": "MUS_ROUTE101",
     "weather": "WEATHER_SUNNY",
     "map_type": "MAP_TYPE_ROUTE",
-    "region_map_section": "MAPSEC_ROUTE_101",
+    "region_map_section": "MAPSEC_OLDALE_TOWN",
     "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
     "requires_flash": false,
     "allow_cycling": true,
     "allow_escaping": false,
     "allow_running": true,
-    "show_map_name": true,
-    "width": 24,
+    "show_map_name": false,
+    "width": 30,
     "height": 20,
     "border": [
       468,
@@ -29,71 +29,187 @@
       477
     ],
     "legend": {
+      ",": {
+        "name": "fleurs",
+        "metatile": 4,
+        "collision": 0,
+        "elevation": 3
+      },
       ".": {
         "name": "herbe",
         "metatile": 1,
         "collision": 0,
         "elevation": 3
       },
-      "g": {
-        "name": "hautes herbes",
-        "metatile": 13,
+      ":": {
+        "name": "berge",
+        "metatile": 2,
         "collision": 0,
-        "elevation": 3,
-        "grass": true
+        "elevation": 3
       },
-      "T": {
+      "<": {
+        "name": "crête bord ouest",
+        "metatile": 115,
+        "collision": 1,
+        "elevation": 0
+      },
+      ">": {
+        "name": "crête bord est",
+        "metatile": 116,
+        "collision": 1,
+        "elevation": 0
+      },
+      "A": {
         "name": "arbre",
         "metatile": 468,
         "collision": 1,
         "elevation": 0,
         "tree": true
+      },
+      "B": {
+        "name": "arbre",
+        "metatile": 469,
+        "collision": 1,
+        "elevation": 0,
+        "tree": true
+      },
+      "C": {
+        "name": "arbre",
+        "metatile": 476,
+        "collision": 1,
+        "elevation": 0,
+        "tree": true
+      },
+      "D": {
+        "name": "arbre",
+        "metatile": 477,
+        "collision": 1,
+        "elevation": 0,
+        "tree": true
+      },
+      "K": {
+        "name": "entrée de l ouvrage, haut",
+        "metatile": 159,
+        "collision": 1,
+        "elevation": 0
+      },
+      "R": {
+        "name": "parement rocheux",
+        "metatile": 124,
+        "collision": 1,
+        "elevation": 0
+      },
+      "S": {
+        "name": "panneau",
+        "metatile": 3,
+        "collision": 1,
+        "elevation": 0
+      },
+      "[": {
+        "name": "parement bord ouest",
+        "metatile": 123,
+        "collision": 1,
+        "elevation": 0
+      },
+      "]": {
+        "name": "parement bord est",
+        "metatile": 125,
+        "collision": 1,
+        "elevation": 0
+      },
+      "a": {
+        "name": "eau bord ouest",
+        "metatile": 184,
+        "collision": 1,
+        "elevation": 1
+      },
+      "b": {
+        "name": "pied de paroi",
+        "metatile": 145,
+        "collision": 1,
+        "elevation": 0
+      },
+      "d": {
+        "name": "eau bord est",
+        "metatile": 186,
+        "collision": 1,
+        "elevation": 1
+      },
+      "k": {
+        "name": "entrée de l ouvrage, bas (fermée en /1)",
+        "metatile": 167,
+        "collision": 1,
+        "elevation": 0
+      },
+      "r": {
+        "name": "crête rocheuse",
+        "metatile": 113,
+        "collision": 1,
+        "elevation": 0
+      },
+      "{": {
+        "name": "pied bord ouest",
+        "metatile": 121,
+        "collision": 1,
+        "elevation": 0
+      },
+      "}": {
+        "name": "pied bord est",
+        "metatile": 122,
+        "collision": 1,
+        "elevation": 0
+      },
+      "~": {
+        "name": "eau (décor, non surfable)",
+        "metatile": 161,
+        "collision": 1,
+        "elevation": 1
       }
     },
     "rows": [
-      "TTTTTTTTTTTTTTTTTTTTTTTT",
-      "T......T...............T",
-      "T......T...............T",
-      "TTT.TTT................T",
-      "T......................T",
-      "T......................T",
-      "T........TTTTTTTTT.....T",
-      "T........TTTTTTTTT.....T",
-      "T........TTTTTTTTT.....T",
-      "T........TTTTTTTTT......",
-      "T........TTTTTTTTT......",
-      "T........TTTTTTTTT......",
-      "T........TTTTTTTTT.....T",
-      "T........TTTTTTTTT.....T",
-      "T......................T",
-      "T...ggggg....ggggggg...T",
-      "T...ggggg....ggggggg...T",
-      "T...ggggg....ggggggg...T",
-      "T......................T",
-      "TTTTTTTTTTTTTTTTTTTTTTTT"
+      "ABABABABABa~~~~~~~~dABABABABAB",
+      "CDCDCDCDCDa~~~~~~~~dCDCDCDCDCD",
+      "ABABAB....a~~~~~~~~d........AB",
+      "CDCDCD.S..a~~~~~~~~d........CD",
+      "ABABAB....a~~~~~~~~d........AB",
+      "CDCDCD....::::::::::........CD",
+      "ABABAB..<rrrrrrrrrrrr>..ABABAB",
+      "CDCDCD..[RRRRRKRRRRRR]..CDCDCD",
+      "........{bbbbbkbbbbbb}..ABABAB",
+      "........................CDCDCD",
+      "............................AB",
+      "............................CD",
+      "AB..S.....ABAB..........,...AB",
+      "CD........CDCD..............CD",
+      "AB..,.....ABAB........ABAB..AB",
+      "CD........CDCD........CDCD..CD",
+      "AB..........................AB",
+      "CD........,.................CD",
+      "ABABABABABABABABABABABABABABAB",
+      "CDCDCDCDCDCDCDCDCDCDCDCDCDCDCD"
     ]
   },
   "attach": [
     {
-      "map": "MAP_ROUTE101",
-      "direction": "right",
-      "offset": -6
+      "map": "MAP_OLDALE_TOWN",
+      "direction": "left",
+      "offset": 0
     }
   ],
   "npcs": [
     {
       "id": "technicien",
-      "gfx": "OBJ_EVENT_GFX_BOY_1",
-      "x": 21,
-      "y": 7,
-      "movement": "MOVEMENT_TYPE_LOOK_AROUND",
+      "gfx": "OBJ_EVENT_GFX_MAN_3",
+      "x": 16,
+      "y": 9,
+      "movement": "MOVEMENT_TYPE_FACE_DOWN",
       "dialogue": "technicien"
     },
     {
       "id": "assistante",
-      "gfx": "OBJ_EVENT_GFX_BOY_1",
-      "x": 3,
-      "y": 14,
+      "gfx": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 4,
+      "y": 9,
       "movement": "MOVEMENT_TYPE_LOOK_AROUND",
       "dialogue": "assistante"
     }
@@ -101,45 +217,27 @@
   "signs": [
     {
       "id": "panneau",
-      "x": 22,
-      "y": 8,
+      "x": 4,
+      "y": 12,
       "dialogue": "panneau"
     },
     {
       "id": "repere_a",
-      "x": 20,
-      "y": 4,
-      "dialogue": "repere_a"
-    },
-    {
-      "id": "repere_b",
-      "x": 11,
+      "x": 7,
       "y": 3,
-      "dialogue": "repere_b"
-    },
-    {
-      "id": "repere_c",
-      "x": 3,
-      "y": 11,
-      "dialogue": "repere_c"
-    },
-    {
-      "id": "pupitre",
-      "x": 8,
-      "y": 9,
-      "dialogue": "pupitre"
+      "dialogue": "repere_a"
     }
   ],
   "trainers": [
     {
       "id": "promeneur",
-      "name": "BASTIEN",
-      "class": "TRAINER_CLASS_YOUNGSTER",
-      "pic": "TRAINER_PIC_YOUNGSTER",
+      "name": "MATHIS",
+      "class": "TRAINER_CLASS_CAMPER",
+      "pic": "TRAINER_PIC_CAMPER",
       "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
-      "gfx": "OBJ_EVENT_GFX_YOUNGSTER",
-      "x": 15,
-      "y": 3,
+      "gfx": "OBJ_EVENT_GFX_CAMPER",
+      "x": 19,
+      "y": 16,
       "sight": 4,
       "movement": "MOVEMENT_TYPE_FACE_LEFT",
       "party": [
@@ -159,14 +257,14 @@
     {
       "id": "exploratr",
       "name": "SOLENE",
-      "class": "TRAINER_CLASS_YOUNGSTER",
-      "pic": "TRAINER_PIC_YOUNGSTER",
-      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
-      "gfx": "OBJ_EVENT_GFX_YOUNGSTER",
-      "x": 5,
-      "y": 2,
+      "class": "TRAINER_CLASS_PICNICKER",
+      "pic": "TRAINER_PIC_PICNICKER",
+      "music": "F_TRAINER_FEMALE | TRAINER_ENCOUNTER_MUSIC_GIRL",
+      "gfx": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 25,
+      "y": 3,
       "sight": 3,
-      "movement": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement": "MOVEMENT_TYPE_FACE_DOWN",
       "party": [
         {
           "species": "SPECIES_GRAVELER",
@@ -183,130 +281,41 @@
     }
   ],
   "warps": [],
-  "encounters": {
-    "land": {
-      "rate": 20,
-      "mons": [
-        {
-          "species": "SPECIES_ZIGZAGOON",
-          "min": 3,
-          "max": 4
-        },
-        {
-          "species": "SPECIES_ZIGZAGOON",
-          "min": 3,
-          "max": 4
-        },
-        {
-          "species": "SPECIES_ZIGZAGOON",
-          "min": 3,
-          "max": 4
-        },
-        {
-          "species": "SPECIES_ZIGZAGOON",
-          "min": 3,
-          "max": 4
-        },
-        {
-          "species": "SPECIES_WURMPLE",
-          "min": 3,
-          "max": 4
-        },
-        {
-          "species": "SPECIES_WURMPLE",
-          "min": 3,
-          "max": 4
-        },
-        {
-          "species": "SPECIES_WURMPLE",
-          "min": 3,
-          "max": 4
-        },
-        {
-          "species": "SPECIES_WURMPLE",
-          "min": 3,
-          "max": 4
-        },
-        {
-          "species": "SPECIES_POOCHYENA",
-          "min": 3,
-          "max": 4
-        },
-        {
-          "species": "SPECIES_POOCHYENA",
-          "min": 3,
-          "max": 4
-        },
-        {
-          "species": "SPECIES_ZIGZAGOON",
-          "min": 4,
-          "max": 5
-        },
-        {
-          "species": "SPECIES_ZIGZAGOON",
-          "min": 4,
-          "max": 5
-        }
-      ]
-    }
-  },
   "dialogues": {
     "technicien": [
       [
-        "Cet ouvrage draine le coin.",
-        "Il s'est déréglé, hélas."
+        "L'ouvrage draine le ruisseau.",
+        "Déréglé, il force un détour."
       ],
       [
         "Je veux le sécuriser, pas",
         "me battre. Lis les repères."
       ],
       [
-        "Trois vannes : A, B et C.",
-        "Chaque repère donne un indice."
+        "L'entrée est sous la digue.",
+        "Elle reste close pour l'heure."
       ]
     ],
     "assistante": [
       [
-        "Je suis l'assistante de SEKO.",
-        "Je note tout dans mon carnet."
+        "Le PROF. SEKO m'envoie aussi.",
+        "Je note tes observations."
       ],
       [
-        "Avant, on coupait par ici.",
-        "Le détour est récent."
-      ],
-      [
-        "Les repères sont gravés de",
-        "formes et de lettres."
+        "Avant, ce chemin menait droit",
+        "au ruisseau. Il était envahi."
       ]
     ],
     "panneau": [
       [
         "PASSAGE DU DRAINAGE",
-        "Sortie à l'est : ROUTE 101"
+        "Ouest : CLÉMENTI-VILLE"
       ]
     ],
     "repere_a": [
       [
         "Repère A, triangle :",
         "l'arrivée doit être fermée."
-      ]
-    ],
-    "repere_b": [
-      [
-        "Repère B, cercle :",
-        "la dérivation reste ouverte."
-      ]
-    ],
-    "repere_c": [
-      [
-        "Repère C, carré :",
-        "la décharge doit s'écouler."
-      ]
-    ],
-    "pupitre": [
-      [
-        "Pupitre des vannes A, B, C.",
-        "Il ne répond pas encore."
       ]
     ],
     "t1_intro": [
@@ -322,8 +331,8 @@
     ],
     "t1_post": [
       [
-        "Le chemin du retour est",
-        "libre. Bonne route !"
+        "Clémenti-Ville est à",
+        "l'ouest. Bonne route !"
       ]
     ],
     "t3_intro": [
@@ -339,8 +348,8 @@
     ],
     "t3_post": [
       [
-        "Sors par où tu es venu :",
-        "personne ne te retient."
+        "La berge mène à la digue.",
+        "On voit tout le bassin."
       ]
     ]
   },

@@ -41,15 +41,33 @@ class PassagePack(unittest.TestCase):
         self.assertGreaterEqual(len(p['npcs']), 2)
         self.assertGreaterEqual(len(p['trainers']), 2)
         self.assertGreaterEqual(len(p['signs']), 1)
-        self.assertEqual(len(p['encounters']['land']['mons']), 12)
+        # PILOT_CHAPTER_SPEC : aucune rencontre sauvage nouvelle sur R, donc ni table ni hautes herbes
+        self.assertNotIn('encounters', p)
+        self.assertFalse(any(e.get('grass') for e in p['map']['legend'].values()))
 
     def test_no_collision_hazards_and_distinct_from_aube(self):
         legend = self.pack['map']['legend']
-        self.assertEqual({e['name'] for e in legend.values()}, {'herbe', 'hautes herbes', 'arbre'})
+        # eau décorative et paroi de l'ouvrage : bloquantes (pas de Surf ni de pêche, aucune CS requise)
+        for e in legend.values():
+            if e['name'].startswith(('eau', 'parement', 'crête', 'pied', 'entrée', 'arbre', 'panneau')):
+                self.assertEqual(e['collision'], 1, e['name'])
         aube = ee_pack.load(ROOT / 'examples' / 'aube' / 'pack.json')
         self.assertNotEqual(self.pack['map']['num'], aube['map']['num'])
         self.assertNotEqual(self.pack['map']['name'], aube['map']['name'])
-        self.assertEqual(self.pack['attach'], aube['attach'])  # arête mesurée sur l'arbre FR
+        # raccord retenu : bord est libre de Clémenti-Ville (docs/workshop/PASSAGE_LEVEL_DESIGN.md) ;
+        # jamais l'arête ouest de la Route 101 réservée à aube
+        self.assertEqual(self.pack['attach'], [{'map': 'MAP_OLDALE_TOWN', 'direction': 'left', 'offset': 0}])
+        self.assertNotIn('MAP_ROUTE101', {a['map'] for a in self.pack['attach']})
+        self.assertEqual(aube['attach'], [{'map': 'MAP_ROUTE101', 'direction': 'right', 'offset': -6}])
+
+    def test_trees_are_whole_2x2_blocks(self):
+        m = self.pack['map']
+        quarter = {468: (0, 0), 469: (1, 0), 476: (0, 1), 477: (1, 1)}
+        for y, row in enumerate(m['rows']):
+            for x, ch in enumerate(row):
+                mt = m['legend'][ch]['metatile']
+                if mt in quarter:
+                    self.assertEqual(quarter[mt], (x % 2, y % 2), (x, y))
 
     def test_dialogue_shape_and_width(self):
         for key, pages in self.pack['dialogues'].items():
