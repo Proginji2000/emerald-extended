@@ -47,6 +47,49 @@ int main(void)
     assert(!CtrSave_ReclaimForeign(sav, tmp, aside));
     assert(access(tmp, F_OK) != 0);
 
+    /* the numbered variant keeps the earlier copy and uses the next free name */
+    {
+        char used[256], second[264];
+
+        snprintf(second, sizeof second, "%s.2", aside);
+        chmod(sav, 0444);
+        assert(CtrSave_ReclaimForeignNumbered(sav, tmp, aside, used, sizeof used));
+        assert(!strcmp(used, second));
+        assert((f = fopen(sav, "r+b")) != NULL);
+        fclose(f);
+        assert((f = fopen(second, "rb")) != NULL);
+        assert(fread(back, 1, sizeof back, f) == sizeof back && !memcmp(back, data, sizeof data));
+        fclose(f);
+        assert(access(aside, F_OK) == 0);        /* the first copy is untouched */
+        assert(access(tmp, F_OK) != 0);
+        remove(second);
+    }
+
+    /* saturation: with all nine backup names taken the reclaim is refused and nothing is overwritten */
+    {
+        char used[256], name[264];
+
+        for (int k = 2; k <= 9; k++)
+        {
+            snprintf(name, sizeof name, "%s.%d", aside, k);
+            put(name, "keep", 4);
+        }
+        chmod(sav, 0444);
+        assert(!CtrSave_ReclaimForeignNumbered(sav, tmp, aside, used, sizeof used));
+        assert(access(tmp, F_OK) != 0);
+        for (int k = 2; k <= 9; k++)
+        {
+            char c[8];
+
+            snprintf(name, sizeof name, "%s.%d", aside, k);
+            assert((f = fopen(name, "rb")) != NULL);
+            assert(fread(c, 1, sizeof c, f) == 4 && !memcmp(c, "keep", 4));
+            fclose(f);
+            remove(name);
+        }
+        assert(access(aside, F_OK) == 0);
+    }
+
     /* an unreadable earlier set-aside copy is still "taken" */
     chmod(sav, 0444);
     chmod(aside, 0000);

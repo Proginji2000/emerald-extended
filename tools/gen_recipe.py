@@ -42,6 +42,7 @@ sys.path.insert(0, str(ROOT / "tools" / "port_common"))
 from emerald3ds_builder import pak, recipe as rcp  # noqa: E402
 from emerald3ds_builder.rom import load_rom  # noqa: E402
 import staging  # noqa: E402
+import ee_exemptions  # noqa: E402
 import vtree_manifest  # noqa: E402
 
 GENERATED = {
@@ -1065,11 +1066,10 @@ def main() -> None:
         missing = [m["folder"] for m in out.vtree["maps"] if m["rom"] is None and m["id"] not in ee_maps]
         missing += [l["id"] for l in out.vtree["layouts"]
                     if "name" in l and l["rom"] is None and l["id"] not in ee_layouts]
-        ee_paths = [f for v in ee_applied.values() for f in v.get("files", [])]
-
-        def ee_owned(rel):
-            """True for a file the workshop wrote (original content, carried as literals)."""
-            return any(rel == f or (f.endswith("/") and rel.startswith(f)) for f in ee_paths)
+        try:
+            ee_dirs, ee_shared = ee_exemptions.build(ee_applied, out.vtree["maps"], out.vtree["layouts"])
+        except ee_exemptions.ExemptionError as exc:
+            raise SystemExit("gen_recipe: %s" % exc)
 
         if ee_applied:
             print("gen_recipe: workshop content without ROM symbol: %s" % sorted(ee_maps | ee_layouts))
@@ -1095,7 +1095,7 @@ def main() -> None:
                     ops = [["Z", off]]
             if ops is None:
                 ops, patches, stats = cover.run(data, None)
-            if stats["literal"] and not ee_owned(rel):
+            if not ee_exemptions.literal_allowed(rel, len(data), stats["literal"], ee_dirs, ee_shared):
                 raise SystemExit("gen_recipe: voxel input %s is not in the ROM (%d literal bytes)"
                                  % (rel, stats["literal"]))
             ee_lit += stats["literal"]

@@ -89,7 +89,8 @@ class LineageModel(unittest.TestCase):
             if any(b.startswith('DUPLICATION') for b in bad):
                 n += 1
                 self.assertTrue(any(e[0] == 'cancel' and e[2].startswith('ACK') for e in s.ledger), trace)
-        self.assertGreaterEqual(n, 0)
+        # Witness: the acknowledged-cancel path is reachable, so the loop above is not vacuous.
+        self.assertGreater(n, 0)
 
 
 def _run(s, op, freeze):

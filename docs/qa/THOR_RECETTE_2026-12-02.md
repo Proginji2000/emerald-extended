@@ -1,6 +1,6 @@
 # Recette Thor — Aube (2026-12-02)
 
-Console `a83d49c2`, paquet `com.cer0.emerald.dev`, APK ee 0.5.0.4 (SHA-256 `e7c08cce…7344`), pak Aube installé. Officiel `com.cer0.emerald` non touché. Sauvegardes et captures : privées (`C:\P21Workspace\thor-backup\`, `/tmp/thor_shots`), non publiées.
+Console AYN Thor, paquet `com.cer0.emerald.dev`, APK ee 0.5.0.4 (SHA-256 `e7c08cce…7344`), pak Aube installé. Officiel `com.cer0.emerald` non touché. Sauvegardes et captures : conservées hors dépôt, non publiées.
 
 ## Résultats
 
@@ -19,7 +19,7 @@ Console `a83d49c2`, paquet `com.cer0.emerald.dev`, APK ee 0.5.0.4 (SHA-256 `e7c0
 
 ## Défauts
 
-- **P2 — second import refusé.** Une copie `.foreign-owner` existait déjà ; le reclaim est refusé par conception, la sauvegarde reste non inscriptible : « Erreur de sauvegarde » (`write failed errno=13`) et message de journal au `errno` périmé. Correctif : `p21/save-reclaim-numbered-20261202` (fork emerald-android, e31aaad), noms `.foreign-owner`, `.2` … `.9`, jamais d'écrasement ; test `save_reclaim_test` PASS (WSL). Non reconstruit en APK, non requalifié sur la console. Contournement : déplacer l'ancien `.foreign-owner` via adb.
+- **P2 — second import refusé.** Une copie `.foreign-owner` existait déjà ; le reclaim est refusé par conception, la sauvegarde reste non inscriptible : « Erreur de sauvegarde » (`write failed errno=13`) et message de journal au `errno` périmé. Correctif : `p21/save-reclaim-numbered-20261202` (fork emerald-android) ; intégré à ce dépôt, noms `.foreign-owner`, `.2` … `.9`, jamais d'écrasement ; test `save_reclaim_test` PASS (WSL). Non reconstruit en APK, non requalifié sur la console. Contournement : déplacer l'ancien `.foreign-owner` via adb.
 - **P3 — à reproduire.** Après voxel OUI→NON puis jour/nuit AUTO→NON, le rendu est resté voxel jusqu'à la relance.
 - **P3 — non reproduit.** Une première tentative de sauvegarde dans Aube a affiché « sauvegardé » (durée 47:17) sans modifier le `.sav`. Les deux confirmations (SAUVER > OUI > OUI remplacer) sont ensuite fonctionnelles.
 - **P3 — corrigé en source.** Le panneau d'Aube disait « ouest » (Route 101 est à l'est). Corrigé dans `pack.json` (734b53e) ; le pak installé garde l'ancien texte jusqu'au prochain build.

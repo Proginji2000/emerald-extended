@@ -96,4 +96,38 @@ static inline bool CtrSave_ReclaimForeign(const char *path, const char *scratch,
     return true;
 }
 
+/*
+ * Same, for a backup name that may already be taken by an earlier import:
+ * the first of `foreignPath`, `foreignPath.2` ... `foreignPath.9` that is
+ * free is used, so no earlier backup is ever overwritten. The name used is
+ * written to `usedPath`. Returns false when every name is taken or the copy
+ * fails, leaving `path` as it was.
+ */
+static inline bool CtrSave_ReclaimForeignNumbered(const char *path, const char *scratch,
+                                                  const char *foreignPath,
+                                                  char *usedPath, size_t usedSize)
+{
+    int n;
+
+    for (n = 1; n <= 9; n++)
+    {
+        FILE *probe;
+        int len = n == 1 ? snprintf(usedPath, usedSize, "%s", foreignPath)
+                         : snprintf(usedPath, usedSize, "%s.%d", foreignPath, n);
+
+        if (len < 0 || (size_t)len >= usedSize)
+            return false;
+        probe = fopen(usedPath, "rb");
+        if (probe != NULL)
+        {
+            fclose(probe);
+            continue;
+        }
+        if (errno != ENOENT)
+            continue;
+        return CtrSave_ReclaimForeign(path, scratch, usedPath);
+    }
+    return false;
+}
+
 #endif

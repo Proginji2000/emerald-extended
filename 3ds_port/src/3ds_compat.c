@@ -543,11 +543,14 @@ void Port_SaveInit(void)
             CtrLog_Write(CTR_LOG_ERROR, "save loaded but not writable: %s (errno=%d)", path, err);
             if (err == EACCES || err == EPERM)
             {
-                if (CtrSave_ReclaimForeign(path, CTR_DATA_DIR "emerald3ds.sav.tmp",
-                                           CTR_DATA_DIR "emerald3ds.sav.foreign-owner"))
-                    CtrLog_Write(CTR_LOG_FS, "save re-owned: original kept as emerald3ds.sav.foreign-owner");
+                char kept[256];
+
+                if (CtrSave_ReclaimForeignNumbered(path, CTR_DATA_DIR "emerald3ds.sav.tmp",
+                                                   CTR_DATA_DIR "emerald3ds.sav.foreign-owner",
+                                                   kept, sizeof kept))
+                    CtrLog_Write(CTR_LOG_FS, "save re-owned: original kept as %s", kept);
                 else
-                    CtrLog_Write(CTR_LOG_ERROR, "save could not be re-owned (errno=%d)", errno);
+                    CtrLog_Write(CTR_LOG_ERROR, "save could not be re-owned: no free backup name or copy failed");
             }
         }
         else
