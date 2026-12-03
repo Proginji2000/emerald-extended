@@ -4,7 +4,7 @@
     {
       "phase": 1,
       "leader": "Norman",
-      "badge_mastery": "Équilibre",
+      "badge_mastery": "Discernement",
       "theme": "Normal",
       "access_trial": "Parcours de choix lisibles et de raccourcis",
       "synergy": "Baies de soin ou de statut ; deux types associés créent des choix lisibles.",
@@ -18,7 +18,9 @@
               "position": 0
             },
             "moves": [
-              "Headbutt"
+              "Headbutt",
+              "Sand Attack",
+              "Covet"
             ],
             "item": "ORAN_BERRY",
             "types": [
@@ -27,7 +29,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "PICKUP"
           },
           {
             "species": 288,
@@ -45,7 +47,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "VITAL_SPIRIT"
           },
           {
             "species": 351,
@@ -63,7 +65,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "FORECAST"
           },
           {
             "species": 128,
@@ -81,7 +83,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "INTIMIDATE"
           },
           {
             "species": 206,
@@ -99,7 +101,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "SERENE_GRACE"
           },
           {
             "species": 241,
@@ -117,7 +119,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "THICK_FAT"
           }
         ]
       },
@@ -141,7 +143,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "PICKUP"
             },
             {
               "species": 288,
@@ -159,7 +161,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "VITAL_SPIRIT"
             }
           ]
         },
@@ -182,7 +184,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "VITAL_SPIRIT"
             },
             {
               "species": 351,
@@ -200,7 +202,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "FORECAST"
             }
           ]
         },
@@ -223,7 +225,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "FORECAST"
             },
             {
               "species": 128,
@@ -241,7 +243,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "INTIMIDATE"
             }
           ]
         },
@@ -264,7 +266,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "INTIMIDATE"
             },
             {
               "species": 206,
@@ -282,7 +284,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "SERENE_GRACE"
             }
           ]
         }
@@ -291,7 +293,7 @@
     {
       "phase": 2,
       "leader": "Bastien",
-      "badge_mastery": "Élan",
+      "badge_mastery": "Appui",
       "theme": "Combat",
       "access_trial": "Courants côtiers et prises successives",
       "synergy": "Baies de soin ou de statut ; deux types associés créent des choix lisibles.",
@@ -305,7 +307,9 @@
               "position": 0
             },
             "moves": [
-              "Karate Chop"
+              "Karate Chop",
+              "Revenge",
+              "Vital Throw"
             ],
             "item": "ORAN_BERRY",
             "types": [
@@ -314,7 +318,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "GUTS"
           },
           {
             "species": 286,
@@ -333,7 +337,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "EFFECT_SPORE"
           },
           {
             "species": 297,
@@ -351,7 +355,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "THICK_FAT"
           },
           {
             "species": 107,
@@ -369,7 +373,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "KEEN_EYE"
           },
           {
             "species": 106,
@@ -387,7 +391,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "LIMBER"
           },
           {
             "species": 214,
@@ -406,7 +410,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "SWARM"
           }
         ]
       },
@@ -430,7 +434,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "GUTS"
             },
             {
               "species": 286,
@@ -449,7 +453,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "EFFECT_SPORE"
             }
           ]
         },
@@ -473,7 +477,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "EFFECT_SPORE"
             },
             {
               "species": 297,
@@ -491,7 +495,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "THICK_FAT"
             }
           ]
         },
@@ -514,7 +518,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "THICK_FAT"
             },
             {
               "species": 107,
@@ -532,7 +536,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "KEEN_EYE"
             }
           ]
         },
@@ -555,7 +559,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "KEEN_EYE"
             },
             {
               "species": 106,
@@ -573,7 +577,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "LIMBER"
             }
           ]
         }
@@ -582,7 +586,7 @@
     {
       "phase": 3,
       "leader": "Roxanne",
-      "badge_mastery": "Strates",
+      "badge_mastery": "Mémoire",
       "theme": "Roche",
       "access_trial": "Identifier des couches rocheuses",
       "synergy": "Baies de soin ou de statut ; deux types associés créent des choix lisibles.",
@@ -596,7 +600,9 @@
               "position": 0
             },
             "moves": [
-              "Rock Throw"
+              "Rock Throw",
+              "Magnitude",
+              "Rollout"
             ],
             "item": "ORAN_BERRY",
             "types": [
@@ -606,7 +612,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "ROCK_HEAD"
           },
           {
             "species": 299,
@@ -624,7 +630,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "STURDY"
           },
           {
             "species": 139,
@@ -643,7 +649,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "SWIFT_SWIM"
           },
           {
             "species": 141,
@@ -662,7 +668,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "SWIFT_SWIM"
           },
           {
             "species": 142,
@@ -681,7 +687,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "ROCK_HEAD"
           },
           {
             "species": 348,
@@ -700,7 +706,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "BATTLE_ARMOR"
           }
         ]
       },
@@ -725,7 +731,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "ROCK_HEAD"
             },
             {
               "species": 299,
@@ -743,7 +749,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "STURDY"
             }
           ]
         },
@@ -766,7 +772,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "STURDY"
             },
             {
               "species": 139,
@@ -785,7 +791,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "SWIFT_SWIM"
             }
           ]
         },
@@ -809,7 +815,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "SWIFT_SWIM"
             },
             {
               "species": 141,
@@ -828,7 +834,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "SWIFT_SWIM"
             }
           ]
         },
@@ -852,7 +858,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "SWIFT_SWIM"
             },
             {
               "species": 142,
@@ -871,7 +877,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "ROCK_HEAD"
             }
           ]
         }
@@ -880,7 +886,7 @@
     {
       "phase": 4,
       "leader": "Adriane",
-      "badge_mastery": "Braise",
+      "badge_mastery": "Sang-froid",
       "theme": "Feu",
       "access_trial": "Vannes de chaleur et chemins sûrs",
       "synergy": "Baies de soin ou de statut ; deux types associés créent des choix lisibles.",
@@ -894,7 +900,9 @@
               "position": 0
             },
             "moves": [
-              "Ember"
+              "Ember",
+              "Yawn",
+              "Rock Throw"
             ],
             "item": "ORAN_BERRY",
             "types": [
@@ -903,7 +911,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "MAGMA_ARMOR"
           },
           {
             "species": 219,
@@ -922,7 +930,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "MAGMA_ARMOR"
           },
           {
             "species": 324,
@@ -940,7 +948,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "WHITE_SMOKE"
           },
           {
             "species": 38,
@@ -958,7 +966,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "FLASH_FIRE"
           },
           {
             "species": 78,
@@ -976,7 +984,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "RUN_AWAY"
           },
           {
             "species": 229,
@@ -995,7 +1003,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "EARLY_BIRD"
           }
         ]
       },
@@ -1019,7 +1027,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "MAGMA_ARMOR"
             },
             {
               "species": 219,
@@ -1038,7 +1046,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "MAGMA_ARMOR"
             }
           ]
         },
@@ -1062,7 +1070,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "MAGMA_ARMOR"
             },
             {
               "species": 324,
@@ -1080,7 +1088,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "WHITE_SMOKE"
             }
           ]
         },
@@ -1103,7 +1111,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "WHITE_SMOKE"
             },
             {
               "species": 38,
@@ -1121,7 +1129,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "FLASH_FIRE"
             }
           ]
         },
@@ -1144,7 +1152,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "FLASH_FIRE"
             },
             {
               "species": 78,
@@ -1162,7 +1170,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "RUN_AWAY"
             }
           ]
         }
@@ -1171,7 +1179,7 @@
     {
       "phase": 5,
       "leader": "Voltère",
-      "badge_mastery": "Courant",
+      "badge_mastery": "Continuité",
       "theme": "Électrik",
       "access_trial": "Relier des circuits sans impasse",
       "synergy": "Baies de soin ou de statut ; deux types associés créent des choix lisibles.",
@@ -1185,7 +1193,9 @@
               "position": 0
             },
             "moves": [
-              "Thunderbolt"
+              "Thunderbolt",
+              "Thunder Wave",
+              "Spark"
             ],
             "item": "ORAN_BERRY",
             "types": [
@@ -1195,7 +1205,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "MAGNET_PULL"
           },
           {
             "species": 101,
@@ -1213,7 +1223,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "SOUNDPROOF"
           },
           {
             "species": 310,
@@ -1231,7 +1241,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "STATIC"
           },
           {
             "species": 125,
@@ -1249,7 +1259,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "STATIC"
           },
           {
             "species": 181,
@@ -1267,7 +1277,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "STATIC"
           },
           {
             "species": 135,
@@ -1285,7 +1295,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "VOLT_ABSORB"
           }
         ]
       },
@@ -1310,7 +1320,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "MAGNET_PULL"
             },
             {
               "species": 101,
@@ -1328,7 +1338,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "SOUNDPROOF"
             }
           ]
         },
@@ -1351,7 +1361,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "SOUNDPROOF"
             },
             {
               "species": 310,
@@ -1369,7 +1379,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "STATIC"
             }
           ]
         },
@@ -1392,7 +1402,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "STATIC"
             },
             {
               "species": 125,
@@ -1410,7 +1420,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "STATIC"
             }
           ]
         },
@@ -1433,7 +1443,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "STATIC"
             },
             {
               "species": 181,
@@ -1451,7 +1461,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "STATIC"
             }
           ]
         }
@@ -1460,7 +1470,7 @@
     {
       "phase": 6,
       "leader": "Alizée",
-      "badge_mastery": "Alizé",
+      "badge_mastery": "Lecture",
       "theme": "Vol",
       "access_trial": "Courants d’air et passerelles",
       "synergy": "Baies de soin ou de statut ; deux types associés créent des choix lisibles.",
@@ -1474,7 +1484,9 @@
               "position": 0
             },
             "moves": [
-              "Wing Attack"
+              "Wing Attack",
+              "Quick Attack",
+              "Aerial Ace"
             ],
             "item": "ORAN_BERRY",
             "types": [
@@ -1484,7 +1496,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "GUTS"
           },
           {
             "species": 279,
@@ -1503,7 +1515,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "KEEN_EYE"
           },
           {
             "species": 227,
@@ -1522,7 +1534,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "KEEN_EYE"
           },
           {
             "species": 357,
@@ -1541,7 +1553,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "CHLOROPHYLL"
           },
           {
             "species": 178,
@@ -1560,7 +1572,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "SYNCHRONIZE"
           },
           {
             "species": 334,
@@ -1579,7 +1591,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "NATURAL_CURE"
           }
         ]
       },
@@ -1604,7 +1616,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "GUTS"
             },
             {
               "species": 279,
@@ -1623,7 +1635,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "KEEN_EYE"
             }
           ]
         },
@@ -1647,7 +1659,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "KEEN_EYE"
             },
             {
               "species": 227,
@@ -1666,7 +1678,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "KEEN_EYE"
             }
           ]
         },
@@ -1690,7 +1702,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "KEEN_EYE"
             },
             {
               "species": 357,
@@ -1709,7 +1721,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "CHLOROPHYLL"
             }
           ]
         },
@@ -1733,7 +1745,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "CHLOROPHYLL"
             },
             {
               "species": 178,
@@ -1752,7 +1764,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "SYNCHRONIZE"
             }
           ]
         }
@@ -1761,7 +1773,7 @@
     {
       "phase": 7,
       "leader": "Lévy et Tatia",
-      "badge_mastery": "Orbite",
+      "badge_mastery": "Vigilance",
       "theme": "Psy",
       "access_trial": "Paires de miroirs et téléporteurs lisibles",
       "synergy": "Baies de soin ou de statut ; deux types associés créent des choix lisibles.",
@@ -1775,7 +1787,9 @@
               "position": 0
             },
             "moves": [
-              "Psychic"
+              "Psychic",
+              "Reflect",
+              "Psybeam"
             ],
             "item": "ORAN_BERRY",
             "types": [
@@ -1784,7 +1798,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "SYNCHRONIZE"
           },
           {
             "species": 178,
@@ -1803,7 +1817,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "SYNCHRONIZE"
           },
           {
             "species": 337,
@@ -1822,7 +1836,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "LEVITATE"
           },
           {
             "species": 338,
@@ -1841,7 +1855,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "LEVITATE"
           },
           {
             "species": 344,
@@ -1860,7 +1874,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "LEVITATE"
           },
           {
             "species": 202,
@@ -1878,7 +1892,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "SHADOW_TAG"
           }
         ]
       },
@@ -1902,7 +1916,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "SYNCHRONIZE"
             },
             {
               "species": 178,
@@ -1921,7 +1935,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "SYNCHRONIZE"
             }
           ]
         },
@@ -1945,7 +1959,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "SYNCHRONIZE"
             },
             {
               "species": 337,
@@ -1964,7 +1978,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "LEVITATE"
             }
           ]
         },
@@ -1988,7 +2002,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "LEVITATE"
             },
             {
               "species": 338,
@@ -2007,7 +2021,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "LEVITATE"
             }
           ]
         },
@@ -2031,7 +2045,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "LEVITATE"
             },
             {
               "species": 344,
@@ -2050,7 +2064,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "LEVITATE"
             }
           ]
         }
@@ -2059,7 +2073,7 @@
     {
       "phase": 8,
       "leader": "Juan",
-      "badge_mastery": "Marée",
+      "badge_mastery": "Mesure",
       "theme": "Eau",
       "access_trial": "Niveaux d’eau et chemin de retour",
       "synergy": "Baies de soin ou de statut ; deux types associés créent des choix lisibles.",
@@ -2073,7 +2087,9 @@
               "position": 0
             },
             "moves": [
-              "Bite"
+              "Bite",
+              "Rain Dance",
+              "Twister"
             ],
             "item": "ORAN_BERRY",
             "types": [
@@ -2083,7 +2099,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "INTIMIDATE"
           },
           {
             "species": 340,
@@ -2102,7 +2118,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "OBLIVIOUS"
           },
           {
             "species": 121,
@@ -2121,7 +2137,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "ILLUMINATE"
           },
           {
             "species": 230,
@@ -2140,7 +2156,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "SWIFT_SWIM"
           },
           {
             "species": 272,
@@ -2159,7 +2175,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "SWIFT_SWIM"
           },
           {
             "species": 350,
@@ -2177,7 +2193,7 @@
             "iv": 15,
             "ev": 0,
             "nature": "HARDY",
-            "ability": "auto_gen3"
+            "ability": "MARVEL_SCALE"
           }
         ]
       },
@@ -2202,7 +2218,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "INTIMIDATE"
             },
             {
               "species": 340,
@@ -2221,7 +2237,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "OBLIVIOUS"
             }
           ]
         },
@@ -2245,7 +2261,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "OBLIVIOUS"
             },
             {
               "species": 121,
@@ -2264,7 +2280,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "ILLUMINATE"
             }
           ]
         },
@@ -2288,7 +2304,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "ILLUMINATE"
             },
             {
               "species": 230,
@@ -2307,7 +2323,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "SWIFT_SWIM"
             }
           ]
         },
@@ -2331,7 +2347,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "SWIFT_SWIM"
             },
             {
               "species": 272,
@@ -2350,7 +2366,7 @@
               "iv": 15,
               "ev": 0,
               "nature": "HARDY",
-              "ability": "auto_gen3"
+              "ability": "SWIFT_SWIM"
             }
           ]
         }

@@ -10,34 +10,33 @@ Pour chaque borne d'offset `d`, niveau = `R + floor((d * min(32, 100 - R) + 16) 
 
 | Phase | Champion | Badge de maîtrise proposé | R=60 | Épreuve d'accès |
 |---|---|---|---|---|
-| 1 | Norman | Équilibre | 63–65 | Parcours et raccourcis |
-| 2 | Bastien | Élan | 67–69 | Courants et prises |
-| 3 | Roxanne | Strates | 70–72 | Couches rocheuses |
-| 4 | Adriane | Braise | 73–75 | Vannes de chaleur |
-| 5 | Voltère | Courant | 76–78 | Circuits |
-| 6 | Alizée | Alizé | 79–81 | Courants d'air |
-| 7 | Lévy et Tatia | Orbite | 82–84 | Miroirs et téléporteurs |
-| 8 | Juan | Marée | 85–87 | Niveaux d'eau |
-| Finale | Conseil 4, Marc, Horizon | — | 88–92 | Crise à Éternara |
+| 1 | Norman | Discernement | 63–65 | Parcours et raccourcis |
+| 2 | Bastien | Appui | 67–69 | Courants et prises |
+| 3 | Roxanne | Mémoire | 70–72 | Couches rocheuses |
+| 4 | Adriane | Sang-froid | 73–75 | Vannes de chaleur |
+| 5 | Voltère | Continuité | 76–78 | Circuits |
+| 6 | Alizée | Lecture | 79–81 | Courants d'air |
+| 7 | Lévy et Tatia | Vigilance | 82–84 | Miroirs et téléporteurs |
+| 8 | Juan | Mesure | 85–87 | Niveaux d'eau |
+| Finale | Conseil 4, Aster, puis Marc | — | 88–92 | Crise à Éternara |
 
-Ces huit badges sont des éléments de progression séparés des badges vanilla ; ils ne changent ni les CS ni l'obéissance. Leur stockage et leur interface ne sont pas implémentés. L'ordre des phases, les épreuves, les noms de badges et l'identité de l'antagoniste sont des propositions. Marc dirige le circuit ; l'antagoniste Horizon est proposé pour la confrontation finale après la crise, sans effacer le titre du joueur. Les salles doivent conserver une sortie et des raccourcis lisibles, sans rendre une défaite irréversible.
+Ces huit badges sont des éléments de progression séparés des badges vanilla ; ils ne changent ni les CS ni l'obéissance. Leur stockage et leur interface ne sont pas implémentés. L'ordre des phases, les épreuves, les noms de badges et l'identité de l'antagoniste sont des propositions. Marc dirige le circuit. Aster affronte le joueur pendant la crise, avant sa résolution ; après les secours, Marc propose le combat de Maître interrompu. Aucun titre antérieur n'est effacé. Les salles doivent conserver une sortie et des raccourcis lisibles, sans rendre une défaite irréversible.
 
 ## Équipes et exploitation
 
-`gyms.json` contient huit champions et quatre dresseurs par arène. `league2.json` propose six combats : quatre membres du Conseil, Marc et l'antagoniste. `rematches.json` contient huit revanches de route et trois rencontres chacune pour Timmy et le rival. Le rival doit encore recevoir une équipe conditionnée par le starter : sa liste actuelle est une ébauche, pas une implémentation de choix. Les équipes utilisent des baies simples, une nature neutre Hardy, IV 15 dans chaque statistique et EV 0 dans chaque statistique. `auto_gen3` désigne un talent légal à sélectionner explicitement dans une future table par espèce ; ce n'est pas un talent résolu. Chaque liste ne contient qu'une capacité candidate, afin de limiter les hypothèses : compléter jusqu'à quatre capacités après vérification. La couverture affichée est celle des **types des espèces**, pas la couverture offensive ni l'efficacité des capacités. Les listes de types sont une table locale limitée aux espèces employées, à vérifier contre une source Gen III qualifiée.
+`gyms.json` contient huit champions et quatre dresseurs par arène. `league2.json` propose six combats : quatre membres du Conseil, Aster puis Marc. `rematches.json` contient huit revanches de route et trois rencontres chacune pour Timmy et le rival. Le rival doit encore recevoir une équipe conditionnée par le starter : sa liste actuelle est une ébauche. Les équipes utilisent des baies simples, une nature Hardy, IV 15 et EV 0. Les 196 talents ont été remplacés par le premier talent non nul de la table d'espèces fournie. Certaines équipes ont reçu des capacités supplémentaires vérifiées par niveau ; beaucoup restent à une capacité. Voir [identités](TEAM_IDENTITY.md) et [journal des modifications](TEAM_CHANGES.md). La couverture affichée est celle des types des espèces ; la table locale reste à qualifier indépendamment.
 
 Les équipes de gymnase ont deux membres et les champions six. Les objets visent un effet lisible, sans stratégie punitive intentionnelle. La difficulté effective, le rythme et la variété de combats ne sont pas mesurés. Les niveaux de Ligue 88–92 s'appliquent seulement à R=60 ; la compression s'applique aux autres références. Les données n'attestent pas le comportement des dresseurs, les doubles combats de Lévy et Tatia, ni la persistance des revanches.
 
 ## Exécution et limites
 
-Les chemins des scripts demandés sous `tools/workshop/` étaient hors du périmètre d'écriture autorisé. Ils sont donc livrés dans `tools/workshop/examples/act2_balance/` :
+Les contrôles structurels fonctionnent sans source externe. Pour ajouter les preuves disponibles dans un arbre fourni en lecture seule :
 
 ```sh
-PYTHONDONTWRITEBYTECODE=1 python3 tools/workshop/examples/act2_balance/act2_tiers.py 60 60 60 60 60 60
-PYTHONDONTWRITEBYTECODE=1 python3 tools/workshop/examples/act2_balance/act2_teams_check.py --reference 60
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/workshop/examples/act2_balance -v
+PYTHONDONTWRITEBYTECODE=1 python3 tools/workshop/examples/act2_balance/act2_teams_check.py --reference 60 --tree "$EE_GEN3_TREE"
+EE_GEN3_TREE="$EE_GEN3_TREE" PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/workshop/examples/act2_balance -v
 ```
 
-Le vérificateur contrôle la structure des 60 équipes, les numéros nationaux 1–386, les doublons d'espèce par équipe, le nombre et les doublons de capacités, une liste fermée de six baies, les positions de niveau, les champs du profil et les types contre la table locale. Il émet `STRUCTURE_ONLY`, jamais un verdict de légalité. La table de types est elle-même une hypothèse non indépendante. Il ne valide pas l'identité ni l'apprentissage des capacités par espèce et niveau, les talents disponibles par espèce, les règles d'évolution et les combinaisons de capacités, les mécaniques effectives, les objets via une table de référence, la couverture offensive, la provenance, PKHeX ou l'équilibrage humain : **NOT MEASURED**. Un nom de capacité candidat ne démontre pas sa disponibilité dans Émeraude.
+L'option `--tree` est prioritaire sur `EE_GEN3_TREE`. Sans chemin, le vérificateur émet `STRUCTURE_ONLY` et les tests de source sautent. Avec l'arbre partiel fourni, il émet `PARTIAL` : 60 équipes, 196 emplacements, 196 talents concordants, 229 capacités prouvées par niveau et 9 capacités sans preuve par cette voie pour R=60. Aucun emplacement n'est entièrement qualifié. Les capacités non prouvées ne sont pas déclarées illégales : une CT/CS, un tuteur, une reproduction ou une pré-évolution peuvent apporter une preuve complémentaire.
 
-Avant intégration, qualifier des tables Gen III fiables et épinglées, résoudre chaque talent, compléter et contrôler les capacités de chaque membre, traiter les variantes du rival et les combats doubles, puis tester la difficulté et la persistance. Appliquer les portes du contrat de compatibilité et ne pas présenter cette ébauche comme légale ou prête à produire tant que ces preuves manquent.
+La correspondance entre numéros nationaux et noms utilise l'ordre du fichier de catégories Pokédex déjà présent dans le dépôt ; le script contrôle sa taille et quatre repères. Les tables lues dans l'arbre externe ne sont pas copiées. Le contrôle par niveau considère la table de l'espèce finale : il ne modélise ni pré-évolutions, ni synchronisation des acquisitions, ni compatibilité entre capacités. L'arbre fourni ne contient pas les tables nécessaires aux évolutions, CT/CS, tuteurs et reproduction. Il ne valide pas non plus les objets, la provenance, PKHeX, l'IA, les combats doubles ou l'équilibrage humain. Ne présentez aucune équipe comme légale ou prête à produire avant ces contrôles.

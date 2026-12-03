@@ -13,7 +13,8 @@
             "position": 0
           },
           "moves": [
-            "Headbutt"
+            "Headbutt",
+            "Sand Attack"
           ],
           "item": "ORAN_BERRY",
           "types": [
@@ -22,7 +23,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "PICKUP"
         },
         {
           "species": 277,
@@ -41,7 +42,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "GUTS"
         },
         {
           "species": 286,
@@ -60,7 +61,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "EFFECT_SPORE"
         }
       ]
     },
@@ -76,7 +77,8 @@
             "position": 0
           },
           "moves": [
-            "Wing Attack"
+            "Wing Attack",
+            "Protect"
           ],
           "item": "ORAN_BERRY",
           "types": [
@@ -86,7 +88,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "KEEN_EYE"
         },
         {
           "species": 130,
@@ -105,7 +107,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "INTIMIDATE"
         },
         {
           "species": 226,
@@ -124,7 +126,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "SWIFT_SWIM"
         }
       ]
     },
@@ -140,7 +142,8 @@
             "position": 0
           },
           "moves": [
-            "Rock Throw"
+            "Rock Throw",
+            "Magnitude"
           ],
           "item": "ORAN_BERRY",
           "types": [
@@ -150,7 +153,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "ROCK_HEAD"
         },
         {
           "species": 82,
@@ -169,7 +172,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "MAGNET_PULL"
         },
         {
           "species": 306,
@@ -188,7 +191,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "STURDY"
         }
       ]
     },
@@ -204,7 +207,8 @@
             "position": 0
           },
           "moves": [
-            "Flamethrower"
+            "Flamethrower",
+            "Smokescreen"
           ],
           "item": "ORAN_BERRY",
           "types": [
@@ -213,7 +217,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "WHITE_SMOKE"
         },
         {
           "species": 78,
@@ -231,7 +235,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "RUN_AWAY"
         },
         {
           "species": 219,
@@ -250,7 +254,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "MAGMA_ARMOR"
         }
       ]
     },
@@ -266,7 +270,8 @@
             "position": 0
           },
           "moves": [
-            "Spark"
+            "Spark",
+            "Thunder Wave"
           ],
           "item": "ORAN_BERRY",
           "types": [
@@ -275,7 +280,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "STATIC"
         },
         {
           "species": 181,
@@ -293,7 +298,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "STATIC"
         },
         {
           "species": 101,
@@ -311,7 +316,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "SOUNDPROOF"
         }
       ]
     },
@@ -327,7 +332,8 @@
             "position": 0
           },
           "moves": [
-            "Razor Leaf"
+            "Razor Leaf",
+            "Sweet Scent"
           ],
           "item": "ORAN_BERRY",
           "types": [
@@ -337,7 +343,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "CHLOROPHYLL"
         },
         {
           "species": 334,
@@ -356,7 +362,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "NATURAL_CURE"
         },
         {
           "species": 277,
@@ -375,7 +381,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "GUTS"
         }
       ]
     },
@@ -391,7 +397,8 @@
             "position": 0
           },
           "moves": [
-            "Confusion"
+            "Confusion",
+            "Hypnosis"
           ],
           "item": "ORAN_BERRY",
           "types": [
@@ -401,7 +408,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "LEVITATE"
         },
         {
           "species": 338,
@@ -420,7 +427,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "LEVITATE"
         },
         {
           "species": 344,
@@ -439,7 +446,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "LEVITATE"
         }
       ]
     },
@@ -455,7 +462,8 @@
             "position": 0
           },
           "moves": [
-            "Water Gun"
+            "Water Gun",
+            "Mud Slap"
           ],
           "item": "ORAN_BERRY",
           "types": [
@@ -465,7 +473,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "OBLIVIOUS"
         },
         {
           "species": 272,
@@ -484,7 +492,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "SWIFT_SWIM"
         },
         {
           "species": 350,
@@ -502,7 +510,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "MARVEL_SCALE"
         }
       ]
     },
@@ -519,7 +527,8 @@
             "position": 0
           },
           "moves": [
-            "Confusion"
+            "Confusion",
+            "Double Team"
           ],
           "item": "ORAN_BERRY",
           "types": [
@@ -528,7 +537,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "SYNCHRONIZE"
         },
         {
           "species": 315,
@@ -547,7 +556,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "NATURAL_CURE"
         },
         {
           "species": 334,
@@ -566,7 +575,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "NATURAL_CURE"
         },
         {
           "species": 306,
@@ -585,7 +594,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "STURDY"
         }
       ]
     },
@@ -602,7 +611,8 @@
             "position": 0
           },
           "moves": [
-            "Confusion"
+            "Confusion",
+            "Calm Mind"
           ],
           "item": "ORAN_BERRY",
           "types": [
@@ -611,7 +621,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "SYNCHRONIZE"
         },
         {
           "species": 315,
@@ -630,7 +640,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "NATURAL_CURE"
         },
         {
           "species": 334,
@@ -649,7 +659,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "NATURAL_CURE"
         },
         {
           "species": 306,
@@ -668,7 +678,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "STURDY"
         }
       ]
     },
@@ -685,7 +695,8 @@
             "position": 0
           },
           "moves": [
-            "Confusion"
+            "Confusion",
+            "Future Sight"
           ],
           "item": "ORAN_BERRY",
           "types": [
@@ -694,7 +705,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "SYNCHRONIZE"
         },
         {
           "species": 315,
@@ -713,7 +724,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "NATURAL_CURE"
         },
         {
           "species": 334,
@@ -732,7 +743,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "NATURAL_CURE"
         },
         {
           "species": 306,
@@ -751,7 +762,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "STURDY"
         }
       ]
     },
@@ -768,7 +779,8 @@
             "position": 0
           },
           "moves": [
-            "Absorb"
+            "Absorb",
+            "Pursuit"
           ],
           "item": "ORAN_BERRY",
           "types": [
@@ -777,7 +789,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "OVERGROW"
         },
         {
           "species": 257,
@@ -796,7 +808,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "BLAZE"
         },
         {
           "species": 260,
@@ -815,7 +827,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "TORRENT"
         },
         {
           "species": 310,
@@ -833,7 +845,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "STATIC"
         }
       ]
     },
@@ -850,7 +862,8 @@
             "position": 0
           },
           "moves": [
-            "Absorb"
+            "Absorb",
+            "Leaf Blade"
           ],
           "item": "ORAN_BERRY",
           "types": [
@@ -859,7 +872,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "OVERGROW"
         },
         {
           "species": 257,
@@ -878,7 +891,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "BLAZE"
         },
         {
           "species": 260,
@@ -897,7 +910,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "TORRENT"
         },
         {
           "species": 310,
@@ -915,7 +928,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "STATIC"
         }
       ]
     },
@@ -932,7 +945,8 @@
             "position": 0
           },
           "moves": [
-            "Absorb"
+            "Absorb",
+            "Detect"
           ],
           "item": "ORAN_BERRY",
           "types": [
@@ -941,7 +955,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "OVERGROW"
         },
         {
           "species": 257,
@@ -960,7 +974,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "BLAZE"
         },
         {
           "species": 260,
@@ -979,7 +993,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "TORRENT"
         },
         {
           "species": 310,
@@ -997,7 +1011,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "STATIC"
         }
       ]
     }

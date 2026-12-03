@@ -13,7 +13,9 @@
             "position": 0
           },
           "moves": [
-            "Bite"
+            "Bite",
+            "Howl",
+            "Sand Attack"
           ],
           "item": "ORAN_BERRY",
           "types": [
@@ -22,7 +24,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "INTIMIDATE"
         },
         {
           "species": 359,
@@ -40,7 +42,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "PRESSURE"
         },
         {
           "species": 275,
@@ -59,7 +61,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "CHLOROPHYLL"
         },
         {
           "species": 319,
@@ -78,7 +80,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "ROUGH_SKIN"
         },
         {
           "species": 332,
@@ -97,7 +99,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "SAND_VEIL"
         },
         {
           "species": 342,
@@ -116,7 +118,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "HYPER_CUTTER"
         }
       ]
     },
@@ -132,7 +134,9 @@
             "position": 0
           },
           "moves": [
-            "Night Shade"
+            "Night Shade",
+            "Disable",
+            "Confuse Ray"
           ],
           "item": "ORAN_BERRY",
           "types": [
@@ -141,7 +145,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "PRESSURE"
         },
         {
           "species": 354,
@@ -159,7 +163,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "INSOMNIA"
         },
         {
           "species": 302,
@@ -178,7 +182,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "KEEN_EYE"
         },
         {
           "species": 94,
@@ -197,7 +201,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "LEVITATE"
         },
         {
           "species": 200,
@@ -215,7 +219,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "LEVITATE"
         },
         {
           "species": 93,
@@ -234,7 +238,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "LEVITATE"
         }
       ]
     },
@@ -250,7 +254,9 @@
             "position": 0
           },
           "moves": [
-            "Ice Beam"
+            "Ice Beam",
+            "Protect",
+            "Bite"
           ],
           "item": "ORAN_BERRY",
           "types": [
@@ -259,7 +265,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "INNER_FOCUS"
         },
         {
           "species": 365,
@@ -278,7 +284,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "THICK_FAT"
         },
         {
           "species": 221,
@@ -297,7 +303,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "OBLIVIOUS"
         },
         {
           "species": 91,
@@ -316,7 +322,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "SHELL_ARMOR"
         },
         {
           "species": 124,
@@ -335,7 +341,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "OBLIVIOUS"
         },
         {
           "species": 131,
@@ -354,7 +360,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "WATER_ABSORB"
         }
       ]
     },
@@ -370,7 +376,9 @@
             "position": 0
           },
           "moves": [
-            "Dragon Breath"
+            "Dragon Breath",
+            "Protect",
+            "Bite"
           ],
           "item": "ORAN_BERRY",
           "types": [
@@ -380,7 +388,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "INTIMIDATE"
         },
         {
           "species": 330,
@@ -399,7 +407,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "LEVITATE"
         },
         {
           "species": 334,
@@ -418,7 +426,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "NATURAL_CURE"
         },
         {
           "species": 148,
@@ -436,7 +444,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "SHED_SKIN"
         },
         {
           "species": 149,
@@ -455,7 +463,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "INNER_FOCUS"
         },
         {
           "species": 230,
@@ -474,132 +482,13 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "SWIFT_SWIM"
         }
       ]
     },
     {
-      "role": "Marc",
-      "story": "Marc dirige le circuit ; confrontation finale Horizon après la crise.",
-      "id": "league_5",
-      "party": [
-        {
-          "species": 321,
-          "level": {
-            "tier": "league",
-            "position": 0
-          },
-          "moves": [
-            "Water Gun"
-          ],
-          "item": "ORAN_BERRY",
-          "types": [
-            "water"
-          ],
-          "iv": 15,
-          "ev": 0,
-          "nature": "HARDY",
-          "ability": "auto_gen3"
-        },
-        {
-          "species": 73,
-          "level": {
-            "tier": "league",
-            "position": 0
-          },
-          "moves": [
-            "Acid"
-          ],
-          "item": "SITRUS_BERRY",
-          "types": [
-            "water",
-            "poison"
-          ],
-          "iv": 15,
-          "ev": 0,
-          "nature": "HARDY",
-          "ability": "auto_gen3"
-        },
-        {
-          "species": 340,
-          "level": {
-            "tier": "league",
-            "position": 1
-          },
-          "moves": [
-            "Water Gun"
-          ],
-          "item": "PECHA_BERRY",
-          "types": [
-            "water",
-            "ground"
-          ],
-          "iv": 15,
-          "ev": 0,
-          "nature": "HARDY",
-          "ability": "auto_gen3"
-        },
-        {
-          "species": 226,
-          "level": {
-            "tier": "league",
-            "position": 1
-          },
-          "moves": [
-            "Wing Attack"
-          ],
-          "item": "CHERI_BERRY",
-          "types": [
-            "water",
-            "flying"
-          ],
-          "iv": 15,
-          "ev": 0,
-          "nature": "HARDY",
-          "ability": "auto_gen3"
-        },
-        {
-          "species": 171,
-          "level": {
-            "tier": "league",
-            "position": 2
-          },
-          "moves": [
-            "Spark"
-          ],
-          "item": "CHESTO_BERRY",
-          "types": [
-            "water",
-            "electric"
-          ],
-          "iv": 15,
-          "ev": 0,
-          "nature": "HARDY",
-          "ability": "auto_gen3"
-        },
-        {
-          "species": 350,
-          "level": {
-            "tier": "league",
-            "position": 4
-          },
-          "moves": [
-            "Water Gun"
-          ],
-          "item": "PERSIM_BERRY",
-          "types": [
-            "water"
-          ],
-          "iv": 15,
-          "ev": 0,
-          "nature": "HARDY",
-          "ability": "auto_gen3"
-        }
-      ]
-    },
-    {
-      "role": "Horizon — antagoniste provisoire",
-      "story": "Marc dirige le circuit ; confrontation finale Horizon après la crise.",
+      "role": "Aster — Horizon (proposition)",
+      "story": "Aster affronte le joueur pendant la crise, avant sa résolution et avant le combat de Maître contre Marc.",
       "id": "league_6",
       "party": [
         {
@@ -609,7 +498,9 @@
             "position": 0
           },
           "moves": [
-            "Thunderbolt"
+            "Thunderbolt",
+            "Thunder Wave",
+            "Spark"
           ],
           "item": "ORAN_BERRY",
           "types": [
@@ -619,7 +510,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "MAGNET_PULL"
         },
         {
           "species": 282,
@@ -637,7 +528,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "SYNCHRONIZE"
         },
         {
           "species": 306,
@@ -656,7 +547,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "STURDY"
         },
         {
           "species": 310,
@@ -674,7 +565,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "STATIC"
         },
         {
           "species": 334,
@@ -693,7 +584,7 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "NATURAL_CURE"
         },
         {
           "species": 350,
@@ -711,7 +602,128 @@
           "iv": 15,
           "ev": 0,
           "nature": "HARDY",
-          "ability": "auto_gen3"
+          "ability": "MARVEL_SCALE"
+        }
+      ]
+    },
+    {
+      "role": "Marc",
+      "story": "Après la confrontation avec Aster, la résolution de crise et les secours, Marc propose le combat de Maître interrompu.",
+      "id": "league_5",
+      "party": [
+        {
+          "species": 321,
+          "level": {
+            "tier": "league",
+            "position": 0
+          },
+          "moves": [
+            "Water Gun",
+            "Whirlpool",
+            "Water Pulse"
+          ],
+          "item": "ORAN_BERRY",
+          "types": [
+            "water"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "WATER_VEIL"
+        },
+        {
+          "species": 73,
+          "level": {
+            "tier": "league",
+            "position": 0
+          },
+          "moves": [
+            "Acid"
+          ],
+          "item": "SITRUS_BERRY",
+          "types": [
+            "water",
+            "poison"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "CLEAR_BODY"
+        },
+        {
+          "species": 340,
+          "level": {
+            "tier": "league",
+            "position": 1
+          },
+          "moves": [
+            "Water Gun"
+          ],
+          "item": "PECHA_BERRY",
+          "types": [
+            "water",
+            "ground"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "OBLIVIOUS"
+        },
+        {
+          "species": 226,
+          "level": {
+            "tier": "league",
+            "position": 1
+          },
+          "moves": [
+            "Wing Attack"
+          ],
+          "item": "CHERI_BERRY",
+          "types": [
+            "water",
+            "flying"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "SWIFT_SWIM"
+        },
+        {
+          "species": 171,
+          "level": {
+            "tier": "league",
+            "position": 2
+          },
+          "moves": [
+            "Spark"
+          ],
+          "item": "CHESTO_BERRY",
+          "types": [
+            "water",
+            "electric"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "VOLT_ABSORB"
+        },
+        {
+          "species": 350,
+          "level": {
+            "tier": "league",
+            "position": 4
+          },
+          "moves": [
+            "Water Gun"
+          ],
+          "item": "PERSIM_BERRY",
+          "types": [
+            "water"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "MARVEL_SCALE"
         }
       ]
     }
