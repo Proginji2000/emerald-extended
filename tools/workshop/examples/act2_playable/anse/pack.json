@@ -1,0 +1,396 @@
+{
+  "schema": "ee-pack/2",
+  "id": "anse",
+  "title_fr": "Anse des Balises",
+  "state": {
+    "flags": {
+      "cap_alignment": "flag:0x0110",
+      "cap_base": "flag:0x0111"
+    },
+    "vars": {
+      "inspections": "var:0x0102"
+    }
+  },
+  "maps": [
+    {
+      "name": "EeAnse",
+      "id": "MAP_EE_ANSE",
+      "group": "gMapGroup_Extended",
+      "num": 4,
+      "layout_id": "LAYOUT_EE_ANSE",
+      "primary": "gTileset_General",
+      "secondary": "gTileset_Petalburg",
+      "music": "MUS_ROUTE101",
+      "weather": "WEATHER_SUNNY",
+      "map_type": "MAP_TYPE_ROUTE",
+      "region_map_section": "MAPSEC_DEWFORD_TOWN",
+      "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+      "requires_flash": false,
+      "allow_cycling": false,
+      "allow_escaping": false,
+      "allow_running": true,
+      "show_map_name": false,
+      "width": 20,
+      "height": 14,
+      "border": [
+        468,
+        469,
+        476,
+        477
+      ],
+      "legend": {
+        "s": {
+          "name": "sable",
+          "metatile": 292,
+          "collision": 0,
+          "elevation": 3
+        },
+        "h": {
+          "name": "herbe",
+          "metatile": 1,
+          "collision": 0,
+          "elevation": 3
+        },
+        "f": {
+          "name": "fleurs",
+          "metatile": 4,
+          "collision": 0,
+          "elevation": 3
+        },
+        "A": {
+          "name": "arbre haut gauche",
+          "metatile": 468,
+          "collision": 1,
+          "elevation": 0,
+          "tree": true
+        },
+        "B": {
+          "name": "arbre haut droite",
+          "metatile": 469,
+          "collision": 1,
+          "elevation": 0,
+          "tree": true
+        },
+        "C": {
+          "name": "arbre bas gauche",
+          "metatile": 476,
+          "collision": 1,
+          "elevation": 0,
+          "tree": true
+        },
+        "D": {
+          "name": "arbre bas droite",
+          "metatile": 477,
+          "collision": 1,
+          "elevation": 0,
+          "tree": true
+        },
+        "L": {
+          "name": "crête gauche",
+          "metatile": 115,
+          "collision": 1,
+          "elevation": 0
+        },
+        "R": {
+          "name": "crête",
+          "metatile": 113,
+          "collision": 1,
+          "elevation": 0
+        },
+        "U": {
+          "name": "crête droite",
+          "metatile": 116,
+          "collision": 1,
+          "elevation": 0
+        },
+        "l": {
+          "name": "roche gauche",
+          "metatile": 123,
+          "collision": 1,
+          "elevation": 0
+        },
+        "r": {
+          "name": "roche",
+          "metatile": 124,
+          "collision": 1,
+          "elevation": 0
+        },
+        "u": {
+          "name": "roche droite",
+          "metatile": 125,
+          "collision": 1,
+          "elevation": 0
+        },
+        "b": {
+          "name": "pied gauche",
+          "metatile": 121,
+          "collision": 1,
+          "elevation": 0
+        },
+        "c": {
+          "name": "pied roche",
+          "metatile": 145,
+          "collision": 1,
+          "elevation": 0
+        },
+        "d": {
+          "name": "pied droit",
+          "metatile": 122,
+          "collision": 1,
+          "elevation": 0
+        },
+        "S": {
+          "name": "repère",
+          "metatile": 3,
+          "collision": 1,
+          "elevation": 0
+        },
+        "e": {
+          "name": "bord marin",
+          "metatile": 300,
+          "collision": 1,
+          "elevation": 1
+        },
+        "~": {
+          "name": "mer",
+          "metatile": 368,
+          "collision": 1,
+          "elevation": 1
+        }
+      },
+      "rows": [
+        "LRRRRRRRRRRRRRRRRRRU",
+        "lrrrrrrrrrrrrrrrrrru",
+        "bccccccccccccccccccd",
+        "ssssSssssSssssssssss",
+        "ssssssssssssssssssss",
+        "ssssssssssssssssssss",
+        "ssssssABsABsssssssss",
+        "ssssssCDsCDsssSsssss",
+        "ssssssssssssssssssss",
+        "sssSssssssssssssssss",
+        "ssssssssssssssssssss",
+        "eeeeeeeeeeeeeeeeeeee",
+        "~~~~~~~~~~~~~~~~~~~~",
+        "~~~~~~~~~~~~~~~~~~~~"
+      ],
+      "access": {
+        "open_if": {
+          "flag": "FLAG_SYS_GAME_CLEAR"
+        },
+        "inside": [
+          5,
+          9
+        ],
+        "via": "warp"
+      },
+      "npcs": [
+        {
+          "id": "iris",
+          "gfx": "OBJ_EVENT_GFX_WOMAN_2",
+          "x": 11,
+          "y": 5,
+          "movement": "MOVEMENT_TYPE_FACE_DOWN",
+          "dialogue": "iris"
+        },
+        {
+          "id": "maelle",
+          "gfx": "OBJ_EVENT_GFX_WOMAN_2",
+          "x": 16,
+          "y": 6,
+          "movement": "MOVEMENT_TYPE_FACE_DOWN",
+          "dialogue": "maelle"
+        }
+      ],
+      "signs": [
+        {
+          "id": "alignement",
+          "x": 4,
+          "y": 3,
+          "script": [
+            {
+              "if": {
+                "cond": {
+                  "not_flag": "cap_alignment"
+                },
+                "then": [
+                  {
+                    "set": "cap_alignment"
+                  },
+                  {
+                    "addvar": [
+                      "inspections",
+                      1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "msg": "alignement"
+            }
+          ]
+        },
+        {
+          "id": "base",
+          "x": 14,
+          "y": 7,
+          "script": [
+            {
+              "if": {
+                "cond": {
+                  "not_flag": "cap_base"
+                },
+                "then": [
+                  {
+                    "set": "cap_base"
+                  },
+                  {
+                    "addvar": [
+                      "inspections",
+                      1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "msg": "base"
+            }
+          ]
+        },
+        {
+          "id": "retour",
+          "x": 3,
+          "y": 9,
+          "script": [
+            {
+              "ask": {
+                "dialogue": "retour",
+                "yes": [
+                  {
+                    "warp": {
+                      "map": "MAP_DEWFORD_TOWN",
+                      "x": 9,
+                      "y": 12
+                    }
+                  }
+                ],
+                "no": [
+                  {
+                    "msg": "reste"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "warps": []
+    }
+  ],
+  "adapters": [
+    {
+      "map": "MAP_DEWFORD_TOWN",
+      "npcs": [
+        {
+          "id": "passeur",
+          "gfx": "OBJ_EVENT_GFX_FISHERMAN",
+          "x": 10,
+          "y": 12,
+          "movement": "MOVEMENT_TYPE_FACE_DOWN",
+          "script": [
+            {
+              "if": {
+                "cond": {
+                  "flag": "FLAG_SYS_GAME_CLEAR"
+                },
+                "then": [
+                  {
+                    "ask": {
+                      "dialogue": "traverser",
+                      "yes": [
+                        {
+                          "warp": {
+                            "map": "EeAnse",
+                            "x": 5,
+                            "y": 9
+                          }
+                        }
+                      ],
+                      "no": [
+                        {
+                          "msg": "reste"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "msg": "avant"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dialogues": {
+    "iris": [
+      [
+        "Je note la date du relevé.",
+        "Le vent a pu changer depuis."
+      ],
+      [
+        "Je sais où était la balise,",
+        "pas qui l'a déplacée."
+      ]
+    ],
+    "maelle": [
+      [
+        "Deux repères fixes, une balise",
+        "mobile : comparons les trois."
+      ],
+      [
+        "Le terrain parle ; à nous",
+        "de ne pas lui prêter des mots."
+      ]
+    ],
+    "alignement": [
+      [
+        "La pointe et le sommet bas",
+        "semblent alignés depuis ici."
+      ]
+    ],
+    "base": [
+      [
+        "Une trace fraîche marque",
+        "le pied de la balise."
+      ]
+    ],
+    "retour": [
+      [
+        "Repartir pour MYOKARA ?"
+      ]
+    ],
+    "traverser": [
+      [
+        "Une traversée vers l'ANSE ?",
+        "C'est gratuit !"
+      ]
+    ],
+    "reste": [
+      [
+        "Prends ton temps."
+      ]
+    ],
+    "avant": [
+      [
+        "La mer est calme aujourd'hui."
+      ]
+    ]
+  }
+}

@@ -1012,11 +1012,26 @@ def check_map(pack, m, names, tree, rep, consts, all_maps):
     access = m.get('access')
     via_warp = bool(access) and access.get('via') == 'warp'
     wents = warp_entries(m, legend)
+    # Scripted adapter warps are real entry points too. Validate every destination.
+    scripted_entries = []
+    if via_warp:
+        for ad in pack.get('adapters', []):
+            for kind in ('npcs', 'signs', 'coord_events', 'object_hooks'):
+                for obj in ad.get(kind, []):
+                    for warp in warp_destinations(obj.get('script', []), pack.get('scripts', {})):
+                        if warp.get('map') in (m['name'], m['id']):
+                            x, y = warp.get('x'), warp.get('y')
+                            if (type(x) is not int or type(y) is not int or
+                                    not (0 <= x < w and 0 <= y < h) or
+                                    legend[rows[y][x]]['collision'] != 0):
+                                rep.err('%s : destination de warp scripté invalide ou bloquante (%s,%s)' % (where, x, y))
+                            else:
+                                scripted_entries.append((x, y))
     if access and not m.get('attach') and not via_warp:
         rep.err('%s : access exige une connexion publique (attach) ou via=warp' % where)
     if via_warp and m.get('attach'):
         rep.err('%s : access via=warp : aucune connexion de carte permise (attach)' % where)
-    if not m.get('attach') and not wents:
+    if not m.get('attach') and not wents and not scripted_entries:
         rep.err('%s : aucune entrée (attach ou warps)' % where)
         return
     for bits, srows in scenarios(m, names):
@@ -1024,7 +1039,10 @@ def check_map(pack, m, names, tree, rep, consts, all_maps):
         sshim = {'map': sm}
         grid = ee_pack.walkable_grid(sshim)
         attach_entries = attach_edges(sm)
-        entries = attach_entries + [e for e, _ in wents]
+        for x, y in scripted_entries:
+            if not grid[y][x]:
+                rep.err('%s : destination de warp scripté bloquée par les règles (%d,%d)' % (where, x, y))
+        entries = attach_entries + [e for e, _ in wents] + scripted_entries
         if not entries:
             rep.err('%s : aucune entrée (attach ou warps)' % where)
             return
@@ -1068,6 +1086,21 @@ def check_map(pack, m, names, tree, rep, consts, all_maps):
             rep.err('%s : access.open_if doit être la condition d\'une tile_rule (verrou réel)' % where)
         else:
             rep.ok('%s : verrou d\'accès : zone %s fermée tant que open_if est faux' % (where, access['inside']))
+
+
+def warp_destinations(acts, scripts, seen=()):
+    """Yield complete destinations of scripted warps, including named scripts."""
+    for action in acts:
+        (kind, value), = action.items()
+        if kind == 'warp':
+            yield value
+        elif kind == 'call':
+            if value not in seen:
+                yield from warp_destinations(scripts.get(value, []), scripts, seen + (value,))
+        elif isinstance(value, dict):
+            for branch in ('then', 'else', 'yes', 'no', 'after', 'already', 'fail'):
+                if isinstance(value.get(branch), list):
+                    yield from warp_destinations(value[branch], scripts, seen)
 
 
 def warp_paths(acts, scripts, conds=(), seen=()):
