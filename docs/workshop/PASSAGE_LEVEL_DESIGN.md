@@ -1,10 +1,12 @@
 # « Un passage à rétablir » — analyse de level design et plan de cartes
 
-Date : 2 décembre 2026, mis à jour le 3 décembre 2026. Statut : **PARTIAL**. Plan de cartes fixé sur l'arbre FR réel. **Le chapitre est porté en `ee-pack/2` (`pack_v2.json`) : R, D, annexe et adaptateurs validés, appliqués, compilés en pak ; voir section 8.** Les sections 1 à 7 décrivent la passe `ee-pack/1` ; leurs écarts sont repris en section 8. Rien n'est lancé en jeu ni testé sur console : parcours, rythme et plaisir de jeu **NOT MEASURED**.
+Date : 2 décembre 2026, mis à jour le 3 décembre 2026. Statut : **PARTIAL**. Plan de cartes fixé sur l'arbre FR réel. **Le chapitre est porté en `ee-pack/2` (`pack_v2.json`) : R, D, annexe et adaptateurs validés, appliqués, compilés en pak ; voir section 8.** Les sections 1 à 7 décrivent la passe `ee-pack/1` ; leurs écarts sont repris en section 8. Parcours complet, rythme et plaisir de jeu **NOT MEASURED** ; voir le statut de la recette ci-dessous.
 
 Références : [PILOT_CHAPTER_SPEC.md](../architecture/PILOT_CHAPTER_SPEC.md), [ACT_STATES_AND_WORLD_GRAPH.md](../architecture/ACT_STATES_AND_WORLD_GRAPH.md), [charte](../EMERALD_EXTENDED_LEVEL_DESIGN.md), [CHAPTER_PASSAGE.md](CHAPTER_PASSAGE.md). Les chemins `data/…`, `include/…` et `src/…` cités désignent l'arbre de décompilation FR (copie de travail, Aube appliquée), pas ce dépôt.
 
-## 1. Graphe réel autour de Clémenti-Ville
+**Statut actuel — PARTIAL.** FAIT : le pack final utilise l'option C par warp scripté, sans connexion de carte. Le chapitre n'est pas qualifié jouable avant recette console complète : le combat HUGO plante par SIGSEGV dans `BeginAnim` à son démarrage (retour du coordinateur, analyse en cours). Les sections 1 à 7 conservent le plan et les mesures historiques du pack `/1` ; la section 8 décrit le pack `/2` réalisé.
+
+## 1. Graphe réel autour de Rosyères
 
 Noms : **correction du 3 décembre** : `OldaleTown` = ROSYÈRES et Clémenti-Ville = `PetalburgCity` (`src/data/region_map/region_map_entries.h:10,16`) ; ce document écrivait « Clémenti » pour Oldale. Bourg-en-Vol = `LittlerootTown`, laboratoire de Seko = `LittlerootTown_ProfessorBirchsLab`.
 
@@ -29,7 +31,7 @@ Noms : **correction du 3 décembre** : `OldaleTown` = ROSYÈRES et Clémenti-Vil
 | Route102 | arbres | `########################gggg....##################` sans connexion | `######....##########` | `##########..########` |
 | Route103 | arbres + eau x 26–37 | arbres x 0–25, **eau x 26–43**, arbres ensuite, sans connexion | arbres | x 7–11 |
 
-Le bord est de Clémenti porte, en vanilla, un **chemin de sable large de quatre cases (x=19, y=8..11) qui mène au bord de la carte et s'arrête** : seules les tuiles de bordure (arbres) bloquent. Au-dessus, la rivière de la Route 103 sort de la carte par le bas, entre x 26 et 43 de la Route 103, c'est-à-dire de 6 à 23 cases à l'est de Clémenti.
+Le bord est de Rosyères porte, en vanilla, un **chemin de sable large de quatre cases (x=19, y=8..11) qui mène au bord de la carte et s'arrête** : seules les tuiles de bordure (arbres) bloquent. Au-dessus, la rivière de la Route 103 sort de la carte par le bas, entre x 26 et 43 de la Route 103, c'est-à-dire de 6 à 23 cases à l'est de Clémenti.
 
 **HYPOTHÈSE (cohérence Hoenn).** Ce chemin sans issue et ce cours d'eau sortant vers le sud forment un site naturel pour « un passage à rétablir » sur un petit affluent drainé par un ouvrage ancien. Le relief vanilla ne le contredit pas : aucune falaise, aucune ville ni route n'occupe cette zone dans les données.
 
@@ -37,17 +39,17 @@ Le bord est de Clémenti porte, en vanilla, un **chemin de sable large de quatre
 
 | Option | Faisabilité physique | Accès avant la Ligue | Trajet original | Verdict |
 | --- | --- | --- | --- | --- |
-| A. Connexion sur le bord est d'Oldale (droite libre) | 4 tuiles communes mesurées ; aucun autre bord ni segment d'Oldale utilisé à droite | Connexion permanente en `/1` : accès possible. Exige une **connexion gardée** (moteur) | Intact : aucune tuile d'Oldale modifiée | **RETENU**, sous condition de garde |
-| B. Warp de grotte révélé par `setmetatile` après la Ligue | Mécanisme vanilla éprouvé : `Route103_OnLoad` ouvre la Grotte Altérée avec `call_if_set FLAG_SYS_GAME_CLEAR` puis `setmetatile 45,5/45,6 METATILE_General_CaveEntrance_*` (`data/maps/Route103/scripts.inc:11-17`) | Aucun : tuile bloquée tant que le script ne l'ouvre pas | Intact | Écarté comme accès principal : Oldale n'a aucune paroi rocheuse (seulement arbres, bâtiments, chemin) ; une bouche de grotte dans une haie serait incohérente. Les parois de la Route 103 (x 38–50) sont loin de Clémenti. **Réutilisé pour l'entrée de D** |
-| C. Déclencheur `coord_event` sur le chemin d'Oldale + warp scripté | Possible : précédent `OldaleTown` (0,10) `VAR_OLDALE_TOWN_STATE` | Aucun si la variable n'est posée qu'à l'acceptation | Intact | **Repli** si la garde moteur est refusée : le joueur « entre » dans la bordure d'arbres, visuellement moins lisible |
-| D. Bord droit de la Route 101 | 8 tuiles libres (y 6–13) | Même besoin de garde | Route de l'Acte I (déclencheurs du sauvetage de Seko) | Écarté : loin de Clémenti, route d'ouverture sensible |
+| A. Connexion sur le bord est d'Oldale (droite libre) | 4 tuiles communes mesurées ; aucun autre bord ni segment d'Oldale utilisé à droite | Connexion permanente en `/1` : accès possible. Exige une **connexion gardée** (moteur) | Intact : aucune tuile d'Oldale modifiée | Plan initial, abandonné pour le pack final |
+| B. Warp de grotte révélé par `setmetatile` après la Ligue | Mécanisme vanilla éprouvé : `Route103_OnLoad` ouvre la Grotte Altérée avec `call_if_set FLAG_SYS_GAME_CLEAR` puis `setmetatile 45,5/45,6 METATILE_General_CaveEntrance_*` (`data/maps/Route103/scripts.inc:11-17`) | Aucun : tuile bloquée tant que le script ne l'ouvre pas | Intact | Écarté comme accès principal : Oldale n'a aucune paroi rocheuse (seulement arbres, bâtiments, chemin) ; une bouche de grotte dans une haie serait incohérente. Les parois de la Route 103 (x 38–50) sont loin de Rosyères. **Réutilisé pour l'entrée de D** |
+| C. Déclencheur `coord_event` sur le chemin d'Oldale + warp scripté | Possible : précédent `OldaleTown` (0,10) `VAR_OLDALE_TOWN_STATE` | Déclencheur actif après invitation ; warp conditionné par la Ligue et l’acceptation | Intact | **RETENU dans le pack final** : le joueur « entre » dans la bordure d'arbres, visuellement moins lisible |
+| D. Bord droit de la Route 101 | 8 tuiles libres (y 6–13) | Même besoin de garde | Route de l'Acte I (déclencheurs du sauvetage de Seko) | Écarté : loin de Rosyères, route d'ouverture sensible |
 | E. Bas de la Route 102 (x 24–31) | Possible | Même besoin de garde | Intact | Écarté : la carte occuperait le sud-ouest, zone déjà prise par Aube (Aube = x −20..−1, y 26..45 en coordonnées d'Oldale) |
 | F. Bas de la Route 103 (rivière) | Eau x 26–43 | **Accès par Surf dès l'Acte I** | — | Rejeté ; R ne doit jamais être connectée à la Route 103 |
 | G. Bord gauche de la Route 101 (Aube) | Occupé | — | — | Interdit par la consigne |
 
-**Absence de conflit (option A).** Oldale a trois connexions (haut, bas, gauche) ; la droite est libre. R est placée à x 20..49, y 0..19 en coordonnées d'Oldale : aucun recouvrement avec Aube (x −20..−1), la Route 101 (y 20..39) ni la Route 110 (x ≥ 80 par la Route 103). Après `ee apply` sur la copie, Oldale gagne la seule entrée `MAP_EE_PASSAGE, right, 0` et la Route 101 garde `MAP_EE_AUBE, left, 6` (contrôlé dans la copie).
+**Mesure historique (option A, pack `/1`).** Oldale a trois connexions (haut, bas, gauche) ; la droite est libre. R est placée à x 20..49, y 0..19 en coordonnées d'Oldale : aucun recouvrement avec Aube (x −20..−1), la Route 101 (y 20..39) ni la Route 110 (x ≥ 80 par la Route 103). Après `ee apply` sur la copie, Oldale gagne la seule entrée `MAP_EE_PASSAGE, right, 0` et la Route 101 garde `MAP_EE_AUBE, left, 6` (contrôlé dans la copie).
 
-**Garde exigée (non négociable).** Avant la Ligue et avant l'acceptation, la connexion ne doit ni charger R ni permettre d'y entrer (P-01 : aucun ID Extended chargé). Une garde de tuiles ne suffit pas : une connexion copie toujours les blocs voisins dans la grille de la carte courante. Voir la section 6.
+**Exigence de conception historique.** Avant la Ligue et avant l’acceptation, l’accès ne doit ni charger R ni permettre d’y entrer (P-01). Le comportement du chargeur 3DS face aux voisins est **NOT MEASURED** ; le pack final utilise un warp scripté sans connexion.
 
 ## 2. Vérifications sur l'arbre
 
@@ -85,7 +87,7 @@ Les espèces du manifeste `chapter.json` sont en numérotation nationale (264, 2
 | Panneau | 3 | `MB_NORMAL`, col. 1 |
 | Passerelle, pont, appareil moderne | aucun dans General/Petalburg | **NOT MEASURED** dans `gTileset_Cave` ; voir D |
 
-Aucune flèche de warp vers l'est n'existe dans ces deux tilesets : seuls `MB_SOUTH_ARROW_WARP` (36), des portes et l'entrée de grotte 167 portent un warp. Une entrée à pied par le bord est d'Oldale passe donc par une connexion, pas par un warp.
+Aucune flèche de warp vers l'est n'existe dans ces deux tilesets : seuls `MB_SOUTH_ARROW_WARP` (36), des portes et l'entrée de grotte 167 portent un warp. Une entrée par flèche de warp vers l’est n’est donc pas disponible dans ces tilesets ; le pack final utilise des déclencheurs de coordonnées et un warp scripté.
 
 ### Texte
 
@@ -111,7 +113,7 @@ Modèle : collision du `map.bin`, corniches à sens unique (saut de deux cases),
 
 Lecture : R est plus courte que la Route 102 (14 pas jusqu'à l'ouvrage contre 54 pour la traversée) et sa densité franchissable (47 %) se situe entre les Routes 102 et 103. Deux dresseurs sur 600 cases correspond à la densité de la Route 102 (4 sur 1000). D est volontairement plus petit que la Grotte Granite 1F.
 
-## 4. Plan de cartes
+## 4. Plan de cartes initial (historique, voir réalisation en section 8)
 
 ### Accès C — variante d'Oldale, aucune nouvelle carte
 
@@ -125,7 +127,7 @@ y 11      .  .  .  .  .  |       .  .  .
 y 12     ## ##  .  ## ## |      ## ##
 ```
 
-Aucune tuile d'Oldale ne change. Ajouts (via `ee-pack/2`) : connexion `right` gardée vers R ; habitante dont le flag de masquage est posé par `OldaleTown_OnTransition` tant que la mission n'est pas acceptée (motif vanilla : ce script déplace déjà des objets selon des flags, `data/maps/OldaleTown/scripts.inc:5-11`). Une ancienne sauvegarde de l'Acte I passe par ce script avant l'apparition des objets : l'habitante reste cachée.
+Plan initial : aucune tuile d’Oldale ne change ; une connexion `right` gardée vers R était envisagée. Le pack final utilise des déclencheurs et un warp, sans connexion ; habitante dont le flag de masquage est posé par `OldaleTown_OnTransition` tant que la mission n'est pas acceptée (motif vanilla : ce script déplace déjà des objets selon des flags, `data/maps/OldaleTown/scripts.inc:5-11`). Une ancienne sauvegarde de l'Acte I passe par ce script avant l'apparition des objets : l'habitante reste cachée.
 
 ### Route R (`EePassage`, produite en `ee-pack/1`)
 
@@ -154,7 +156,7 @@ y 0  ##########a~~~~~~~~d##########
  19  ##############################
 ```
 
-Légende : `#` arbre 2 x 2 ; `.` herbe 1 ; `,` fleurs 4 ; `~` eau 161, `a`/`d` bords 184/186 (bloquants) ; `:` berge 2 ; `r` `<` `>` crête 113/115/116 ; `R` `[` `]` parement 124/123/125 ; `b` `{` `}` pied 145/121/122 ; `K`/`k` entrée de l'ouvrage 159/167 (fermée en `/1`, warp vers D en `/2`) ; `A` repère A (panneau 3, (7,3)) ; `P` panneau d'accès (4,12) ; `n` (4,9) assistante ; `t` (16,9) technicien ; `1` T1 Campeur Mathis (19,16), regard ouest, portée 4 ; `3` T3 Pique-niqueuse Solène (25,3), regard sud, portée 3. Clémenti est à gauche des lignes 8–11.
+Légende : `#` arbre 2 x 2 ; `.` herbe 1 ; `,` fleurs 4 ; `~` eau 161, `a`/`d` bords 184/186 (bloquants) ; `:` berge 2 ; `r` `<` `>` crête 113/115/116 ; `R` `[` `]` parement 124/123/125 ; `b` `{` `}` pied 145/121/122 ; `K`/`k` entrée de l'ouvrage 159/167 (fermée en `/1`, warp vers D en `/2`) ; `A` repère A (panneau 3, (7,3)) ; `P` panneau d'accès (4,12) ; `n` (4,9) assistante ; `t` (16,9) technicien ; `1` T1 Campeur Mathis (19,16), regard ouest, portée 4 ; `3` T3 Pique-niqueuse Solène (25,3), regard sud, portée 3. Rosyères est à gauche des lignes 8–11.
 
 Parcours : entrée ouest (y 8–11) → technicien et bouche de D (14 pas) ; berge ouest → repère A (11 pas) ; berge est → alcôve de T3 (facultative, 29 pas) ; boucle sud autour du bosquet → T1 (facultatif, 23 pas). `ee validate --tree` : 286 cases atteintes, 286 avec retour vers la sortie, aucun PNJ, panneau ou dresseur inaccessible. Le bassin est lisible depuis les deux berges, la digue cache l'intérieur. Le rendu voxel est plat : la copie d'arbre n'a pas de relief pour cette nouvelle carte (`relief_fixes`), à traiter avant revue visuelle.
 
@@ -211,13 +213,13 @@ Aucune tuile ni nouveau bâtiment. Seko (objet vanilla) reçoit une branche de d
 - Énigme : 3 vannes, état initial `000`, solution unique `A=0, B=1, C=1` (masque `0b110`, A = bit 0) après les trois observations ; toute combinaison revient à `000` en une à trois actions ; verrou stocké hors des bits de vannes.
 - Niveaux : `min(100, R+3/4/5)`. Le pack `/1` fige R = 60 (63 et 65) faute de niveau relatif.
 
-## 5. Ce qu'`ee-pack/2` doit fournir
+## 5. Primitives envisagées initialement (historique)
 
 | Primitive | Contrat minimal | Utilisé par |
 | --- | --- | --- |
 | `maps[]` (plusieurs cartes par pack) | cartes R, D, annexe ; tilesets par carte ; numéros dans `gMapGroup_Extended` | R, D, annexe |
 | Warps appariés | `{x, y, dest_map, dest_warp}` avec contrôle de réciprocité ; warp d'**arrivée seule** autorisé (sens unique documenté) | R↔D, D↔annexe, annexe→R |
-| Connexion gardée | `attach[].guard = {flag ou var, valeur}` ; le moteur filtre la liste de connexions au chargement (GBA `fieldmap.c` et chargeur 3DS `3ds_map_loader.c`) : sans garde satisfaite, ni copie des blocs ni passage | C (Oldale → R) |
+| Accès C envisagé | Connexion gardée proposée initialement ; non retenue dans le pack final. Le comportement du chargeur 3DS face aux voisins reste NOT MEASURED | C (Oldale → R) |
 | Correctifs de scripts vanilla | ajout d'un `map_script` `ON_LOAD`/`ON_TRANSITION` ou d'une branche, sans retouche de dialogue existant | Oldale (habitante), maison du joueur (mère), laboratoire (Seko) |
 | `setmetatile` conditionnel au chargement | liste `{x, y, metatile, collision, if}` exécutée en `ON_LOAD` (précédent `Route103_OnLoad`) | bouche de D (fermée/ouverte), trappe de l'annexe, eau drainée |
 | Visibilité conditionnelle | `visible_if` → flag de masquage posé en `ON_TRANSITION` | habitante, technicien, assistante selon l'étape |
@@ -228,7 +230,7 @@ Aucune tuile ni nouveau bâtiment. Seko (objet vanilla) reçoit une branche de d
 | Rencontres optionnelles | aucune table par défaut ; DexNav « aucune table » | R, D |
 | `MAPSEC` propre | entrée `region_map_sections` et texte « Passage du drainage » | R |
 
-## 6. Risques
+## 6. Risques historiques du plan initial
 
 | Niveau | Risque | Preuve / suite |
 | --- | --- | --- |
@@ -238,7 +240,7 @@ Aucune tuile ni nouveau bâtiment. Seko (objet vanilla) reçoit une branche de d
 | P2 | Relief voxel absent pour R ; passerelle de D non relevée dans `gTileset_Cave` | Section 4 |
 | P3 | Rendu de la digue (bords de crête) à juger par un relecteur distinct puis sur console | Image 2D de travail |
 
-## 7. Vérification exécutée
+## 7. Vérification historique du pack `/1`
 
 - Extraction locale des `map.json`, `map.bin` et attributs de metatiles d'une copie de l'arbre ; analyse des bords et mesures par script Python (modèle statique ci-dessus).
 - `ee validate tools/workshop/examples/passage --tree <copie> --strict` : PASS (MAX_MAP_DATA_SIZE lu, fenêtre 216 px x 2, 4 tuiles d'arête communes avec Oldale, 286 cases atteintes et 286 avec retour, graphe d'actes).
@@ -247,7 +249,7 @@ Aucune tuile ni nouveau bâtiment. Seko (objet vanilla) reçoit une branche de d
 - `ee render-2d` et `ee render-voxel` : PASS ; images conservées hors dépôt.
 - `python3 -I -m unittest discover -s tools/workshop/tests` : 107 tests OK.
 
-Non fait : exécution en jeu, sauvegarde/reprise, console, relecture par un agent distinct (exigée par la charte avant qualification).
+À cette étape historique : exécution en jeu, sauvegarde/reprise, console et relecture distincte non faites. Voir le statut actuel en tête de document.
 
 ## 8. Portage `ee-pack/2` (3 décembre 2026)
 
@@ -273,7 +275,7 @@ y 0  WWWWWWWWWWWWWWWWWWWWWWWW      W roche, F falaise, . sol (3), : plateau (4)
 y 1  WWWWbWWWW~~~~~~WWWcWWWWW      < = > [ - ] passerelle (4 / 15 / 4)
 y 2  W::::::::<=T==>::::::::W      S escalier (0), ~ eau, M sortie, l trappe
 y 3  W::::::::[----]::::::::W      b c repères B C (lus depuis y 2), T HUGO (élév. 4)
-y 4  WFSFFFFFF~~~~~~FFFABCSFW      A B C commandes (lues depuis y 5)
+y 4  WFSFFFFFF~~~~~~FFFABCSFW      A B C commandes en x 18–20 (lues depuis y 5)
 y 5…12  W........~~~~~~........W   salle ouest | canal | salle est ; trappe l (22,10)
 y 13 WWWMWWWWWWWWWWWWWWWWWWWW      M (3,13) ↔ bouche de R (14,8)
 ```
@@ -284,19 +286,19 @@ Validation (`ee validate --tree --strict`, modèle d'élévation ; chiffres inch
 
 - La passerelle **traverse** le canal (pont de la Route Victoire) au lieu de le longer ; elle relie les deux salles comme dans la spec et reste indépendante de l'eau.
 - Annexe : la sortie de décharge mène à la bouche de D (14,8), pas à (2,10) : un warp d'arrivée seule sur l'herbe exigerait une primitive de plus.
-- Accès C : **option C (repli) retenue après recette** : aucune connexion ; `coord_events` à Rosyères (19, 8..11) actifs si `invite = 1`, warp vers R (1, y) seulement si `FLAG_SYS_GAME_CLEAR` + mission acceptée ; retour par `coord_events` de R (0, 8..11). La garde par tuiles (haie dans R + cases miroir chez Rosyères) a été **invalidée en recette console** : sans `FLAG_SYS_GAME_CLEAR`, le joueur est entré dans `EePassage` depuis Rosyères (18,9) (rapport du coordinateur). Cause supposée, non analysée : le chargeur de carte 3DS/Android ne respecte pas la collision des cases du voisin.
+- Accès C : **option C retenue pour le pack final** : aucune connexion ; `coord_events` à Rosyères (19, 8..11) actifs si `invite = 1`, warp vers R (1, y) seulement si `FLAG_SYS_GAME_CLEAR` + mission acceptée ; retour par `coord_events` de R (0, 8..11). FAIT (retour du coordinateur) : la conclusion initiale « échec du verrou avant la Ligue » était un **FAUX positif** issu d’une sauvegarde bricolée retirée. Le comportement du chargeur 3DS face aux voisins reste **NOT MEASURED** ; aucune cause n’est établie.
 - Seko : branche ajoutée par crochet d'objet (repli sur le script vanilla), pas par patch de dialogue.
 
-### Vérification exécutée (copie `~/ee-work/tree-lot`, `android_port` cohérent `dbc3432f`)
+### Vérification exécutée (copie dédiée, `android_port` cohérent `dbc3432f`)
 
 - `ee validate pack_v2.json --tree --strict` : code 0, avant et après `apply` (2 avertissements : ligne vanilla 250 px, patch 0091 absent avant apply).
 - `ee apply --patches` ×2 : PASS, empreinte des fichiers modifiés identique (idempotent) ; dresseurs natifs 856–858 ; niveaux 203/204/205 dans `trainer_parties.h`.
 - `ee_ids.py verify` : PASS (109 flags, 20 vars libres).
-- Vanilla intact : layouts Rosyères, Route 101, laboratoire ; cartes Routes 101–103 et Aube identiques à l'arbre source ; Rosyères ne change que par la connexion, l'objet Odile et deux lignes d'en-tête ; Route 101 garde `MAP_EE_AUBE left 6`.
+- Vanilla intact : layouts Rosyères, Route 101, laboratoire ; cartes Routes 101–103 et Aube identiques à l'arbre source ; dans cette version historique, Rosyères changeait par la connexion, l’objet Odile et deux lignes d’en-tête ; Route 101 garde `MAP_EE_AUBE left 6`.
 - `ee build` : PASS, pak vérifié (blockdata des 3 cartes + Aube, 42 textes du pack présents, aucun absent).
-- `render-2d` / `render-voxel` des 3 cartes : PNG hors dépôt (`~/ee-work/out-lot/`). Voxel : rendu plat, sans hauteur de passerelle (relief **NOT MEASURED**).
+- `render-2d` / `render-voxel` des 3 cartes : PNG hors dépôt. Voxel : rendu plat, sans hauteur de passerelle (relief **NOT MEASURED**).
 
-### Vérification après correction de l'accès (copie neuve `~/ee-work/tree-fix`)
+### Vérification après correction de l'accès (copie neuve)
 
 - `ee validate --strict` : code 0 avant et après `apply` ; « accès par 4 warp(s) scripté(s), tous sous FLAG_SYS_GAME_CLEAR + accepted ; aucune connexion de carte ».
 - `ee apply` ×2 : PASS, empreinte identique ; `ee_ids.py verify` : PASS.

@@ -201,6 +201,63 @@ class PassageV2(unittest.TestCase):
         self.assertEqual(reached, {(0, 0), (1, 0), (2, 0)})
 
     # --- crochets ------------------------------------------------------------------
+    def test_report_is_unique_then_seko_returns_to_vanilla(self):
+        p = load()
+        names = ee_quest.Names(p)
+        hook = p['adapters'][3]['object_hooks'][0]
+        state = ee_quest.State({'FLAG_SYS_GAME_CLEAR': True, 'accepted': True, 'surveyed': True},
+                               {'invite': 1, 'step': 4})
+        self.assertTrue(ee_quest.eval_cond(hook['if'], state, names))
+        after = ee_quest.run(hook['script'], state, p, names)
+        self.assertEqual(len(after), 1)
+        self.assertTrue(after[0].flag('reported'))
+        self.assertEqual(after[0].var('step'), 5)
+        self.assertEqual(after[0].events.count(('reward', 'releve_du_passage')), 1)
+        self.assertIn(('msg', 'rapport'), after[0].events)
+        self.assertFalse(ee_quest.eval_cond(hook['if'], after[0], names))
+        # Après le rapport, Birch reprend son dialogue vanilla : aucun merci mort.
+        self.assertNotIn('seko_merci', p['dialogues'])
+        self.assertNotIn('seko_merci', str(hook['script']))
+
+    def test_house_invitation_conditions_run_before_lock(self):
+        p = load()
+        names = ee_quest.Names(p)
+        ctx = dict(ee_quest.map_ctx(p), rewards=[])
+        out = ee_quest.shared_scripts(p, names, ctx, {}, lambda label, pages, cm: '', {})
+        houses = p['adapters'][1:3]
+        self.assertEqual(sum(len(a['coord_events']) for a in houses), 4)
+        for i, house in enumerate(houses, 1):
+            for c in house['coord_events']:
+                with self.subTest(house=house['map'], event=c['id']):
+                    self.assertEqual(c['trigger'], {'var': 'invite', 'value': 0})
+                    for cleared, scene, eligible in ((False, 0, False), (False, 4, False),
+                                                     (True, 0, False), (True, 3, False),
+                                                     (True, 4, True), (True, 5, True)):
+                        state = ee_quest.State(world={'FLAG_SYS_GAME_CLEAR': cleared,
+                            'VAR_LITTLEROOT_HOUSES_STATE_MAY': scene})
+                        self.assertEqual(ee_quest.eval_cond(c['if'], state, names), eligible)
+                    state = ee_quest.run(c['script'], state, p, names)[0]
+                    self.assertEqual(state.var('invite'), 1)
+                    self.assertIn(('msg', 'mere_invitation'), state.events)
+                    label = ee_quest.object_label(house, c['id'], names, i)
+                    start = out.index(label + '::')
+                    body = out[start:out.index('\n\n', start)]
+                    before_lock = body.split('\tlockall\n')[0]
+                    self.assertIn('goto_if_set FLAG_SYS_GAME_CLEAR,', before_lock)
+                    self.assertIn('goto_if_ge VAR_LITTLEROOT_HOUSES_STATE_MAY, 4,', before_lock)
+                    self.assertIn('goto ' + label + '_Inactive\n', before_lock)
+                    self.assertTrue(body.rstrip().endswith(label + '_Inactive:\n\tend'))
+                    self.assertIn('\tlockall\n', body)
+                    self.assertIn('\treleaseall\n', body)
+
+    def test_coord_guard_rejects_unknown_flags(self):
+        for adapter in (False, True):
+            with self.subTest(adapter=adapter):
+                p = load()
+                owner = p['adapters'][1] if adapter else route(p)
+                owner['coord_events'][0]['if'] = {'flag': 'missing_guard_flag'}
+                self.assertTrue(any('flag inconnu missing_guard_flag' in e for e in errors(p)))
+
     def test_lab_hook_requires_game_clear(self):
         p = load()
         p['adapters'][3]['object_hooks'][0]['if'] = {'var': {'name': 'invite', 'op': 'ge', 'value': 1}}

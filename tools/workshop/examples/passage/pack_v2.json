@@ -1283,35 +1283,29 @@
           },
           "script": [
             {
-              "if": {
-                "cond": {
-                  "all": [
-                    {
-                      "flag": "FLAG_SYS_GAME_CLEAR"
-                    },
-                    {
-                      "var": {
-                        "name": "VAR_LITTLEROOT_HOUSES_STATE_MAY",
-                        "op": "ge",
-                        "value": 4
-                      }
-                    }
-                  ]
-                },
-                "then": [
-                  {
-                    "msg": "mere_invitation"
-                  },
-                  {
-                    "setvar": [
-                      "invite",
-                      1
-                    ]
-                  }
-                ]
-              }
+              "msg": "mere_invitation"
+            },
+            {
+              "setvar": [
+                "invite",
+                1
+              ]
             }
-          ]
+          ],
+          "if": {
+            "all": [
+              {
+                "flag": "FLAG_SYS_GAME_CLEAR"
+              },
+              {
+                "var": {
+                  "name": "VAR_LITTLEROOT_HOUSES_STATE_MAY",
+                  "op": "ge",
+                  "value": 4
+                }
+              }
+            ]
+          }
         },
         {
           "id": "inv_b2",
@@ -1323,35 +1317,29 @@
           },
           "script": [
             {
-              "if": {
-                "cond": {
-                  "all": [
-                    {
-                      "flag": "FLAG_SYS_GAME_CLEAR"
-                    },
-                    {
-                      "var": {
-                        "name": "VAR_LITTLEROOT_HOUSES_STATE_MAY",
-                        "op": "ge",
-                        "value": 4
-                      }
-                    }
-                  ]
-                },
-                "then": [
-                  {
-                    "msg": "mere_invitation"
-                  },
-                  {
-                    "setvar": [
-                      "invite",
-                      1
-                    ]
-                  }
-                ]
-              }
+              "msg": "mere_invitation"
+            },
+            {
+              "setvar": [
+                "invite",
+                1
+              ]
             }
-          ]
+          ],
+          "if": {
+            "all": [
+              {
+                "flag": "FLAG_SYS_GAME_CLEAR"
+              },
+              {
+                "var": {
+                  "name": "VAR_LITTLEROOT_HOUSES_STATE_MAY",
+                  "op": "ge",
+                  "value": 4
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -1368,35 +1356,29 @@
           },
           "script": [
             {
-              "if": {
-                "cond": {
-                  "all": [
-                    {
-                      "flag": "FLAG_SYS_GAME_CLEAR"
-                    },
-                    {
-                      "var": {
-                        "name": "VAR_LITTLEROOT_HOUSES_STATE_MAY",
-                        "op": "ge",
-                        "value": 4
-                      }
-                    }
-                  ]
-                },
-                "then": [
-                  {
-                    "msg": "mere_invitation"
-                  },
-                  {
-                    "setvar": [
-                      "invite",
-                      1
-                    ]
-                  }
-                ]
-              }
+              "msg": "mere_invitation"
+            },
+            {
+              "setvar": [
+                "invite",
+                1
+              ]
             }
-          ]
+          ],
+          "if": {
+            "all": [
+              {
+                "flag": "FLAG_SYS_GAME_CLEAR"
+              },
+              {
+                "var": {
+                  "name": "VAR_LITTLEROOT_HOUSES_STATE_MAY",
+                  "op": "ge",
+                  "value": 4
+                }
+              }
+            ]
+          }
         },
         {
           "id": "inv_m2",
@@ -1408,35 +1390,29 @@
           },
           "script": [
             {
-              "if": {
-                "cond": {
-                  "all": [
-                    {
-                      "flag": "FLAG_SYS_GAME_CLEAR"
-                    },
-                    {
-                      "var": {
-                        "name": "VAR_LITTLEROOT_HOUSES_STATE_MAY",
-                        "op": "ge",
-                        "value": 4
-                      }
-                    }
-                  ]
-                },
-                "then": [
-                  {
-                    "msg": "mere_invitation"
-                  },
-                  {
-                    "setvar": [
-                      "invite",
-                      1
-                    ]
-                  }
-                ]
-              }
+              "msg": "mere_invitation"
+            },
+            {
+              "setvar": [
+                "invite",
+                1
+              ]
             }
-          ]
+          ],
+          "if": {
+            "all": [
+              {
+                "flag": "FLAG_SYS_GAME_CLEAR"
+              },
+              {
+                "var": {
+                  "name": "VAR_LITTLEROOT_HOUSES_STATE_MAY",
+                  "op": "ge",
+                  "value": 4
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -1516,11 +1492,6 @@
                         },
                         {
                           "msg": "rapport"
-                        }
-                      ],
-                      "already": [
-                        {
-                          "msg": "seko_merci"
                         }
                       ]
                     }
@@ -1710,12 +1681,6 @@
       [
         "Je l'ajoute à ton carnet.",
         "Ce sigle m'intrigue..."
-      ]
-    ],
-    "seko_merci": [
-      [
-        "Grâce à toi, le passage",
-        "est de nouveau sûr."
       ]
     ],
     "habitante": [

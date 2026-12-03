@@ -1,6 +1,6 @@
 # Chapitre pilote « Un passage à rétablir » — contenu atelier
 
-Date : 3 décembre 2026 (révisé après recette console). Statut : **PARTIAL**. Pack `ee-pack/2` complet, validé (`--strict`), appliqué deux fois à l'identique et compilé (pak) sur une copie d'arbre FR WSL. Jeu, sauvegarde/reprise, export et Thor : **NOT MEASURED**. Référence : [PILOT_CHAPTER_SPEC.md](../architecture/PILOT_CHAPTER_SPEC.md). Plan et mesures : [PASSAGE_LEVEL_DESIGN.md](PASSAGE_LEVEL_DESIGN.md).
+Date : 3 décembre 2026 (révisé après recette console). Statut : **PARTIAL**. Pack `ee-pack/2` complet, validé (`--strict`), appliqué deux fois à l'identique et compilé (pak) sur une copie d'arbre FR WSL. Le chapitre n’est **pas qualifié jouable** : la recette console complète reste à faire. Sauvegarde/reprise, export et Thor : **NOT MEASURED**. Référence : [PILOT_CHAPTER_SPEC.md](../architecture/PILOT_CHAPTER_SPEC.md). Plan et mesures : [PASSAGE_LEVEL_DESIGN.md](PASSAGE_LEVEL_DESIGN.md).
 
 ## Fichiers (`tools/workshop/examples/passage/`)
 
@@ -35,24 +35,26 @@ Mesuré dans l'arbre FR (`src/data/region_map/region_map_entries.h:10,16`) : `MA
 
 - `access.via = "warp"` : accès par warp scripté seulement. Le validateur exige : aucune connexion (`attach`) dans tout le pack ; chaque `warp` d'un script d'adaptateur vers une carte du pack sous une condition qui exige chaque flag d'`open_if` (dont `FLAG_SYS_GAME_CLEAR`) ; au moins un tel warp vers la carte. `coord_events[].lock: false` : script sans `lockall`.
 - `ee apply` réconcilie : retire les crochets `@ ee:hook <pack>` et les connexions vers les cartes du pack laissés par une version antérieure.
-- **Retiré** : `attach[].gated` (haie + cases miroir + crochet `ON_LOAD` de garde), invalidé en recette (voir ci-dessous).
+- **Retiré** : `attach[].gated` (haie + cases miroir + crochet `ON_LOAD` de garde). La conclusion initiale de son échec était un faux positif (voir ci-dessous).
 - `adapters[].object_hooks` : redirection du script d'un objet vanilla, condition exigeant `FLAG_SYS_GAME_CLEAR`, repli `goto` vers le script d'origine.
 - Modèle d'élévation dans l'atteignabilité (`ee_quest.reach_z`, règles d'`IsElevationMismatchAt`).
 - Objets : `elevation` optionnelle ; warps fermés ouverts par `tile_rules` ; `reward.annotation`.
 - `ee render-2d|render-voxel --map` pour un pack à plusieurs cartes.
 - Correctif : `hook_on_transition` collait la ligne suivante de l'en-tête (`\s*$`) ; corrigé, testé.
 
-## Défaut mesuré en recette console (3 décembre 2026) et correction
+## Recette console et limites de preuve
 
-FAIT (rapport du coordinateur, APK construit depuis la version « connexion gardée » + patch 0091) : sauvegarde sans `FLAG_SYS_GAME_CLEAR` (0x864 faux au départ et dans la sauvegarde faite en jeu) ; le joueur, à Rosyères (18,9), marche vers l'est et entre dans `EePassage` (carte 34/1, case (5,9)). Le verrou haie + cases miroir ne tenait pas.
+FAIT (retour du coordinateur) : la première conclusion « échec du verrou avant la Ligue » était un **FAUX positif**, issu d'une sauvegarde bricolée depuis retirée. Elle ne démontre pas que le verrou était franchissable.
 
-HYPOTHÈSE (non analysée plus avant) : le chargeur de carte du port 3DS/Android ne respecte pas la collision des cases du voisin copiées dans la grille (ou ne les copie pas comme le GBA), donc la connexion reste franchissable.
+FAIT : le pack final utilise un warp scripté, sans connexion de carte. Le validateur contrôle statiquement ses conditions d'entrée. Le comportement du chargeur 3DS face aux voisins reste **NOT MEASURED** ; aucune cause liée à ce chargeur n'est établie.
 
-Correction : repli « warp scripté » ci-dessus, sans aucune connexion ; la preuve d'inaccessibilité n'est plus géométrique : aucune connexion + tout warp d'entrée sous `FLAG_SYS_GAME_CLEAR` + acceptation, déclencheurs inactifs tant que `invite = 0`. Nouvelle recette console nécessaire.
+FAIT (retour du coordinateur) : le combat contre HUGO plante par **SIGSEGV dans `BeginAnim` au démarrage du combat**. L'analyse est en cours. Le chapitre n'est **pas qualifié jouable** avant une recette console complète.
+
+RECOMMANDATION : poursuivre l'analyse du plantage puis effectuer la recette console complète, notamment l'accès et les sauvegardes. Une validation statique ou une compilation ne suffisent pas à qualifier le chapitre.
 
 ## NOT MEASURED / écarts
 
-- Jeu sur console ou émulateur : ouverture effective de la haie, crochets `ON_LOAD`, passerelle (collisions par élévation, T2 sur le pont), animation de drainage, texte à l'écran.
+- Reste à mesurer en jeu : accès par warp, crochets `ON_LOAD`, passerelle (collisions par élévation, T2 sur le pont), animation de drainage, texte à l'écran.
 - Sauvegarde/reprise par étape, transaction sidecar (non implémentée : état natif Gen III), export (P-11).
 - Entrée par warp : fondu, puis arrivée en (1, y) ; retour en Rosyères (19, y), sur une case déclencheur (pas de redéclenchement à l'arrivée, à vérifier en jeu). Le bord est de Rosyères reste visuellement une haie (pas de chemin continu).
 - Relief voxel : rendu plat (aucune entrée `relief_fixes` pour les nouvelles cartes) ; la passerelle n'a pas de hauteur visible en voxel.

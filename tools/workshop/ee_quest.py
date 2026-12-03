@@ -5,6 +5,7 @@ The schema extends ee-pack/1 (see docs/workshop/WORKFLOW_CONTENT.md):
   state      named flags/vars -> logical keys of tools/workshop/data/native_ids.json
   masks      named groups of flags (bit i = i-th flag)
   maps[]     ee-pack/1 maps + coord_events, tile_rules, access, object scripts, visible_if
+             coord_events[].if is checked before any script lock or action
   scripts    named reusable action lists (called with {"call": name})
   adapters[] additive changes to vanilla maps (objects, signs, coord events, on_transition)
   puzzle     a switch puzzle checked exhaustively on the compiled actions
@@ -366,12 +367,19 @@ class Emitter:
             raise QuestError('action inconnue : %s' % k)
 
 
-def compile_script(names, label, acts, ctx, kind):
-    """kind: npc (lock/faceplayer), sign/coord (lockall), sub (call ... return), hook (return)."""
+def compile_script(names, label, acts, ctx, kind, guard=None):
+    """kind: npc (lock/faceplayer), sign/coord (lockall), sub/hook (return).
+
+    An optional coord guard exits without taking or releasing a lock when false.
+    """
     em = Emitter(names, label)
     end = label + '_End'
     ctx = dict(ctx, end=end)
     out = ['%s::' % label]
+    if guard is not None:
+        active = em.label()
+        em.cond(guard, active, label + '_Inactive')
+        em.mark(active)
     if kind == 'npc':
         em.put('lock')
         em.put('faceplayer')
@@ -390,6 +398,9 @@ def compile_script(names, label, acts, ctx, kind):
         em.put('end')
     else:
         em.put('return')
+    if guard is not None:
+        em.mark(label + '_Inactive')
+        em.put('end')
     return '\n'.join(out + em.lines) + '\n'
 
 
@@ -950,6 +961,8 @@ def check_map(pack, m, names, tree, rep, consts, all_maps):
         if ('dialogue' in s) == ('script' in s):
             rep.err('%s : sign %s : dialogue OU script' % (where, s['id']))
     for c in m.get('coord_events', []):
+        if 'if' in c:
+            _check_cond(c['if'], names, rep, where + ' coord ' + c['id'], consts)
         trig = c.get('trigger', {'var': 'VAR_TEMP_1', 'value': 0})
         if trig['var'] not in names.vars and not re.fullmatch(r'VAR_TEMP_[0-9A-F]', trig['var']):
             rep.err('%s : coord %s : trigger.var = var du pack ou VAR_TEMP_x' % (where, c['id']))
@@ -1380,6 +1393,8 @@ def _validate(pack, tree, table, rep):
             except ee_tree.TreeError as exc:
                 err('adapter : %s' % exc)
         for c in ad.get('coord_events', []):
+            if 'if' in c:
+                _check_cond(c['if'], names, rep, 'adapter coord ' + c['id'], consts)
             if c.get('trigger', {}).get('var') not in names.vars:
                 err('adapter %s : coord %s : trigger.var doit être une var du pack (jamais une var vanilla)' % (
                     ad['map'], c.get('id')))
@@ -1572,7 +1587,7 @@ def map_scripts(pack, m, names, ctx, trainer_consts):
         body.append(_entity_script(names, object_label(m, o['id'], names), o, 'sign', mctx))
     for c in m.get('coord_events', []):
         body.append(compile_script(names, object_label(m, c['id'], names), c['script'], mctx,
-                                   'coord' if c.get('lock', True) else 'coord_free'))
+                                   'coord' if c.get('lock', True) else 'coord_free', guard=c.get('if')))
     for t in m.get('trainers', []):
         body.append('%s::\n\ttrainerbattle_single %s, %s, %s\n\tmsgbox %s, MSGBOX_AUTOCLOSE\n\tend\n' % (
             object_label(m, t['id'], names), trainer_consts[t['id']], names.text(t['intro']), names.text(t['defeat']),
@@ -1593,7 +1608,7 @@ def shared_scripts(pack, names, ctx, charmap, encode_text_block, hooks):
             out.append(_entity_script(names, object_label(ad, o['id'], names, i), o, 'sign', actx))
         for c in ad.get('coord_events', []):
             out.append(compile_script(names, object_label(ad, c['id'], names, i), c['script'], actx,
-                                      'coord' if c.get('lock', True) else 'coord_free'))
+                                      'coord' if c.get('lock', True) else 'coord_free', guard=c.get('if')))
         for hk in ad.get('object_hooks', []):
             label = names.obj_label('A%d' % i, hk['id'])
             em = Emitter(names, label)

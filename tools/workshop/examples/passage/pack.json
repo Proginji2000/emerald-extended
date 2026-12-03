@@ -1,7 +1,8 @@
 {
+  "usage_warning": "ARCHIVE DE TEST — NE JAMAIS APPLIQUER : pack ee-pack/1 à connexion permanente non gardée, conservé uniquement pour la non-régression. Le chapitre distribué est pack_v2.json (ee-pack/2).",
   "schema": "ee-pack/1",
   "id": "passage",
-  "title_fr": "Un passage à rétablir (route R)",
+  "title_fr": "ARCHIVE DE TEST — Un passage à rétablir (route R, ee-pack/1)",
   "map": {
     "name": "EePassage",
     "id": "MAP_EE_PASSAGE",

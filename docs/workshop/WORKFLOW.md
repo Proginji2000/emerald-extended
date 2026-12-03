@@ -1,6 +1,6 @@
 # Atelier Extended : flux de travail des agents
 
-Statut : tranche verticale mesurée le 2026-11-30 sur l'arbre FR (`BPEF`) de la machine WSL `p21-ubuntu`. Seule la carte pilote `aube` (route fictive à une carte) a été produite. Rien n'est testé sur Thor, 3DS ou émulateur : **NOT MEASURED**.
+Statut historique : tranche verticale Aube mesurée le 2026-11-30 sur un arbre FR (`BPEF`). Pour le chapitre Passage et sa recette console incomplète, voir [CHAPTER_PASSAGE.md](CHAPTER_PASSAGE.md).
 
 ## Outil `ee` (`tools/workshop/ee.py`, Python 3 stdlib)
 
@@ -14,7 +14,7 @@ Statut : tranche verticale mesurée le 2026-11-30 sur l'arbre FR (`BPEF`) de la 
 | `ee render-2d PACK --tree COPY --out PNG` | aperçu 2D avec `voxel_art.Pair` (l'outil du projet), tuiles lues dans le `map.bin` de l'arbre | WSL |
 | `ee render-voxel PACK --tree COPY --out PNG` | compile `voxel_mesh_dump` puis `voxel_scene.py view LAYOUT X,Y` | WSL |
 
-`tools/workshop/ee_wsl.sh PACK_DIR 'COMMANDE' [--with-repo]` exécute une commande dans WSL via `tools/p21/wsl_run.sh` (variables `$PY $EE $PACK $TREE $REPO`). La copie de travail est `~/ee-work/tree`, créée au premier appel depuis `~/projects/emerald-android-dev/build/release-fr` (lecture seule). Exemple complet :
+`tools/workshop/ee_wsl.sh PACK_DIR 'COMMANDE' [--with-repo]` exécute une commande dans WSL via `tools/p21/wsl_run.sh` (variables `$PY $EE $PACK $TREE $REPO`). La copie de travail est créée au premier appel depuis un arbre source en lecture seule. Exemple complet :
 
 ```sh
 tools/workshop/ee_wsl.sh tools/workshop/examples/aube '$PY -I $EE validate $PACK --tree $TREE && $PY -I $EE apply $PACK --tree $TREE'
@@ -55,7 +55,7 @@ Plages natives réservées, vérifiées dans l'arbre : dresseurs 855 à 863 (`TR
 
 - Le pak produit est un pak de **développement** : la recette (`gen_recipe.py`) du chemin de distribution reconstruit les données depuis la ROM du joueur, qui ne contient pas la nouvelle carte ; l'ajout de contenu neuf à la recette n'est pas essayé (NOT MEASURED).
 - Le nom affiché de la carte réutilise un `MAPSEC` vanilla (`MAPSEC_ROUTE_101`) ; un nouveau nom FR demande une entrée `region_map_sections` et ses tables de textes.
-- Ni sauvegarde, ni exécution du jeu, ni Thor : aucune vérification d'exécution.
+- Pour cette tranche Aube : sauvegarde, exécution du jeu et Thor non vérifiés.
 
 ## ee-pack/2 (chapitres de quête) — 2026-12-02
 

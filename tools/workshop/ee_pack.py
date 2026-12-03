@@ -291,6 +291,11 @@ def _validate(pack, tree, registry_ids, rep):
     if pack.get('schema') != SCHEMA:
         err('schema : %s attendu' % SCHEMA)
         return
+    if 'usage_warning' in pack:
+        if isinstance(pack['usage_warning'], str) and pack['usage_warning'].strip():
+            warn(pack['usage_warning'])
+        else:
+            err('usage_warning : texte non vide attendu')
     if not ID_RE.match(str(pack.get('id', ''))):
         err('id : a-z0-9_, 2 à 24 caractères')
     m = pack['map']

@@ -1,4 +1,8 @@
-"""Chapter « Un passage à rétablir » : pack ee-pack/1 + manifeste V2 (examples/passage)."""
+"""Non-régression de l'archive ee-pack/1 et du manifeste de conception Passage.
+
+NE JAMAIS APPLIQUER pack.json : sa connexion est permanente et non gardée.
+Le chapitre distribué est pack_v2.json, testé par test_passage_v2.py.
+"""
 import importlib
 import json
 import subprocess
@@ -21,7 +25,7 @@ def load_manifest():
     return json.loads((PASSAGE / 'chapter.json').read_text(encoding='utf-8'))
 
 
-class PassagePack(unittest.TestCase):
+class PassageLegacyPack(unittest.TestCase):
     def setUp(self):
         self.pack = ee_pack.load(PASSAGE / 'pack.json')
 
@@ -30,11 +34,20 @@ class PassagePack(unittest.TestCase):
         self.assertEqual(rep.errors, [])
         self.assertTrue(any('NOT MEASURED' in w for w in rep.warnings))
 
-    def test_cli_validate_exit_zero(self):
+    def test_archive_header_identifies_distributed_pack(self):
+        self.assertIn('ARCHIVE DE TEST', self.pack['title_fr'])
+        warning = self.pack['usage_warning']
+        for text in ('NE JAMAIS APPLIQUER', 'ee-pack/1', 'connexion permanente',
+                     'non gardée', 'pack_v2.json', 'ee-pack/2'):
+            self.assertIn(text, warning)
+        self.assertIn(warning, ee_pack.validate(self.pack).warnings)
+
+    def test_cli_validate_warns_about_archive(self):
         res = subprocess.run([sys.executable, '-I', str(ROOT / 'ee.py'), 'validate', str(PASSAGE)],
                              capture_output=True, text=True)
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
         self.assertIn('PASS', res.stdout)
+        self.assertIn('warn  : ' + self.pack['usage_warning'], res.stdout)
 
     def test_content_floor(self):
         p = self.pack
