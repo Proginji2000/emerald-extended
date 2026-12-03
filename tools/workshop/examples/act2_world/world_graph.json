@@ -1016,10 +1016,9 @@
       "id": "e036",
       "source": "myokara",
       "destination": "anse",
-      "mode": "mer",
+      "mode": "script",
       "requires": [
-        "badge_1",
-        "cs_surf"
+        "badge_1"
       ],
       "acts": [
         "II"
@@ -1029,7 +1028,8 @@
       "shortcut": false,
       "return_anchor": "myokara",
       "fallback_anchor": "bourg",
-      "discovery_event": null
+      "discovery_event": null,
+      "note": "Traversée locale accompagnée et gratuite, sans CS ; implantation à qualifier."
     },
     {
       "id": "e037",
@@ -1330,7 +1330,7 @@
     },
     {
       "id": "e054",
-      "source": "aurore",
+      "source": "algatia",
       "destination": "mission_aurore",
       "mode": "script",
       "requires": [
@@ -1343,14 +1343,15 @@
       "origin": "extended",
       "one_way": false,
       "shortcut": false,
-      "return_anchor": "aurore",
+      "return_anchor": "algatia",
       "fallback_anchor": "bourg",
-      "discovery_event": null
+      "discovery_event": null,
+      "note": "Analyse des archives du Centre Spatial ; provenance à établir dans le récit."
     },
     {
       "id": "e055",
       "source": "mission_aurore",
-      "destination": "aurore",
+      "destination": "algatia",
       "mode": "script",
       "requires": [],
       "acts": [
@@ -1403,7 +1404,11 @@
       "requires": [
         "badge_3"
       ],
-      "produces": "badge_5"
+      "produces": "badge_5",
+      "award_requires": [
+        "badge_4"
+      ],
+      "note": "Enquête accessible après M3 ; victoire et remise M5 exigent aussi M4."
     },
     {
       "phase": 6,
@@ -1430,7 +1435,7 @@
         "interlude_sites_visites"
       ],
       "produces": "aurore_resolved",
-      "note": "Preuve alternative si rencontre indisponible ; compatibilité billet à qualifier."
+      "note": "Analyse des archives du Centre Spatial et comparaison des deux sites de Hoenn ; visite d’Aurore et Deoxys facultatifs."
     },
     {
       "phase": 8,

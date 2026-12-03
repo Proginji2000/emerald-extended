@@ -14,17 +14,17 @@
 | --- | --- | --- | --- | --- |
 | Prologue | Bourg-en-Vol, Rosyères, Route du Passage, ouvrage et annexe | Acceptation II ; annexe après relevé | — | Route du Passage, ouvrage, annexe |
 | 1 | Clémenti, routes 102–104, chemins secondaires | Rapport du pilote | Norman | Secteur de mission de Clémenti |
-| 2 | Chenaux 105–109, Myokara, Grotte Granite | Maîtrise 1 ; Surf pour l'anse proposée | Bastien | Anse des Balises |
+| 2 | Chenaux 105–109, Myokara, Grotte Granite | Maîtrise 1 ; traversée locale accompagnée sans CS, à qualifier | Bastien | Anse des Balises |
 | 3 | Mérouville, route 115, littoral | Maîtrise 2 | Roxanne | Mine du Sillage |
 | 4 | Routes 113–114, Vermilava | Maîtrise 3 ; branche indépendante de 5 | Adriane | Col des Cendres |
-| 5 | Route 111, Lavandia, New Lavandia | Maîtrise 3 ; branche indépendante de 4 | Voltère | Relais des Courants |
+| 5 | Route 111, Lavandia, New Lavandia | Maîtrise 3 pour l’enquête ; maîtrise 4 pour la remise M5 | Voltère | Relais des Courants |
 | 6 | Routes 119–120, Institut Météo, Cimetronelle | Maîtrises 4 et 5 | Alizée | Sentier des Brumes |
 | 7 | Nénucrique, chenaux, Algatia, Centre Spatial | Maîtrise 6 | Lévy et Tatia | Observatoire des Chenaux |
-| Interlude | Site Météore, Pilier Céleste, Île Aurore | Maîtrise 7 et visite des sites ; accès à l'île à qualifier | — | Enquête Aurore, variante de mission |
+| Interlude | Site Météore, Pilier Céleste, Centre Spatial ; Île Aurore facultative | Maîtrise 7 et comparaison des sites ; accès à l'île à qualifier | — | Enquête Aurore, variante de mission |
 | 8 | Chenaux 124–134, Atalanopolis | Résolution de l'interlude ; Surf pour le sanctuaire proposé | Juan | Sanctuaire des Marées |
 | Finale | Éternara, défi de Ligue, crise et épilogue | Huit maîtrises distinctes des badges vanilla | Maître / antagoniste | Variante de défi de la Ligue |
 
-Le modèle ne prescrit pas l'ordre des visites libres. Les phases 4 et 5 convergent avant 6. L'interlude doit fournir une preuve même si Deoxys est absent, capturé, fui ou K.O. La capture n'est pas obligatoire. L'accès à l'Île Aurore et la compatibilité du billet restent à qualifier ; le graphe ne crée pas de distribution officielle. La finale possède un retour après défaite à implémenter et tester. Les badges de maîtrise ne donnent aucune CS ni obéissance.
+Le modèle ne prescrit pas l'ordre des visites libres. Les enquêtes des phases 4 et 5 commencent après M3 ; la remise M5 exige M4, puis les deux maîtrises ouvrent la phase 6. L'interlude repose sur les archives du Centre Spatial comparées aux deux sites de Hoenn ; leur provenance reste à documenter. L'île et Deoxys sont facultatifs, même si Deoxys est absent, capturé, fui ou K.O. La capture n'est pas obligatoire. L'accès à l'Île Aurore et la compatibilité du billet restent à qualifier ; le graphe ne crée pas de distribution officielle. La finale possède un retour après défaite à implémenter et tester. Les badges de maîtrise ne donnent aucune CS ni obéissance.
 
 ```mermaid
 flowchart LR
@@ -34,7 +34,9 @@ flowchart LR
     J1 --> J2[2 Myokara]
     J2 --> J3[3 Mérouville]
     J3 --> J4[4 Vermilava]
-    J3 --> J5[5 Lavandia]
+    J3 --> E5[Enquête 5 Lavandia]
+    E5 --> J5[Remise M5]
+    J4 --> J5
     J4 --> J6[6 Cimetronelle]
     J5 --> J6
     J6 --> J7[7 Algatia]
@@ -56,3 +58,5 @@ Le PokéNav doit distinguer connu, visité, accessible et Vol autorisé. Le Vol 
 Le contrôleur local vérifie le modèle abstrait : unicité, bornes de clés, atteignabilité sous toutes les gardes supposées acquises, sorties gratuites des zones Extended, gardes individuelles des missions et absence de destination Vol interne. Les tests injectent notamment un doublon, une sortie absente, une destination Vol interne et une arête Extended en acte I. La règle Vol est une simulation de conception, pas une preuve du code de jeu. Aucun calcul exhaustif des états réalisables, de transitions de flags ou de collision n'est effectué.
 
 **STOP intégration.** Extraire `G0` depuis l'arbre moteur exact, comparer toutes ses arêtes et leurs gardes, résoudre les ancres et les accès à Aurore, puis tester les combinaisons réalisables et les retours en jeu. Relever les cartes de référence avant de dessiner chaque nouvelle zone et faire relire les cartes indépendamment selon la charte. Les chemins physiques, le PokéNav et la compatibilité des sauvegardes restent non mesurés.
+
+Les identifiants narratifs `a2.m1` à `a2.m8` sont les alias conceptuels des remises `badge_1` à `badge_8` du graphe, distinctes des badges vanilla. Après M3, le relais reste accessible pour l’enquête ; la victoire et la remise M5 exigent aussi M4 (`award_requires`). Ces états restent à implémenter.

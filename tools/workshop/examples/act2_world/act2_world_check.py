@@ -74,6 +74,17 @@ def check(graph):
         with_flight = reachable(graph, 'II', assumed, flight=True, visited=keys)
         if with_flight - before:
             errors.append('Vol contourne une garde : ' + str(milestone['phase']))
+    # Contrats de progression : la garde de remise ne ferme pas le lieu d'enquête.
+    milestones = {m['phase']: m for m in graph['milestones']}
+    m5 = milestones[5]
+    if 'badge_4' not in m5.get('award_requires', []):
+        errors.append('remise M5 sans garde M4')
+    if 'relais' not in reachable(graph, 'II', facts - {'badge_4'}):
+        errors.append('enquête M5 inaccessible sans M4')
+    if 'mission_aurore' not in reachable(graph, 'II', facts - {'vanilla_acces_aurore'}):
+        errors.append('preuve principale Aurore dépend de l’île')
+    if 'anse' not in reachable(graph, 'II', facts - {'cs_surf'}):
+        errors.append('enquête C2 inaccessible sans Surf')
     contract = graph['vanilla_contract']
     if not contract.get('act_I', '').startswith('G0(v) inchangé'):
         errors.append('contrat G0 acte I absent')
