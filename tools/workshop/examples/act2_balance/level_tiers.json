@@ -1,0 +1,7 @@
+{
+  "schema": "act2-tiers/1",
+  "reference": "médiane basse des niveaux des Pokémon présents à l'acceptation, bornée à 40..92 ; figer les neuf paliers et la taille de l'équipe dans la sauvegarde de progression",
+  "formula": "R + floor((offset * min(32,100-R) + 16) / 32)",
+  "offsets": [["gym1",3,5],["gym2",7,9],["gym3",10,12],["gym4",13,15],["gym5",16,18],["gym6",19,21],["gym7",22,24],["gym8",25,27],["league",28,32]],
+  "notes": "Compression entière arrondie au plus proche, moitiés vers le haut ; les paliers peuvent se chevaucher pour R élevé. Les niveaux sauvages restent indépendants. Une équipe de moins de six déclenche un avertissement, sans ajout fictif."
+}
