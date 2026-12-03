@@ -1,0 +1,719 @@
+{
+  "schema": "act2-balance/1",
+  "data": [
+    {
+      "role": "Conseil 1",
+      "story": "Conseil renouvelé, ordre proposé.",
+      "id": "league_1",
+      "party": [
+        {
+          "species": 262,
+          "level": {
+            "tier": "league",
+            "position": 0
+          },
+          "moves": [
+            "Bite"
+          ],
+          "item": "ORAN_BERRY",
+          "types": [
+            "dark"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 359,
+          "level": {
+            "tier": "league",
+            "position": 0
+          },
+          "moves": [
+            "Bite"
+          ],
+          "item": "SITRUS_BERRY",
+          "types": [
+            "dark"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 275,
+          "level": {
+            "tier": "league",
+            "position": 1
+          },
+          "moves": [
+            "Razor Leaf"
+          ],
+          "item": "PECHA_BERRY",
+          "types": [
+            "grass",
+            "dark"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 319,
+          "level": {
+            "tier": "league",
+            "position": 1
+          },
+          "moves": [
+            "Bite"
+          ],
+          "item": "CHERI_BERRY",
+          "types": [
+            "water",
+            "dark"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 332,
+          "level": {
+            "tier": "league",
+            "position": 2
+          },
+          "moves": [
+            "Faint Attack"
+          ],
+          "item": "CHESTO_BERRY",
+          "types": [
+            "grass",
+            "dark"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 342,
+          "level": {
+            "tier": "league",
+            "position": 4
+          },
+          "moves": [
+            "Vice Grip"
+          ],
+          "item": "PERSIM_BERRY",
+          "types": [
+            "water",
+            "dark"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        }
+      ]
+    },
+    {
+      "role": "Conseil 2",
+      "story": "Conseil renouvelé, ordre proposé.",
+      "id": "league_2",
+      "party": [
+        {
+          "species": 356,
+          "level": {
+            "tier": "league",
+            "position": 0
+          },
+          "moves": [
+            "Night Shade"
+          ],
+          "item": "ORAN_BERRY",
+          "types": [
+            "ghost"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 354,
+          "level": {
+            "tier": "league",
+            "position": 0
+          },
+          "moves": [
+            "Night Shade"
+          ],
+          "item": "SITRUS_BERRY",
+          "types": [
+            "ghost"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 302,
+          "level": {
+            "tier": "league",
+            "position": 1
+          },
+          "moves": [
+            "Night Shade"
+          ],
+          "item": "PECHA_BERRY",
+          "types": [
+            "dark",
+            "ghost"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 94,
+          "level": {
+            "tier": "league",
+            "position": 1
+          },
+          "moves": [
+            "Night Shade"
+          ],
+          "item": "CHERI_BERRY",
+          "types": [
+            "ghost",
+            "poison"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 200,
+          "level": {
+            "tier": "league",
+            "position": 2
+          },
+          "moves": [
+            "Psywave"
+          ],
+          "item": "CHESTO_BERRY",
+          "types": [
+            "ghost"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 93,
+          "level": {
+            "tier": "league",
+            "position": 4
+          },
+          "moves": [
+            "Night Shade"
+          ],
+          "item": "PERSIM_BERRY",
+          "types": [
+            "ghost",
+            "poison"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        }
+      ]
+    },
+    {
+      "role": "Conseil 3",
+      "story": "Conseil renouvelé, ordre proposé.",
+      "id": "league_3",
+      "party": [
+        {
+          "species": 362,
+          "level": {
+            "tier": "league",
+            "position": 0
+          },
+          "moves": [
+            "Ice Beam"
+          ],
+          "item": "ORAN_BERRY",
+          "types": [
+            "ice"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 365,
+          "level": {
+            "tier": "league",
+            "position": 0
+          },
+          "moves": [
+            "Aurora Beam"
+          ],
+          "item": "SITRUS_BERRY",
+          "types": [
+            "ice",
+            "water"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 221,
+          "level": {
+            "tier": "league",
+            "position": 1
+          },
+          "moves": [
+            "Powder Snow"
+          ],
+          "item": "PECHA_BERRY",
+          "types": [
+            "ice",
+            "ground"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 91,
+          "level": {
+            "tier": "league",
+            "position": 1
+          },
+          "moves": [
+            "Aurora Beam"
+          ],
+          "item": "CHERI_BERRY",
+          "types": [
+            "water",
+            "ice"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 124,
+          "level": {
+            "tier": "league",
+            "position": 2
+          },
+          "moves": [
+            "Ice Punch"
+          ],
+          "item": "CHESTO_BERRY",
+          "types": [
+            "ice",
+            "psychic"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 131,
+          "level": {
+            "tier": "league",
+            "position": 4
+          },
+          "moves": [
+            "Ice Beam"
+          ],
+          "item": "PERSIM_BERRY",
+          "types": [
+            "water",
+            "ice"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        }
+      ]
+    },
+    {
+      "role": "Conseil 4",
+      "story": "Conseil renouvelé, ordre proposé.",
+      "id": "league_4",
+      "party": [
+        {
+          "species": 373,
+          "level": {
+            "tier": "league",
+            "position": 0
+          },
+          "moves": [
+            "Dragon Breath"
+          ],
+          "item": "ORAN_BERRY",
+          "types": [
+            "dragon",
+            "flying"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 330,
+          "level": {
+            "tier": "league",
+            "position": 0
+          },
+          "moves": [
+            "Dragon Breath"
+          ],
+          "item": "SITRUS_BERRY",
+          "types": [
+            "ground",
+            "dragon"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 334,
+          "level": {
+            "tier": "league",
+            "position": 1
+          },
+          "moves": [
+            "Dragon Breath"
+          ],
+          "item": "PECHA_BERRY",
+          "types": [
+            "dragon",
+            "flying"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 148,
+          "level": {
+            "tier": "league",
+            "position": 1
+          },
+          "moves": [
+            "Dragon Rage"
+          ],
+          "item": "CHERI_BERRY",
+          "types": [
+            "dragon"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 149,
+          "level": {
+            "tier": "league",
+            "position": 2
+          },
+          "moves": [
+            "Dragon Rage"
+          ],
+          "item": "CHESTO_BERRY",
+          "types": [
+            "dragon",
+            "flying"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 230,
+          "level": {
+            "tier": "league",
+            "position": 4
+          },
+          "moves": [
+            "Water Gun"
+          ],
+          "item": "PERSIM_BERRY",
+          "types": [
+            "water",
+            "dragon"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        }
+      ]
+    },
+    {
+      "role": "Marc",
+      "story": "Marc dirige le circuit ; confrontation finale Horizon après la crise.",
+      "id": "league_5",
+      "party": [
+        {
+          "species": 321,
+          "level": {
+            "tier": "league",
+            "position": 0
+          },
+          "moves": [
+            "Water Gun"
+          ],
+          "item": "ORAN_BERRY",
+          "types": [
+            "water"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 73,
+          "level": {
+            "tier": "league",
+            "position": 0
+          },
+          "moves": [
+            "Acid"
+          ],
+          "item": "SITRUS_BERRY",
+          "types": [
+            "water",
+            "poison"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 340,
+          "level": {
+            "tier": "league",
+            "position": 1
+          },
+          "moves": [
+            "Water Gun"
+          ],
+          "item": "PECHA_BERRY",
+          "types": [
+            "water",
+            "ground"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 226,
+          "level": {
+            "tier": "league",
+            "position": 1
+          },
+          "moves": [
+            "Wing Attack"
+          ],
+          "item": "CHERI_BERRY",
+          "types": [
+            "water",
+            "flying"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 171,
+          "level": {
+            "tier": "league",
+            "position": 2
+          },
+          "moves": [
+            "Spark"
+          ],
+          "item": "CHESTO_BERRY",
+          "types": [
+            "water",
+            "electric"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 350,
+          "level": {
+            "tier": "league",
+            "position": 4
+          },
+          "moves": [
+            "Water Gun"
+          ],
+          "item": "PERSIM_BERRY",
+          "types": [
+            "water"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        }
+      ]
+    },
+    {
+      "role": "Horizon — antagoniste provisoire",
+      "story": "Marc dirige le circuit ; confrontation finale Horizon après la crise.",
+      "id": "league_6",
+      "party": [
+        {
+          "species": 82,
+          "level": {
+            "tier": "league",
+            "position": 0
+          },
+          "moves": [
+            "Thunderbolt"
+          ],
+          "item": "ORAN_BERRY",
+          "types": [
+            "electric",
+            "steel"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 282,
+          "level": {
+            "tier": "league",
+            "position": 0
+          },
+          "moves": [
+            "Confusion"
+          ],
+          "item": "SITRUS_BERRY",
+          "types": [
+            "psychic"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 306,
+          "level": {
+            "tier": "league",
+            "position": 1
+          },
+          "moves": [
+            "Metal Claw"
+          ],
+          "item": "PECHA_BERRY",
+          "types": [
+            "steel",
+            "rock"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 310,
+          "level": {
+            "tier": "league",
+            "position": 1
+          },
+          "moves": [
+            "Spark"
+          ],
+          "item": "CHERI_BERRY",
+          "types": [
+            "electric"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 334,
+          "level": {
+            "tier": "league",
+            "position": 2
+          },
+          "moves": [
+            "Dragon Breath"
+          ],
+          "item": "CHESTO_BERRY",
+          "types": [
+            "dragon",
+            "flying"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        },
+        {
+          "species": 350,
+          "level": {
+            "tier": "league",
+            "position": 4
+          },
+          "moves": [
+            "Water Gun"
+          ],
+          "item": "PERSIM_BERRY",
+          "types": [
+            "water"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "auto_gen3"
+        }
+      ]
+    }
+  ]
+}
