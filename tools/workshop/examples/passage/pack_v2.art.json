@@ -1,0 +1,2024 @@
+{
+  "schema": "ee-pack/2",
+  "id": "passage",
+  "title_fr": "Un passage à rétablir",
+  "description": "Chapitre pilote EE-015 en ee-pack/2 : invitation de la mère après les scènes post-Ligue, mission de Seko (référence de difficulté figée), accès gardé depuis le bord est de Rosyères (MAP_OLDALE_TOWN), route R, ouvrage D à deux niveaux (passerelle haute, trois vannes), annexe, rapport et récompense unique. Contenu original et fictif ; aucune rencontre sauvage.",
+  "state": {
+    "flags": {
+      "accepted": "flag:0x0100",
+      "obs_a": "flag:0x0101",
+      "obs_b": "flag:0x0102",
+      "obs_c": "flag:0x0103",
+      "vanne_a": "flag:0x0104",
+      "vanne_b": "flag:0x0105",
+      "vanne_c": "flag:0x0106",
+      "drained": "flag:0x0107",
+      "surveyed": "flag:0x0108",
+      "reported": "flag:0x0109",
+      "hide_odile": "flag:0x010A"
+    },
+    "vars": {
+      "step": "var:0x0100",
+      "invite": "var:0x0101",
+      "difficulty_ref": "var:0x0004"
+    }
+  },
+  "masks": {
+    "vannes": [
+      "vanne_a",
+      "vanne_b",
+      "vanne_c"
+    ],
+    "observations": [
+      "obs_a",
+      "obs_b",
+      "obs_c"
+    ]
+  },
+  "difficulty": {
+    "var": "difficulty_ref"
+  },
+  "maps": [
+    {
+      "name": "EePassage",
+      "id": "MAP_EE_PASSAGE",
+      "group": "gMapGroup_Extended",
+      "layout_id": "LAYOUT_EE_PASSAGE",
+      "primary": "gTileset_General",
+      "secondary": "gTileset_Petalburg",
+      "music": "MUS_ROUTE101",
+      "weather": "WEATHER_SUNNY",
+      "map_type": "MAP_TYPE_ROUTE",
+      "region_map_section": "MAPSEC_OLDALE_TOWN",
+      "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+      "requires_flash": false,
+      "allow_cycling": true,
+      "allow_escaping": false,
+      "allow_running": true,
+      "show_map_name": false,
+      "width": 30,
+      "height": 20,
+      "border": [
+        468,
+        469,
+        476,
+        477
+      ],
+      "num": 1,
+      "legend": {
+        ",": {
+          "name": "fleurs",
+          "metatile": 4,
+          "collision": 0,
+          "elevation": 3
+        },
+        ".": {
+          "name": "herbe",
+          "metatile": 1,
+          "collision": 0,
+          "elevation": 3
+        },
+        ":": {
+          "name": "berge",
+          "metatile": 2,
+          "collision": 0,
+          "elevation": 3
+        },
+        "<": {
+          "name": "crête bord ouest",
+          "metatile": 115,
+          "collision": 1,
+          "elevation": 0
+        },
+        ">": {
+          "name": "crête bord est",
+          "metatile": 116,
+          "collision": 1,
+          "elevation": 0
+        },
+        "A": {
+          "name": "arbre",
+          "metatile": 468,
+          "collision": 1,
+          "elevation": 0,
+          "tree": true
+        },
+        "B": {
+          "name": "arbre",
+          "metatile": 469,
+          "collision": 1,
+          "elevation": 0,
+          "tree": true
+        },
+        "C": {
+          "name": "arbre",
+          "metatile": 476,
+          "collision": 1,
+          "elevation": 0,
+          "tree": true
+        },
+        "D": {
+          "name": "arbre",
+          "metatile": 477,
+          "collision": 1,
+          "elevation": 0,
+          "tree": true
+        },
+        "K": {
+          "name": "entrée de l ouvrage, haut",
+          "metatile": 159,
+          "collision": 1,
+          "elevation": 0
+        },
+        "R": {
+          "name": "parement rocheux",
+          "metatile": 124,
+          "collision": 1,
+          "elevation": 0
+        },
+        "S": {
+          "name": "panneau",
+          "metatile": 3,
+          "collision": 1,
+          "elevation": 0
+        },
+        "[": {
+          "name": "parement bord ouest",
+          "metatile": 123,
+          "collision": 1,
+          "elevation": 0
+        },
+        "]": {
+          "name": "parement bord est",
+          "metatile": 125,
+          "collision": 1,
+          "elevation": 0
+        },
+        "a": {
+          "name": "eau bord ouest",
+          "metatile": 184,
+          "collision": 1,
+          "elevation": 1
+        },
+        "b": {
+          "name": "pied de paroi",
+          "metatile": 145,
+          "collision": 1,
+          "elevation": 0
+        },
+        "d": {
+          "name": "eau bord est",
+          "metatile": 186,
+          "collision": 1,
+          "elevation": 1
+        },
+        "r": {
+          "name": "crête rocheuse",
+          "metatile": 113,
+          "collision": 1,
+          "elevation": 0
+        },
+        "{": {
+          "name": "pied bord ouest",
+          "metatile": 121,
+          "collision": 1,
+          "elevation": 0
+        },
+        "}": {
+          "name": "pied bord est",
+          "metatile": 122,
+          "collision": 1,
+          "elevation": 0
+        },
+        "~": {
+          "name": "eau (décor, non surfable)",
+          "metatile": 161,
+          "collision": 1,
+          "elevation": 1
+        },
+        "o": {
+          "name": "entrée de l'ouvrage (grotte, warp)",
+          "metatile": 167,
+          "collision": 0,
+          "elevation": 3
+        }
+      },
+      "rows": [
+        "ABABABABABa~~~~~~~~dABABABABAB",
+        "CDCDCDCDCDa~~~~~~~~dCDCDCDCDCD",
+        "ABABAB....a~~~~~~~~d........AB",
+        "CDCDCD.S..a~~~~~~~~d........CD",
+        "ABABAB....a~~~~~~~~d........AB",
+        "CDCDCD....::::::::::........CD",
+        "ABABAB..<rrrrrrrrrrrr>..ABABAB",
+        "CDCDCD..[RRRRRKRRRRRR]..CDCDCD",
+        "........{bbbbbobbbbbb}..ABABAB",
+        "........................CDCDCD",
+        "............................AB",
+        "............................CD",
+        "AB..S.....ABAB..........,...AB",
+        "CD........CDCD..............CD",
+        "AB..,.....ABAB........ABAB..AB",
+        "CD........CDCD........CDCD..CD",
+        "AB..........................AB",
+        "CD........,.................CD",
+        "ABABABABABABABABABABABABABABAB",
+        "CDCDCDCDCDCDCDCDCDCDCDCDCDCDCD"
+      ],
+      "access": {
+        "open_if": {
+          "all": [
+            {
+              "flag": "FLAG_SYS_GAME_CLEAR"
+            },
+            {
+              "flag": "accepted"
+            }
+          ]
+        },
+        "inside": [
+          14,
+          9
+        ],
+        "via": "warp"
+      },
+      "npcs": [
+        {
+          "id": "technicien",
+          "gfx": "OBJ_EVENT_GFX_MAN_3",
+          "x": 16,
+          "y": 9,
+          "movement": "MOVEMENT_TYPE_FACE_DOWN",
+          "dialogue": "technicien"
+        },
+        {
+          "id": "assistante",
+          "gfx": "OBJ_EVENT_GFX_WOMAN_2",
+          "x": 4,
+          "y": 9,
+          "movement": "MOVEMENT_TYPE_LOOK_AROUND",
+          "script": [
+            {
+              "msg": "assistante"
+            },
+            {
+              "call": "journal"
+            }
+          ]
+        }
+      ],
+      "signs": [
+        {
+          "id": "panneau",
+          "x": 4,
+          "y": 12,
+          "dialogue": "panneau"
+        },
+        {
+          "id": "repere_a",
+          "x": 7,
+          "y": 3,
+          "script": [
+            {
+              "set": "obs_a"
+            },
+            {
+              "msg": "repere_a"
+            },
+            {
+              "call": "obs_check"
+            }
+          ]
+        }
+      ],
+      "trainers": [
+        {
+          "id": "promeneur",
+          "name": "MATHIS",
+          "class": "TRAINER_CLASS_CAMPER",
+          "pic": "TRAINER_PIC_CAMPER",
+          "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+          "gfx": "OBJ_EVENT_GFX_CAMPER",
+          "x": 19,
+          "y": 16,
+          "sight": 4,
+          "movement": "MOVEMENT_TYPE_FACE_LEFT",
+          "party": [
+            {
+              "species": "SPECIES_LINOONE",
+              "level": {
+                "ref_offset": 3
+              }
+            },
+            {
+              "species": "SPECIES_SWELLOW",
+              "level": {
+                "ref_offset": 3
+              }
+            }
+          ],
+          "intro": "t1_intro",
+          "defeat": "t1_defaite",
+          "post": "t1_apres"
+        },
+        {
+          "id": "exploratr",
+          "name": "SOLENE",
+          "class": "TRAINER_CLASS_PICNICKER",
+          "pic": "TRAINER_PIC_PICNICKER",
+          "music": "F_TRAINER_FEMALE | TRAINER_ENCOUNTER_MUSIC_GIRL",
+          "gfx": "OBJ_EVENT_GFX_PICNICKER",
+          "x": 25,
+          "y": 3,
+          "sight": 3,
+          "movement": "MOVEMENT_TYPE_FACE_DOWN",
+          "party": [
+            {
+              "species": "SPECIES_GRAVELER",
+              "level": {
+                "ref_offset": 5
+              }
+            },
+            {
+              "species": "SPECIES_ROSELIA",
+              "level": {
+                "ref_offset": 5
+              }
+            }
+          ],
+          "intro": "t3_intro",
+          "defeat": "t3_defaite",
+          "post": "t3_apres"
+        }
+      ],
+      "warps": [
+        {
+          "id": "bouche",
+          "x": 14,
+          "y": 8,
+          "to": {
+            "map": "EeOuvrage",
+            "warp": "sortie"
+          }
+        }
+      ],
+      "coord_events": [
+        {
+          "id": "vers_rosyeres_8",
+          "x": 0,
+          "y": 8,
+          "lock": false,
+          "script": [
+            {
+              "warp": {
+                "map": "MAP_OLDALE_TOWN",
+                "x": 19,
+                "y": 8
+              }
+            }
+          ]
+        },
+        {
+          "id": "vers_rosyeres_9",
+          "x": 0,
+          "y": 9,
+          "lock": false,
+          "script": [
+            {
+              "warp": {
+                "map": "MAP_OLDALE_TOWN",
+                "x": 19,
+                "y": 9
+              }
+            }
+          ]
+        },
+        {
+          "id": "vers_rosyeres_10",
+          "x": 0,
+          "y": 10,
+          "lock": false,
+          "script": [
+            {
+              "warp": {
+                "map": "MAP_OLDALE_TOWN",
+                "x": 19,
+                "y": 10
+              }
+            }
+          ]
+        },
+        {
+          "id": "vers_rosyeres_11",
+          "x": 0,
+          "y": 11,
+          "lock": false,
+          "script": [
+            {
+              "warp": {
+                "map": "MAP_OLDALE_TOWN",
+                "x": 19,
+                "y": 11
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EeOuvrage",
+      "id": "MAP_EE_OUVRAGE",
+      "group": "gMapGroup_Extended",
+      "num": 2,
+      "layout_id": "LAYOUT_EE_OUVRAGE",
+      "primary": "gTileset_General",
+      "secondary": "gTileset_Cave",
+      "music": "MUS_PETALBURG_WOODS",
+      "weather": "WEATHER_NONE",
+      "map_type": "MAP_TYPE_UNDERGROUND",
+      "region_map_section": "MAPSEC_OLDALE_TOWN",
+      "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+      "requires_flash": false,
+      "allow_cycling": false,
+      "allow_escaping": false,
+      "allow_running": true,
+      "show_map_name": false,
+      "width": 24,
+      "height": 14,
+      "border": [
+        529,
+        529,
+        537,
+        537
+      ],
+      "legend": {
+        "W": {
+          "name": "roche (Cave)",
+          "metatile": 529,
+          "collision": 1,
+          "elevation": 0
+        },
+        "F": {
+          "name": "falaise sous la passerelle (Cave)",
+          "metatile": 537,
+          "collision": 1,
+          "elevation": 0
+        },
+        ".": {
+          "name": "sol bas (Cave, MB_CAVE)",
+          "metatile": 513,
+          "collision": 0,
+          "elevation": 3
+        },
+        ":": {
+          "name": "plateau haut (Cave, élévation 4)",
+          "metatile": 529,
+          "collision": 0,
+          "elevation": 4
+        },
+        "S": {
+          "name": "escalier (Cave, élévation 0)",
+          "metatile": 516,
+          "collision": 0,
+          "elevation": 0
+        },
+        "<": {
+          "name": "passerelle, bout ouest",
+          "metatile": 699,
+          "collision": 0,
+          "elevation": 4
+        },
+        "=": {
+          "name": "passerelle (pont, élévation 15)",
+          "metatile": 700,
+          "collision": 0,
+          "elevation": 15
+        },
+        ">": {
+          "name": "passerelle, bout est",
+          "metatile": 701,
+          "collision": 0,
+          "elevation": 4
+        },
+        "[": {
+          "name": "passerelle bas, bout ouest",
+          "metatile": 707,
+          "collision": 0,
+          "elevation": 4
+        },
+        "-": {
+          "name": "passerelle bas (pont, élévation 15)",
+          "metatile": 708,
+          "collision": 0,
+          "elevation": 15
+        },
+        "]": {
+          "name": "passerelle bas, bout est",
+          "metatile": 709,
+          "collision": 0,
+          "elevation": 4
+        },
+        "~": {
+          "name": "eau du canal (non surfable)",
+          "metatile": 368,
+          "collision": 1,
+          "elevation": 1
+        },
+        "M": {
+          "name": "sortie (flèche sud, warp)",
+          "metatile": 572,
+          "collision": 0,
+          "elevation": 0
+        },
+        "l": {
+          "name": "trappe noyée (fermée)",
+          "metatile": 368,
+          "collision": 1,
+          "elevation": 1
+        },
+        "L": {
+          "name": "échelle de la trappe (warp)",
+          "metatile": 575,
+          "collision": 0,
+          "elevation": 3
+        },
+        "d": {
+          "name": "passage bas drainé",
+          "metatile": 513,
+          "collision": 0,
+          "elevation": 3
+        },
+        "A": {
+          "name": "angle supérieur gauche",
+          "metatile": 539,
+          "collision": 1,
+          "elevation": 0
+        },
+        "B": {
+          "name": "angle supérieur droit",
+          "metatile": 540,
+          "collision": 1,
+          "elevation": 0
+        },
+        "C": {
+          "name": "bord gauche",
+          "metatile": 530,
+          "collision": 1,
+          "elevation": 0
+        },
+        "D": {
+          "name": "bord droit",
+          "metatile": 528,
+          "collision": 1,
+          "elevation": 0
+        },
+        "E": {
+          "name": "angle inférieur gauche",
+          "metatile": 548,
+          "collision": 1,
+          "elevation": 0
+        },
+        "G": {
+          "name": "face inférieure",
+          "metatile": 521,
+          "collision": 1,
+          "elevation": 0
+        },
+        "H": {
+          "name": "angle inférieur droit",
+          "metatile": 547,
+          "collision": 1,
+          "elevation": 0
+        },
+        "R": {
+          "name": "gravats clairs",
+          "metatile": 514,
+          "collision": 1,
+          "elevation": 0
+        },
+        "T": {
+          "name": "gravats sombres",
+          "metatile": 515,
+          "collision": 1,
+          "elevation": 0
+        }
+      },
+      "rows": [
+        "AFFFFFFFFFFFFFFFFFFFFFFB",
+        "CWRTWWWWW~~~~~~WWWWWTRWD",
+        "C::::::::<====>::::::::D",
+        "C::::::::[----]::::::::D",
+        "CFSFFFFFFD~~~~CFFFFFFSFD",
+        "C........D~~~~C........D",
+        "C........D~~~~C........D",
+        "C........D~~~~C........D",
+        "C........D~~~~C........D",
+        "C........D~~~~C........D",
+        "C........D~~~~C.......lD",
+        "C........D~~~~C........D",
+        "C........D~~~~C........D",
+        "EGGMGGGGGGGGGGGGGGGGGGGH"
+      ],
+      "tile_rules": [
+        {
+          "if": {
+            "flag": "drained"
+          },
+          "set": [
+            [
+              22,
+              10,
+              "L"
+            ],
+            [
+              9,
+              11,
+              "d"
+            ],
+            [
+              10,
+              11,
+              "d"
+            ],
+            [
+              11,
+              11,
+              "d"
+            ],
+            [
+              12,
+              11,
+              "d"
+            ],
+            [
+              13,
+              11,
+              "d"
+            ],
+            [
+              14,
+              11,
+              "d"
+            ],
+            [
+              9,
+              12,
+              "d"
+            ],
+            [
+              10,
+              12,
+              "d"
+            ],
+            [
+              11,
+              12,
+              "d"
+            ],
+            [
+              12,
+              12,
+              "d"
+            ],
+            [
+              13,
+              12,
+              "d"
+            ],
+            [
+              14,
+              12,
+              "d"
+            ]
+          ]
+        }
+      ],
+      "npcs": [],
+      "coord_events": [],
+      "signs": [
+        {
+          "id": "repere_b",
+          "x": 4,
+          "y": 1,
+          "script": [
+            {
+              "set": "obs_b"
+            },
+            {
+              "msg": "repere_b"
+            },
+            {
+              "call": "obs_check"
+            }
+          ]
+        },
+        {
+          "id": "repere_c",
+          "x": 18,
+          "y": 1,
+          "script": [
+            {
+              "set": "obs_c"
+            },
+            {
+              "msg": "repere_c"
+            },
+            {
+              "call": "obs_check"
+            }
+          ]
+        },
+        {
+          "id": "vanne_a_ctl",
+          "x": 18,
+          "y": 4,
+          "script": [
+            {
+              "if": {
+                "cond": {
+                  "flag": "drained"
+                },
+                "then": [
+                  {
+                    "msg": "vanne_verrou"
+                  },
+                  {
+                    "stop": true
+                  }
+                ]
+              }
+            },
+            {
+              "toggle": "vanne_a"
+            },
+            {
+              "sound": "SE_SWITCH"
+            },
+            {
+              "if": {
+                "cond": {
+                  "all": [
+                    {
+                      "mask": {
+                        "name": "observations",
+                        "value": "111"
+                      }
+                    },
+                    {
+                      "mask": {
+                        "name": "vannes",
+                        "value": "110"
+                      }
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "set": "drained"
+                  },
+                  {
+                    "step": 3
+                  },
+                  {
+                    "refresh_tiles": true
+                  },
+                  {
+                    "sound": "SE_M_WATERFALL"
+                  },
+                  {
+                    "msg": "drainage"
+                  }
+                ],
+                "else": [
+                  {
+                    "msg": "vanne_a"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "vanne_b_ctl",
+          "x": 19,
+          "y": 4,
+          "script": [
+            {
+              "if": {
+                "cond": {
+                  "flag": "drained"
+                },
+                "then": [
+                  {
+                    "msg": "vanne_verrou"
+                  },
+                  {
+                    "stop": true
+                  }
+                ]
+              }
+            },
+            {
+              "toggle": "vanne_b"
+            },
+            {
+              "sound": "SE_SWITCH"
+            },
+            {
+              "if": {
+                "cond": {
+                  "all": [
+                    {
+                      "mask": {
+                        "name": "observations",
+                        "value": "111"
+                      }
+                    },
+                    {
+                      "mask": {
+                        "name": "vannes",
+                        "value": "110"
+                      }
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "set": "drained"
+                  },
+                  {
+                    "step": 3
+                  },
+                  {
+                    "refresh_tiles": true
+                  },
+                  {
+                    "sound": "SE_M_WATERFALL"
+                  },
+                  {
+                    "msg": "drainage"
+                  }
+                ],
+                "else": [
+                  {
+                    "msg": "vanne_b"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "vanne_c_ctl",
+          "x": 20,
+          "y": 4,
+          "script": [
+            {
+              "if": {
+                "cond": {
+                  "flag": "drained"
+                },
+                "then": [
+                  {
+                    "msg": "vanne_verrou"
+                  },
+                  {
+                    "stop": true
+                  }
+                ]
+              }
+            },
+            {
+              "toggle": "vanne_c"
+            },
+            {
+              "sound": "SE_SWITCH"
+            },
+            {
+              "if": {
+                "cond": {
+                  "all": [
+                    {
+                      "mask": {
+                        "name": "observations",
+                        "value": "111"
+                      }
+                    },
+                    {
+                      "mask": {
+                        "name": "vannes",
+                        "value": "110"
+                      }
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "set": "drained"
+                  },
+                  {
+                    "step": 3
+                  },
+                  {
+                    "refresh_tiles": true
+                  },
+                  {
+                    "sound": "SE_M_WATERFALL"
+                  },
+                  {
+                    "msg": "drainage"
+                  }
+                ],
+                "else": [
+                  {
+                    "msg": "vanne_c"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "trainers": [
+        {
+          "id": "controleur",
+          "name": "HUGO",
+          "class": "TRAINER_CLASS_EXPERT",
+          "pic": "TRAINER_PIC_EXPERT_M",
+          "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+          "gfx": "OBJ_EVENT_GFX_EXPERT_M",
+          "x": 11,
+          "y": 2,
+          "elevation": 4,
+          "sight": 1,
+          "movement": "MOVEMENT_TYPE_FACE_DOWN",
+          "party": [
+            {
+              "species": "SPECIES_MAGNETON",
+              "level": {
+                "ref_offset": 4
+              }
+            },
+            {
+              "species": "SPECIES_PELIPPER",
+              "level": {
+                "ref_offset": 4
+              }
+            }
+          ],
+          "intro": "t2_intro",
+          "defeat": "t2_defaite",
+          "post": "t2_apres"
+        }
+      ],
+      "warps": [
+        {
+          "id": "sortie",
+          "x": 3,
+          "y": 13,
+          "to": {
+            "map": "EePassage",
+            "warp": "bouche"
+          }
+        },
+        {
+          "id": "trappe",
+          "x": 22,
+          "y": 10,
+          "to": {
+            "map": "EeAnnexe",
+            "warp": "echelle"
+          }
+        }
+      ]
+    },
+    {
+      "group": "gMapGroup_Extended",
+      "primary": "gTileset_General",
+      "secondary": "gTileset_Cave",
+      "music": "MUS_PETALBURG_WOODS",
+      "weather": "WEATHER_NONE",
+      "map_type": "MAP_TYPE_UNDERGROUND",
+      "region_map_section": "MAPSEC_OLDALE_TOWN",
+      "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+      "requires_flash": false,
+      "allow_cycling": false,
+      "allow_escaping": false,
+      "allow_running": true,
+      "show_map_name": false,
+      "border": [
+        529,
+        529,
+        529,
+        529
+      ],
+      "name": "EeAnnexe",
+      "id": "MAP_EE_ANNEXE",
+      "num": 3,
+      "layout_id": "LAYOUT_EE_ANNEXE",
+      "width": 12,
+      "height": 7,
+      "legend": {
+        "W": {
+          "name": "roche (Cave)",
+          "metatile": 529,
+          "collision": 1,
+          "elevation": 0
+        },
+        ".": {
+          "name": "sol bas (Cave, MB_CAVE)",
+          "metatile": 513,
+          "collision": 0,
+          "elevation": 3
+        },
+        "~": {
+          "name": "eau du canal (non surfable)",
+          "metatile": 368,
+          "collision": 1,
+          "elevation": 1
+        },
+        "M": {
+          "name": "sortie (flèche sud, warp)",
+          "metatile": 572,
+          "collision": 0,
+          "elevation": 0
+        },
+        "L": {
+          "name": "échelle de la trappe (warp)",
+          "metatile": 575,
+          "collision": 0,
+          "elevation": 3
+        },
+        "P": {
+          "name": "socle de l'appareil (roche)",
+          "metatile": 529,
+          "collision": 1,
+          "elevation": 0
+        }
+      },
+      "rows": [
+        "WWWWWWWWWWWW",
+        "W....~~~~..W",
+        "W.L..~~~~..W",
+        "W....~~~~..W",
+        "W..........W",
+        "W.....P....W",
+        "WWWWWWWWWWMW"
+      ],
+      "signs": [
+        {
+          "id": "appareil",
+          "x": 6,
+          "y": 5,
+          "script": [
+            {
+              "if": {
+                "cond": {
+                  "flag": "surveyed"
+                },
+                "then": [
+                  {
+                    "msg": "appareil_deja"
+                  },
+                  {
+                    "stop": true
+                  }
+                ]
+              }
+            },
+            {
+              "set": "surveyed"
+            },
+            {
+              "step": 4
+            },
+            {
+              "sound": "SE_PIN"
+            },
+            {
+              "msg": "appareil"
+            }
+          ]
+        }
+      ],
+      "warps": [
+        {
+          "id": "echelle",
+          "x": 2,
+          "y": 2,
+          "to": {
+            "map": "EeOuvrage",
+            "warp": "trappe"
+          }
+        },
+        {
+          "id": "decharge",
+          "x": 10,
+          "y": 6,
+          "to": {
+            "map": "EePassage",
+            "warp": "bouche"
+          },
+          "one_way": true
+        }
+      ]
+    }
+  ],
+  "scripts": {
+    "obs_check": [
+      {
+        "if": {
+          "cond": {
+            "all": [
+              {
+                "mask": {
+                  "name": "observations",
+                  "value": "111"
+                }
+              },
+              {
+                "var": {
+                  "name": "step",
+                  "op": "lt",
+                  "value": 2
+                }
+              }
+            ]
+          },
+          "then": [
+            {
+              "step": 2
+            },
+            {
+              "msg": "obs_complete"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "adapters": [
+    {
+      "map": "MAP_OLDALE_TOWN",
+      "coord_events": [
+        {
+          "id": "acces_r_8",
+          "x": 19,
+          "y": 8,
+          "lock": false,
+          "trigger": {
+            "var": "invite",
+            "value": 1
+          },
+          "script": [
+            {
+              "if": {
+                "cond": {
+                  "all": [
+                    {
+                      "flag": "FLAG_SYS_GAME_CLEAR"
+                    },
+                    {
+                      "flag": "accepted"
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "warp": {
+                      "map": "EePassage",
+                      "x": 1,
+                      "y": 8
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "acces_r_9",
+          "x": 19,
+          "y": 9,
+          "lock": false,
+          "trigger": {
+            "var": "invite",
+            "value": 1
+          },
+          "script": [
+            {
+              "if": {
+                "cond": {
+                  "all": [
+                    {
+                      "flag": "FLAG_SYS_GAME_CLEAR"
+                    },
+                    {
+                      "flag": "accepted"
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "warp": {
+                      "map": "EePassage",
+                      "x": 1,
+                      "y": 9
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "acces_r_10",
+          "x": 19,
+          "y": 10,
+          "lock": false,
+          "trigger": {
+            "var": "invite",
+            "value": 1
+          },
+          "script": [
+            {
+              "if": {
+                "cond": {
+                  "all": [
+                    {
+                      "flag": "FLAG_SYS_GAME_CLEAR"
+                    },
+                    {
+                      "flag": "accepted"
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "warp": {
+                      "map": "EePassage",
+                      "x": 1,
+                      "y": 10
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "acces_r_11",
+          "x": 19,
+          "y": 11,
+          "lock": false,
+          "trigger": {
+            "var": "invite",
+            "value": 1
+          },
+          "script": [
+            {
+              "if": {
+                "cond": {
+                  "all": [
+                    {
+                      "flag": "FLAG_SYS_GAME_CLEAR"
+                    },
+                    {
+                      "flag": "accepted"
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "warp": {
+                      "map": "EePassage",
+                      "x": 1,
+                      "y": 11
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "id": "odile",
+          "gfx": "OBJ_EVENT_GFX_WOMAN_2",
+          "x": 17,
+          "y": 9,
+          "movement": "MOVEMENT_TYPE_FACE_DOWN",
+          "visible_if": {
+            "all": [
+              {
+                "flag": "FLAG_SYS_GAME_CLEAR"
+              },
+              {
+                "flag": "accepted"
+              }
+            ]
+          },
+          "hide_flag": "hide_odile",
+          "dialogue": "habitante"
+        }
+      ]
+    },
+    {
+      "map": "MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F",
+      "coord_events": [
+        {
+          "id": "inv_b1",
+          "x": 8,
+          "y": 7,
+          "trigger": {
+            "var": "invite",
+            "value": 0
+          },
+          "script": [
+            {
+              "msg": "mere_invitation"
+            },
+            {
+              "setvar": [
+                "invite",
+                1
+              ]
+            }
+          ],
+          "if": {
+            "all": [
+              {
+                "flag": "FLAG_SYS_GAME_CLEAR"
+              },
+              {
+                "var": {
+                  "name": "VAR_LITTLEROOT_HOUSES_STATE_MAY",
+                  "op": "ge",
+                  "value": 4
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "inv_b2",
+          "x": 9,
+          "y": 7,
+          "trigger": {
+            "var": "invite",
+            "value": 0
+          },
+          "script": [
+            {
+              "msg": "mere_invitation"
+            },
+            {
+              "setvar": [
+                "invite",
+                1
+              ]
+            }
+          ],
+          "if": {
+            "all": [
+              {
+                "flag": "FLAG_SYS_GAME_CLEAR"
+              },
+              {
+                "var": {
+                  "name": "VAR_LITTLEROOT_HOUSES_STATE_MAY",
+                  "op": "ge",
+                  "value": 4
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "map": "MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F",
+      "coord_events": [
+        {
+          "id": "inv_m1",
+          "x": 1,
+          "y": 7,
+          "trigger": {
+            "var": "invite",
+            "value": 0
+          },
+          "script": [
+            {
+              "msg": "mere_invitation"
+            },
+            {
+              "setvar": [
+                "invite",
+                1
+              ]
+            }
+          ],
+          "if": {
+            "all": [
+              {
+                "flag": "FLAG_SYS_GAME_CLEAR"
+              },
+              {
+                "var": {
+                  "name": "VAR_LITTLEROOT_HOUSES_STATE_MAY",
+                  "op": "ge",
+                  "value": 4
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "inv_m2",
+          "x": 2,
+          "y": 7,
+          "trigger": {
+            "var": "invite",
+            "value": 0
+          },
+          "script": [
+            {
+              "msg": "mere_invitation"
+            },
+            {
+              "setvar": [
+                "invite",
+                1
+              ]
+            }
+          ],
+          "if": {
+            "all": [
+              {
+                "flag": "FLAG_SYS_GAME_CLEAR"
+              },
+              {
+                "var": {
+                  "name": "VAR_LITTLEROOT_HOUSES_STATE_MAY",
+                  "op": "ge",
+                  "value": 4
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "map": "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB",
+      "object_hooks": [
+        {
+          "id": "seko",
+          "object": "LittlerootTown_ProfessorBirchsLab_EventScript_Birch",
+          "if": {
+            "all": [
+              {
+                "flag": "FLAG_SYS_GAME_CLEAR"
+              },
+              {
+                "var": {
+                  "name": "invite",
+                  "op": "ge",
+                  "value": 1
+                }
+              },
+              {
+                "not_flag": "reported"
+              },
+              {
+                "var": {
+                  "name": "VAR_DEX_UPGRADE_JOHTO_STARTER_STATE",
+                  "op": "ne",
+                  "value": 2
+                }
+              },
+              {
+                "var": {
+                  "name": "VAR_DEX_UPGRADE_JOHTO_STARTER_STATE",
+                  "op": "ne",
+                  "value": 5
+                }
+              },
+              {
+                "any": [
+                  {
+                    "not_flag": "accepted"
+                  },
+                  {
+                    "var": {
+                      "name": "step",
+                      "op": "ge",
+                      "value": 4
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "script": [
+            {
+              "if": {
+                "cond": {
+                  "var": {
+                    "name": "step",
+                    "op": "ge",
+                    "value": 4
+                  }
+                },
+                "then": [
+                  {
+                    "reward": {
+                      "id": "releve_du_passage",
+                      "guard": "reported",
+                      "annotation": "carnet_5",
+                      "then": [
+                        {
+                          "step": 5
+                        },
+                        {
+                          "sound": "SE_PIN"
+                        },
+                        {
+                          "msg": "rapport"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "stop": true
+                  }
+                ]
+              }
+            },
+            {
+              "difficulty_preview": {
+                "slot": 1
+              }
+            },
+            {
+              "ask": {
+                "dialogue": "seko_briefing",
+                "yes": [
+                  {
+                    "difficulty_freeze": {
+                      "fail": [
+                        {
+                          "msg": "seko_equipe_vide"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "set": "accepted"
+                  },
+                  {
+                    "step": 1
+                  },
+                  {
+                    "buffer_number": {
+                      "slot": 1,
+                      "var": "difficulty_ref"
+                    }
+                  },
+                  {
+                    "msg": "seko_acceptation"
+                  }
+                ],
+                "no": [
+                  {
+                    "msg": "seko_refus"
+                  },
+                  {
+                    "stop": "vanilla"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "puzzle": {
+    "mask": "vannes",
+    "lock": "drained",
+    "requires": [
+      "obs_a",
+      "obs_b",
+      "obs_c"
+    ],
+    "controls": [
+      "vanne_a_ctl",
+      "vanne_b_ctl",
+      "vanne_c_ctl"
+    ],
+    "solution": "110"
+  },
+  "journal": {
+    "step_var": "step",
+    "max_step": 5,
+    "default": "carnet_0",
+    "entries": [
+      {
+        "if": {
+          "var": {
+            "name": "step",
+            "op": "ge",
+            "value": 5
+          }
+        },
+        "dialogue": "carnet_5"
+      },
+      {
+        "if": {
+          "var": {
+            "name": "step",
+            "op": "ge",
+            "value": 4
+          }
+        },
+        "dialogue": "carnet_4"
+      },
+      {
+        "if": {
+          "var": {
+            "name": "step",
+            "op": "ge",
+            "value": 3
+          }
+        },
+        "dialogue": "carnet_3"
+      },
+      {
+        "if": {
+          "var": {
+            "name": "step",
+            "op": "ge",
+            "value": 2
+          }
+        },
+        "dialogue": "carnet_2"
+      },
+      {
+        "if": {
+          "var": {
+            "name": "step",
+            "op": "ge",
+            "value": 1
+          }
+        },
+        "dialogue": "carnet_1"
+      }
+    ]
+  },
+  "dialogues": {
+    "mere_invitation": [
+      [
+        "MAMAN : Le PROF. SEKO est passé.",
+        "Il aimerait te voir."
+      ],
+      [
+        "Rien ne presse : vas-y quand",
+        "tu veux, au laboratoire."
+      ]
+    ],
+    "seko_briefing": [
+      [
+        "Un ouvrage près de ROSYÈRES",
+        "détourne le chemin."
+      ],
+      [
+        "Je te demande un relevé.",
+        "Niveau repère : {STR_VAR_1}."
+      ],
+      [
+        "Tu peux refuser. Veux-tu",
+        "accepter la mission ?"
+      ]
+    ],
+    "seko_acceptation": [
+      [
+        "Merci ! Niveau repère",
+        "retenu : {STR_VAR_1}."
+      ],
+      [
+        "Le passage à l'est de",
+        "ROSYÈRES est rouvert."
+      ]
+    ],
+    "seko_equipe_vide": [
+      [
+        "Ton équipe n'a aucun POKéMON",
+        "capable de te suivre..."
+      ],
+      [
+        "Reviens quand elle sera prête."
+      ]
+    ],
+    "seko_refus": [
+      [
+        "Très bien. Reviens me voir",
+        "si tu changes d'avis."
+      ]
+    ],
+    "rapport": [
+      [
+        "Ce relevé est précieux,",
+        "{PLAYER}. Merci !"
+      ],
+      [
+        "Je l'ajoute à ton carnet.",
+        "Ce sigle m'intrigue..."
+      ]
+    ],
+    "habitante": [
+      [
+        "Avant, on passait tout droit.",
+        "Maintenant, on fait le tour !"
+      ],
+      [
+        "Les repères près de l'eau",
+        "en disent plus que moi."
+      ]
+    ],
+    "technicien": {
+      "variants": [
+        {
+          "if": {
+            "flag": "drained"
+          },
+          "pages": [
+            [
+              "Le drainage tient bon.",
+              "La trappe de l'annexe est libre."
+            ]
+          ]
+        },
+        {
+          "if": {
+            "var": {
+              "name": "step",
+              "op": "ge",
+              "value": 2
+            }
+          },
+          "pages": [
+            [
+              "Les commandes sont dans la",
+              "salle est, sous la passerelle."
+            ]
+          ]
+        }
+      ],
+      "default": [
+        [
+          "Le passage est noyé depuis",
+          "que l'ouvrage s'est déréglé."
+        ],
+        [
+          "Les trois repères expliquent",
+          "le rôle de chaque vanne."
+        ]
+      ]
+    },
+    "assistante": [
+      [
+        "Je suis l'assistante de Seko.",
+        "Voici ton carnet de terrain."
+      ]
+    ],
+    "panneau": {
+      "variants": [
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "FLAG_SYS_GAME_CLEAR"
+              },
+              {
+                "flag": "accepted"
+              }
+            ]
+          },
+          "pages": [
+            [
+              "PASSAGE DU DRAINAGE",
+              "Ouest : ROSYÈRES"
+            ]
+          ]
+        }
+      ],
+      "default": [
+        [
+          "PASSAGE DU DRAINAGE",
+          "Fermé pour travaux."
+        ]
+      ]
+    },
+    "repere_a": [
+      [
+        "Repère A, triangle :",
+        "l'arrivée doit être fermée."
+      ]
+    ],
+    "repere_b": [
+      [
+        "Repère B, cercle :",
+        "la dérivation reste ouverte."
+      ]
+    ],
+    "repere_c": [
+      [
+        "Repère C, carré :",
+        "la décharge doit s'écouler."
+      ]
+    ],
+    "obs_complete": [
+      [
+        "Les trois repères sont notés",
+        "dans le carnet."
+      ]
+    ],
+    "vanne_a": {
+      "variants": [
+        {
+          "if": {
+            "flag": "vanne_a"
+          },
+          "pages": [
+            [
+              "Vanne A (triangle) : ouverte."
+            ]
+          ]
+        }
+      ],
+      "default": [
+        [
+          "Vanne A (triangle) : fermée."
+        ]
+      ]
+    },
+    "vanne_b": {
+      "variants": [
+        {
+          "if": {
+            "flag": "vanne_b"
+          },
+          "pages": [
+            [
+              "Vanne B (cercle) : ouverte."
+            ]
+          ]
+        }
+      ],
+      "default": [
+        [
+          "Vanne B (cercle) : fermée."
+        ]
+      ]
+    },
+    "vanne_c": {
+      "variants": [
+        {
+          "if": {
+            "flag": "vanne_c"
+          },
+          "pages": [
+            [
+              "Vanne C (carré) : ouverte."
+            ]
+          ]
+        }
+      ],
+      "default": [
+        [
+          "Vanne C (carré) : fermée."
+        ]
+      ]
+    },
+    "vanne_verrou": [
+      [
+        "Le verrou tient le passage",
+        "bas ouvert. Rien à régler."
+      ]
+    ],
+    "drainage": [
+      [
+        "L'eau s'écoule... Un verrou",
+        "bloque le passage ouvert."
+      ]
+    ],
+    "appareil": [
+      [
+        "Un appareil récent, posé sur",
+        "la pierre ancienne."
+      ],
+      [
+        "Un sigle : un trait et un",
+        "demi-cercle, comme un horizon."
+      ],
+      [
+        "Relevé noté dans le carnet."
+      ]
+    ],
+    "appareil_deja": [
+      [
+        "Le relevé est déjà noté."
+      ]
+    ],
+    "carnet_0": [
+      [
+        "CARNET : aucune mission",
+        "en cours."
+      ]
+    ],
+    "carnet_1": [
+      [
+        "CARNET : lire les trois",
+        "repères de l'ouvrage."
+      ]
+    ],
+    "carnet_2": [
+      [
+        "CARNET : les repères sont",
+        "notés. Régler les vannes."
+      ]
+    ],
+    "carnet_3": [
+      [
+        "CARNET : passage dégagé.",
+        "L'appareil reste à examiner."
+      ]
+    ],
+    "carnet_4": [
+      [
+        "CARNET : rapporter le relevé",
+        "au PROF. SEKO."
+      ]
+    ],
+    "carnet_5": [
+      [
+        "CARNET : relevé remis.",
+        "Annotation : Relevé du passage."
+      ]
+    ],
+    "t1_intro": [
+      [
+        "Une balade, puis un combat :",
+        "voilà ma journée idéale !"
+      ]
+    ],
+    "t1_defaite": [
+      [
+        "Belle promenade, en tout cas."
+      ]
+    ],
+    "t1_apres": [
+      [
+        "ROSYÈRES est à l'ouest.",
+        "Bonne route !"
+      ]
+    ],
+    "t2_intro": [
+      [
+        "Personne ne touche aux",
+        "commandes sans mon accord !"
+      ]
+    ],
+    "t2_defaite": [
+      [
+        "Bon, tu sais t'y prendre.",
+        "Inspecte, mais prudemment."
+      ]
+    ],
+    "t2_apres": [
+      [
+        "Les commandes sont en bas,",
+        "à l'est. Prudence."
+      ]
+    ],
+    "t3_intro": [
+      [
+        "Mon coin est discret, mais",
+        "tu l'as trouvé. En garde !"
+      ]
+    ],
+    "t3_defaite": [
+      [
+        "Tu iras plus loin que moi."
+      ]
+    ],
+    "t3_apres": [
+      [
+        "La berge mène à la digue.",
+        "On voit tout le bassin."
+      ]
+    ]
+  }
+}
