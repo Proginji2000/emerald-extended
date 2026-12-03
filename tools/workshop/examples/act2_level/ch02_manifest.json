@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "registry": {
+    "flags": [
+      1000000
+    ],
+    "vars": [
+      1100000
+    ],
+    "trainers": [
+      1200000
+    ],
+    "texts": [
+      1300000
+    ]
+  },
+  "maps": [
+    {
+      "id": "MAP_EE_ACT2_CH02",
+      "group": 1000,
+      "num": 0
+    },
+    {
+      "id": "MAP_GRANITE_CAVE_1F",
+      "group": 1000,
+      "num": 1
+    }
+  ],
+  "acts": {
+    "I": {
+      "start": "MAP_GRANITE_CAVE_1F",
+      "safe": [
+        "MAP_GRANITE_CAVE_1F"
+      ],
+      "goals": [
+        "MAP_EE_ACT2_CH02"
+      ],
+      "connections": [
+        {
+          "from": "MAP_GRANITE_CAVE_1F",
+          "to": "MAP_EE_ACT2_CH02"
+        },
+        {
+          "from": "MAP_EE_ACT2_CH02",
+          "to": "MAP_GRANITE_CAVE_1F"
+        }
+      ]
+    },
+    "II": {
+      "start": "MAP_GRANITE_CAVE_1F",
+      "safe": [
+        "MAP_GRANITE_CAVE_1F"
+      ],
+      "goals": [
+        "MAP_EE_ACT2_CH02"
+      ],
+      "connections": [
+        {
+          "from": "MAP_GRANITE_CAVE_1F",
+          "to": "MAP_EE_ACT2_CH02"
+        },
+        {
+          "from": "MAP_EE_ACT2_CH02",
+          "to": "MAP_GRANITE_CAVE_1F"
+        }
+      ]
+    },
+    "III": {
+      "start": "MAP_GRANITE_CAVE_1F",
+      "safe": [
+        "MAP_GRANITE_CAVE_1F"
+      ],
+      "goals": [
+        "MAP_EE_ACT2_CH02"
+      ],
+      "connections": [
+        {
+          "from": "MAP_GRANITE_CAVE_1F",
+          "to": "MAP_EE_ACT2_CH02"
+        },
+        {
+          "from": "MAP_EE_ACT2_CH02",
+          "to": "MAP_GRANITE_CAVE_1F"
+        }
+      ]
+    }
+  },
+  "description": "Graphe synthétique extrait de la maquette : les trois actes ouverts sont imposés par ee-pack/1 et ne représentent pas le contrat Acte II."
+}

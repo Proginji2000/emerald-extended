@@ -1,0 +1,1469 @@
+{
+  "schema": "act2-world/1",
+  "status": "proposition_non_certifiee",
+  "vanilla_contract": {
+    "act_I": "G0(v) inchangé : référence opaque exhaustive, non extraite",
+    "act_II": "G0(v_postgame) conservé",
+    "abstract_edges": "trajets composites illustratifs, pas inventaire ni preuve des gardes G0"
+  },
+  "start": "bourg",
+  "nodes": [
+    {
+      "key": "bourg",
+      "name": "Bourg-en-Vol",
+      "kind": "vanilla",
+      "virtual_location_id": null,
+      "states": {
+        "I": "vanilla",
+        "II": "vanilla"
+      },
+      "phase": null,
+      "fly_destination": true,
+      "safe": true
+    },
+    {
+      "key": "rosyeres",
+      "name": "Rosyères",
+      "kind": "vanilla",
+      "virtual_location_id": null,
+      "states": {
+        "I": "vanilla",
+        "II": "vanilla"
+      },
+      "phase": null,
+      "fly_destination": false,
+      "safe": false
+    },
+    {
+      "key": "clementi",
+      "name": "Clémenti-Ville",
+      "kind": "vanilla",
+      "virtual_location_id": null,
+      "states": {
+        "I": "vanilla",
+        "II": "vanilla"
+      },
+      "phase": null,
+      "fly_destination": true,
+      "safe": true
+    },
+    {
+      "key": "myokara",
+      "name": "Myokara",
+      "kind": "vanilla",
+      "virtual_location_id": null,
+      "states": {
+        "I": "vanilla",
+        "II": "vanilla"
+      },
+      "phase": null,
+      "fly_destination": true,
+      "safe": true
+    },
+    {
+      "key": "merouville",
+      "name": "Mérouville",
+      "kind": "vanilla",
+      "virtual_location_id": null,
+      "states": {
+        "I": "vanilla",
+        "II": "vanilla"
+      },
+      "phase": null,
+      "fly_destination": true,
+      "safe": true
+    },
+    {
+      "key": "vermilava",
+      "name": "Vermilava",
+      "kind": "vanilla",
+      "virtual_location_id": null,
+      "states": {
+        "I": "vanilla",
+        "II": "vanilla"
+      },
+      "phase": null,
+      "fly_destination": true,
+      "safe": true
+    },
+    {
+      "key": "lavandia",
+      "name": "Lavandia",
+      "kind": "vanilla",
+      "virtual_location_id": null,
+      "states": {
+        "I": "vanilla",
+        "II": "vanilla"
+      },
+      "phase": null,
+      "fly_destination": true,
+      "safe": true
+    },
+    {
+      "key": "cimetronelle",
+      "name": "Cimetronelle",
+      "kind": "vanilla",
+      "virtual_location_id": null,
+      "states": {
+        "I": "vanilla",
+        "II": "vanilla"
+      },
+      "phase": null,
+      "fly_destination": true,
+      "safe": true
+    },
+    {
+      "key": "nenucrique",
+      "name": "Nénucrique",
+      "kind": "vanilla",
+      "virtual_location_id": null,
+      "states": {
+        "I": "vanilla",
+        "II": "vanilla"
+      },
+      "phase": null,
+      "fly_destination": true,
+      "safe": true
+    },
+    {
+      "key": "algatia",
+      "name": "Algatia",
+      "kind": "vanilla",
+      "virtual_location_id": null,
+      "states": {
+        "I": "vanilla",
+        "II": "vanilla"
+      },
+      "phase": null,
+      "fly_destination": true,
+      "safe": true
+    },
+    {
+      "key": "meteore",
+      "name": "Site Météore",
+      "kind": "vanilla",
+      "virtual_location_id": null,
+      "states": {
+        "I": "vanilla",
+        "II": "vanilla"
+      },
+      "phase": null,
+      "fly_destination": false,
+      "safe": false
+    },
+    {
+      "key": "pilier",
+      "name": "Pilier Céleste",
+      "kind": "vanilla",
+      "virtual_location_id": null,
+      "states": {
+        "I": "vanilla",
+        "II": "vanilla"
+      },
+      "phase": null,
+      "fly_destination": false,
+      "safe": false
+    },
+    {
+      "key": "aurore",
+      "name": "Île Aurore",
+      "kind": "vanilla",
+      "virtual_location_id": null,
+      "states": {
+        "I": "vanilla",
+        "II": "vanilla"
+      },
+      "phase": null,
+      "fly_destination": false,
+      "safe": false
+    },
+    {
+      "key": "atalanopolis",
+      "name": "Atalanopolis",
+      "kind": "vanilla",
+      "virtual_location_id": null,
+      "states": {
+        "I": "vanilla",
+        "II": "vanilla"
+      },
+      "phase": null,
+      "fly_destination": true,
+      "safe": true
+    },
+    {
+      "key": "eternara",
+      "name": "Éternara",
+      "kind": "vanilla",
+      "virtual_location_id": null,
+      "states": {
+        "I": "vanilla",
+        "II": "vanilla"
+      },
+      "phase": null,
+      "fly_destination": true,
+      "safe": true
+    },
+    {
+      "key": "passage",
+      "name": "Route du Passage",
+      "kind": "extended",
+      "virtual_location_id": "location:0x0100",
+      "states": {
+        "I": "absent",
+        "II": "extended"
+      },
+      "phase": 0,
+      "fly_destination": false,
+      "safe": false
+    },
+    {
+      "key": "ouvrage",
+      "name": "Ouvrage hydraulique",
+      "kind": "extended",
+      "virtual_location_id": "location:0x0101",
+      "states": {
+        "I": "absent",
+        "II": "extended"
+      },
+      "phase": 0,
+      "fly_destination": false,
+      "safe": false
+    },
+    {
+      "key": "annexe",
+      "name": "Annexe de l’ouvrage",
+      "kind": "extended",
+      "virtual_location_id": "location:0x0102",
+      "states": {
+        "I": "absent",
+        "II": "extended"
+      },
+      "phase": 0,
+      "fly_destination": false,
+      "safe": false
+    },
+    {
+      "key": "anse",
+      "name": "Anse des Balises",
+      "kind": "extended",
+      "virtual_location_id": "location:0x0200",
+      "states": {
+        "I": "absent",
+        "II": "extended"
+      },
+      "phase": 2,
+      "fly_destination": false,
+      "safe": false
+    },
+    {
+      "key": "mine",
+      "name": "Mine du Sillage",
+      "kind": "extended",
+      "virtual_location_id": "location:0x0201",
+      "states": {
+        "I": "absent",
+        "II": "extended"
+      },
+      "phase": 3,
+      "fly_destination": false,
+      "safe": false
+    },
+    {
+      "key": "col",
+      "name": "Col des Cendres",
+      "kind": "extended",
+      "virtual_location_id": "location:0x0202",
+      "states": {
+        "I": "absent",
+        "II": "extended"
+      },
+      "phase": 4,
+      "fly_destination": false,
+      "safe": false
+    },
+    {
+      "key": "relais",
+      "name": "Relais des Courants",
+      "kind": "extended",
+      "virtual_location_id": "location:0x0203",
+      "states": {
+        "I": "absent",
+        "II": "extended"
+      },
+      "phase": 5,
+      "fly_destination": false,
+      "safe": false
+    },
+    {
+      "key": "sentier",
+      "name": "Sentier des Brumes",
+      "kind": "extended",
+      "virtual_location_id": "location:0x0204",
+      "states": {
+        "I": "absent",
+        "II": "extended"
+      },
+      "phase": 6,
+      "fly_destination": false,
+      "safe": false
+    },
+    {
+      "key": "observatoire",
+      "name": "Observatoire des Chenaux",
+      "kind": "extended",
+      "virtual_location_id": "location:0x0205",
+      "states": {
+        "I": "absent",
+        "II": "extended"
+      },
+      "phase": 7,
+      "fly_destination": false,
+      "safe": false
+    },
+    {
+      "key": "sanctuaire",
+      "name": "Sanctuaire des Marées",
+      "kind": "extended",
+      "virtual_location_id": "location:0x0206",
+      "states": {
+        "I": "absent",
+        "II": "extended"
+      },
+      "phase": 8,
+      "fly_destination": false,
+      "safe": false
+    },
+    {
+      "key": "defi",
+      "name": "Ligue de maîtrise — défi",
+      "kind": "extended",
+      "virtual_location_id": "location:0x0207",
+      "states": {
+        "I": "absent",
+        "II": "extended"
+      },
+      "phase": 9,
+      "fly_destination": false,
+      "safe": false
+    },
+    {
+      "key": "mission_clementi",
+      "name": "Mission de Clémenti",
+      "kind": "extended",
+      "virtual_location_id": "location:0x0208",
+      "states": {
+        "I": "absent",
+        "II": "extended"
+      },
+      "phase": 1,
+      "fly_destination": false,
+      "safe": false
+    },
+    {
+      "key": "mission_aurore",
+      "name": "Enquête Aurore",
+      "kind": "extended",
+      "virtual_location_id": "location:0x0209",
+      "states": {
+        "I": "absent",
+        "II": "extended"
+      },
+      "phase": "interlude",
+      "fly_destination": false,
+      "safe": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "e001",
+      "source": "bourg",
+      "destination": "rosyeres",
+      "mode": "terre",
+      "requires": [],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e002",
+      "source": "rosyeres",
+      "destination": "bourg",
+      "mode": "terre",
+      "requires": [],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e003",
+      "source": "rosyeres",
+      "destination": "clementi",
+      "mode": "terre",
+      "requires": [],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e004",
+      "source": "clementi",
+      "destination": "rosyeres",
+      "mode": "terre",
+      "requires": [],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e005",
+      "source": "clementi",
+      "destination": "merouville",
+      "mode": "terre",
+      "requires": [],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e006",
+      "source": "merouville",
+      "destination": "clementi",
+      "mode": "terre",
+      "requires": [],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e007",
+      "source": "clementi",
+      "destination": "myokara",
+      "mode": "mer",
+      "requires": [
+        "vanilla_acces_myokara"
+      ],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e008",
+      "source": "myokara",
+      "destination": "clementi",
+      "mode": "mer",
+      "requires": [
+        "vanilla_acces_myokara"
+      ],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e009",
+      "source": "merouville",
+      "destination": "vermilava",
+      "mode": "terre",
+      "requires": [
+        "vanilla_acces_vermilava"
+      ],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e010",
+      "source": "vermilava",
+      "destination": "merouville",
+      "mode": "terre",
+      "requires": [
+        "vanilla_acces_vermilava"
+      ],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e011",
+      "source": "merouville",
+      "destination": "lavandia",
+      "mode": "terre",
+      "requires": [
+        "vanilla_acces_lavandia"
+      ],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e012",
+      "source": "lavandia",
+      "destination": "merouville",
+      "mode": "terre",
+      "requires": [
+        "vanilla_acces_lavandia"
+      ],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e013",
+      "source": "lavandia",
+      "destination": "cimetronelle",
+      "mode": "terre",
+      "requires": [
+        "vanilla_acces_cimetronelle"
+      ],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e014",
+      "source": "cimetronelle",
+      "destination": "lavandia",
+      "mode": "terre",
+      "requires": [
+        "vanilla_acces_cimetronelle"
+      ],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e015",
+      "source": "cimetronelle",
+      "destination": "nenucrique",
+      "mode": "terre",
+      "requires": [
+        "vanilla_acces_nenucrique"
+      ],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e016",
+      "source": "nenucrique",
+      "destination": "cimetronelle",
+      "mode": "terre",
+      "requires": [
+        "vanilla_acces_nenucrique"
+      ],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e017",
+      "source": "nenucrique",
+      "destination": "algatia",
+      "mode": "mer",
+      "requires": [
+        "cs_surf",
+        "vanilla_acces_algatia"
+      ],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e018",
+      "source": "algatia",
+      "destination": "nenucrique",
+      "mode": "mer",
+      "requires": [
+        "cs_surf",
+        "vanilla_acces_algatia"
+      ],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e019",
+      "source": "algatia",
+      "destination": "atalanopolis",
+      "mode": "mer",
+      "requires": [
+        "vanilla_acces_atalanopolis"
+      ],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e020",
+      "source": "atalanopolis",
+      "destination": "algatia",
+      "mode": "mer",
+      "requires": [
+        "vanilla_acces_atalanopolis"
+      ],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e021",
+      "source": "atalanopolis",
+      "destination": "eternara",
+      "mode": "mer",
+      "requires": [
+        "vanilla_acces_eternara"
+      ],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e022",
+      "source": "eternara",
+      "destination": "atalanopolis",
+      "mode": "mer",
+      "requires": [
+        "vanilla_acces_eternara"
+      ],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e023",
+      "source": "vermilava",
+      "destination": "meteore",
+      "mode": "terre",
+      "requires": [
+        "vanilla_acces_meteore"
+      ],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e024",
+      "source": "meteore",
+      "destination": "vermilava",
+      "mode": "terre",
+      "requires": [
+        "vanilla_acces_meteore"
+      ],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e025",
+      "source": "atalanopolis",
+      "destination": "pilier",
+      "mode": "mer",
+      "requires": [
+        "vanilla_acces_pilier"
+      ],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e026",
+      "source": "pilier",
+      "destination": "atalanopolis",
+      "mode": "mer",
+      "requires": [
+        "vanilla_acces_pilier"
+      ],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e027",
+      "source": "nenucrique",
+      "destination": "aurore",
+      "mode": "script",
+      "requires": [
+        "vanilla_acces_aurore"
+      ],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e028",
+      "source": "aurore",
+      "destination": "nenucrique",
+      "mode": "script",
+      "requires": [
+        "vanilla_acces_aurore"
+      ],
+      "acts": [
+        "I",
+        "II"
+      ],
+      "origin": "vanilla_abstract",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "bourg",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e029",
+      "source": "rosyeres",
+      "destination": "passage",
+      "mode": "script",
+      "requires": [
+        "mission_accepted"
+      ],
+      "acts": [
+        "II"
+      ],
+      "origin": "extended",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "rosyeres",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e030",
+      "source": "passage",
+      "destination": "rosyeres",
+      "mode": "script",
+      "requires": [],
+      "acts": [
+        "II"
+      ],
+      "origin": "extended",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "passage",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e031",
+      "source": "passage",
+      "destination": "ouvrage",
+      "mode": "terre",
+      "requires": [],
+      "acts": [
+        "II"
+      ],
+      "origin": "extended",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "passage",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e032",
+      "source": "ouvrage",
+      "destination": "passage",
+      "mode": "terre",
+      "requires": [],
+      "acts": [
+        "II"
+      ],
+      "origin": "extended",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "ouvrage",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e033",
+      "source": "ouvrage",
+      "destination": "annexe",
+      "mode": "script",
+      "requires": [
+        "pilot_surveyed"
+      ],
+      "acts": [
+        "II"
+      ],
+      "origin": "extended",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "ouvrage",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e034",
+      "source": "annexe",
+      "destination": "ouvrage",
+      "mode": "terre",
+      "requires": [],
+      "acts": [
+        "II"
+      ],
+      "origin": "extended",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "annexe",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e035",
+      "source": "annexe",
+      "destination": "passage",
+      "mode": "script",
+      "requires": [],
+      "acts": [
+        "II"
+      ],
+      "origin": "extended",
+      "one_way": true,
+      "shortcut": true,
+      "return_anchor": "annexe",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e036",
+      "source": "myokara",
+      "destination": "anse",
+      "mode": "mer",
+      "requires": [
+        "badge_1",
+        "cs_surf"
+      ],
+      "acts": [
+        "II"
+      ],
+      "origin": "extended",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "myokara",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e037",
+      "source": "anse",
+      "destination": "myokara",
+      "mode": "script",
+      "requires": [],
+      "acts": [
+        "II"
+      ],
+      "origin": "extended",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "anse",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e038",
+      "source": "merouville",
+      "destination": "mine",
+      "mode": "terre",
+      "requires": [
+        "badge_2"
+      ],
+      "acts": [
+        "II"
+      ],
+      "origin": "extended",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "merouville",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e039",
+      "source": "mine",
+      "destination": "merouville",
+      "mode": "script",
+      "requires": [],
+      "acts": [
+        "II"
+      ],
+      "origin": "extended",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "mine",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e040",
+      "source": "vermilava",
+      "destination": "col",
+      "mode": "terre",
+      "requires": [
+        "badge_3"
+      ],
+      "acts": [
+        "II"
+      ],
+      "origin": "extended",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "vermilava",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e041",
+      "source": "col",
+      "destination": "vermilava",
+      "mode": "script",
+      "requires": [],
+      "acts": [
+        "II"
+      ],
+      "origin": "extended",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "col",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e042",
+      "source": "lavandia",
+      "destination": "relais",
+      "mode": "terre",
+      "requires": [
+        "badge_3"
+      ],
+      "acts": [
+        "II"
+      ],
+      "origin": "extended",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "lavandia",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e043",
+      "source": "relais",
+      "destination": "lavandia",
+      "mode": "script",
+      "requires": [],
+      "acts": [
+        "II"
+      ],
+      "origin": "extended",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "relais",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e044",
+      "source": "cimetronelle",
+      "destination": "sentier",
+      "mode": "terre",
+      "requires": [
+        "badge_4",
+        "badge_5"
+      ],
+      "acts": [
+        "II"
+      ],
+      "origin": "extended",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "cimetronelle",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e045",
+      "source": "sentier",
+      "destination": "cimetronelle",
+      "mode": "script",
+      "requires": [],
+      "acts": [
+        "II"
+      ],
+      "origin": "extended",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "sentier",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e046",
+      "source": "algatia",
+      "destination": "observatoire",
+      "mode": "terre",
+      "requires": [
+        "badge_6"
+      ],
+      "acts": [
+        "II"
+      ],
+      "origin": "extended",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "algatia",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e047",
+      "source": "observatoire",
+      "destination": "algatia",
+      "mode": "script",
+      "requires": [],
+      "acts": [
+        "II"
+      ],
+      "origin": "extended",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "observatoire",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e048",
+      "source": "atalanopolis",
+      "destination": "sanctuaire",
+      "mode": "mer",
+      "requires": [
+        "aurore_resolved",
+        "cs_surf"
+      ],
+      "acts": [
+        "II"
+      ],
+      "origin": "extended",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "atalanopolis",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e049",
+      "source": "sanctuaire",
+      "destination": "atalanopolis",
+      "mode": "script",
+      "requires": [],
+      "acts": [
+        "II"
+      ],
+      "origin": "extended",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "sanctuaire",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e050",
+      "source": "eternara",
+      "destination": "defi",
+      "mode": "script",
+      "requires": [
+        "badge_1",
+        "badge_2",
+        "badge_3",
+        "badge_4",
+        "badge_5",
+        "badge_6",
+        "badge_7",
+        "badge_8"
+      ],
+      "acts": [
+        "II"
+      ],
+      "origin": "extended",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "eternara",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e051",
+      "source": "defi",
+      "destination": "eternara",
+      "mode": "script",
+      "requires": [],
+      "acts": [
+        "II"
+      ],
+      "origin": "extended",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "defi",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e052",
+      "source": "clementi",
+      "destination": "mission_clementi",
+      "mode": "script",
+      "requires": [
+        "pilot_reported"
+      ],
+      "acts": [
+        "II"
+      ],
+      "origin": "extended",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "clementi",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e053",
+      "source": "mission_clementi",
+      "destination": "clementi",
+      "mode": "script",
+      "requires": [],
+      "acts": [
+        "II"
+      ],
+      "origin": "extended",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "mission_clementi",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e054",
+      "source": "aurore",
+      "destination": "mission_aurore",
+      "mode": "script",
+      "requires": [
+        "badge_7",
+        "interlude_sites_visites"
+      ],
+      "acts": [
+        "II"
+      ],
+      "origin": "extended",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "aurore",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    },
+    {
+      "id": "e055",
+      "source": "mission_aurore",
+      "destination": "aurore",
+      "mode": "script",
+      "requires": [],
+      "acts": [
+        "II"
+      ],
+      "origin": "extended",
+      "one_way": false,
+      "shortcut": false,
+      "return_anchor": "mission_aurore",
+      "fallback_anchor": "bourg",
+      "discovery_event": null
+    }
+  ],
+  "milestones": [
+    {
+      "phase": 1,
+      "place": "mission_clementi",
+      "requires": [
+        "pilot_reported"
+      ],
+      "produces": "badge_1"
+    },
+    {
+      "phase": 2,
+      "place": "anse",
+      "requires": [
+        "badge_1"
+      ],
+      "produces": "badge_2"
+    },
+    {
+      "phase": 3,
+      "place": "mine",
+      "requires": [
+        "badge_2"
+      ],
+      "produces": "badge_3"
+    },
+    {
+      "phase": 4,
+      "place": "col",
+      "requires": [
+        "badge_3"
+      ],
+      "produces": "badge_4"
+    },
+    {
+      "phase": 5,
+      "place": "relais",
+      "requires": [
+        "badge_3"
+      ],
+      "produces": "badge_5"
+    },
+    {
+      "phase": 6,
+      "place": "sentier",
+      "requires": [
+        "badge_4",
+        "badge_5"
+      ],
+      "produces": "badge_6"
+    },
+    {
+      "phase": 7,
+      "place": "observatoire",
+      "requires": [
+        "badge_6"
+      ],
+      "produces": "badge_7"
+    },
+    {
+      "phase": "interlude",
+      "place": "mission_aurore",
+      "requires": [
+        "badge_7",
+        "interlude_sites_visites"
+      ],
+      "produces": "aurore_resolved",
+      "note": "Preuve alternative si rencontre indisponible ; compatibilité billet à qualifier."
+    },
+    {
+      "phase": 8,
+      "place": "sanctuaire",
+      "requires": [
+        "aurore_resolved"
+      ],
+      "produces": "badge_8"
+    },
+    {
+      "phase": "finale",
+      "place": "defi",
+      "requires": [
+        "badge_1",
+        "badge_2",
+        "badge_3",
+        "badge_4",
+        "badge_5",
+        "badge_6",
+        "badge_7",
+        "badge_8"
+      ],
+      "produces": "act2_resolved"
+    }
+  ],
+  "flight_rule": {
+    "requires": [
+      "cs_vol",
+      "destination_visited",
+      "destination_currently_authorized"
+    ],
+    "landing": "secteur public uniquement",
+    "mission_zones_are_destinations": false
+  },
+  "safe_return_contract": "Depuis chaque zone Extended, retour gratuit sans objet vers son entrée ; défaite et Téléport vers ancre de soins validée. Les trajets vanilla composites et ancres restent à qualifier."
+}

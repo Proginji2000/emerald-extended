@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "registry": {
+    "flags": [
+      1000000
+    ],
+    "vars": [
+      1100000
+    ],
+    "trainers": [
+      1200000
+    ],
+    "texts": [
+      1300000
+    ]
+  },
+  "maps": [
+    {
+      "id": "MAP_EE_ACT2_CH01",
+      "group": 1000,
+      "num": 0
+    },
+    {
+      "id": "MAP_ROUTE102",
+      "group": 1000,
+      "num": 1
+    }
+  ],
+  "acts": {
+    "I": {
+      "start": "MAP_ROUTE102",
+      "safe": [
+        "MAP_ROUTE102"
+      ],
+      "goals": [
+        "MAP_EE_ACT2_CH01"
+      ],
+      "connections": [
+        {
+          "from": "MAP_ROUTE102",
+          "to": "MAP_EE_ACT2_CH01"
+        },
+        {
+          "from": "MAP_EE_ACT2_CH01",
+          "to": "MAP_ROUTE102"
+        }
+      ]
+    },
+    "II": {
+      "start": "MAP_ROUTE102",
+      "safe": [
+        "MAP_ROUTE102"
+      ],
+      "goals": [
+        "MAP_EE_ACT2_CH01"
+      ],
+      "connections": [
+        {
+          "from": "MAP_ROUTE102",
+          "to": "MAP_EE_ACT2_CH01"
+        },
+        {
+          "from": "MAP_EE_ACT2_CH01",
+          "to": "MAP_ROUTE102"
+        }
+      ]
+    },
+    "III": {
+      "start": "MAP_ROUTE102",
+      "safe": [
+        "MAP_ROUTE102"
+      ],
+      "goals": [
+        "MAP_EE_ACT2_CH01"
+      ],
+      "connections": [
+        {
+          "from": "MAP_ROUTE102",
+          "to": "MAP_EE_ACT2_CH01"
+        },
+        {
+          "from": "MAP_EE_ACT2_CH01",
+          "to": "MAP_ROUTE102"
+        }
+      ]
+    }
+  },
+  "description": "Graphe synthétique extrait de la maquette : les trois actes ouverts sont imposés par ee-pack/1 et ne représentent pas le contrat Acte II."
+}
