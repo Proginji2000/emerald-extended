@@ -196,30 +196,6 @@
           "collision": 1,
           "elevation": 1
         },
-        "E": {
-          "name": "haie du verrou (arbre)",
-          "metatile": 468,
-          "collision": 1,
-          "elevation": 0
-        },
-        "F": {
-          "name": "haie du verrou (arbre)",
-          "metatile": 469,
-          "collision": 1,
-          "elevation": 0
-        },
-        "G": {
-          "name": "haie du verrou (arbre)",
-          "metatile": 476,
-          "collision": 1,
-          "elevation": 0
-        },
-        "H": {
-          "name": "haie du verrou (arbre)",
-          "metatile": 477,
-          "collision": 1,
-          "elevation": 0
-        },
         "o": {
           "name": "entrée de l'ouvrage (grotte, warp)",
           "metatile": 167,
@@ -236,10 +212,10 @@
         "CDCDCD....::::::::::........CD",
         "ABABAB..<rrrrrrrrrrrr>..ABABAB",
         "CDCDCD..[RRRRRKRRRRRR]..CDCDCD",
-        "EF......{bbbbbobbbbbb}..ABABAB",
-        "GH......................CDCDCD",
-        "EF..........................AB",
-        "GH..........................CD",
+        "........{bbbbbobbbbbb}..ABABAB",
+        "........................CDCDCD",
+        "............................AB",
+        "............................CD",
         "AB..S.....ABAB..........,...AB",
         "CD........CDCD..............CD",
         "AB..,.....ABAB........ABAB..AB",
@@ -248,70 +224,6 @@
         "CD........,.................CD",
         "ABABABABABABABABABABABABABABAB",
         "CDCDCDCDCDCDCDCDCDCDCDCDCDCDCD"
-      ],
-      "attach": [
-        {
-          "map": "MAP_OLDALE_TOWN",
-          "direction": "left",
-          "offset": 0,
-          "gated": true
-        }
-      ],
-      "tile_rules": [
-        {
-          "if": {
-            "all": [
-              {
-                "flag": "FLAG_SYS_GAME_CLEAR"
-              },
-              {
-                "flag": "accepted"
-              }
-            ]
-          },
-          "set": [
-            [
-              0,
-              8,
-              "."
-            ],
-            [
-              1,
-              8,
-              "."
-            ],
-            [
-              0,
-              9,
-              "."
-            ],
-            [
-              1,
-              9,
-              "."
-            ],
-            [
-              0,
-              10,
-              "."
-            ],
-            [
-              1,
-              10,
-              "."
-            ],
-            [
-              0,
-              11,
-              "."
-            ],
-            [
-              1,
-              11,
-              "."
-            ]
-          ]
-        }
       ],
       "access": {
         "open_if": {
@@ -327,7 +239,8 @@
         "inside": [
           14,
           9
-        ]
+        ],
+        "via": "warp"
       },
       "npcs": [
         {
@@ -449,7 +362,68 @@
           }
         }
       ],
-      "coord_events": []
+      "coord_events": [
+        {
+          "id": "vers_rosyeres_8",
+          "x": 0,
+          "y": 8,
+          "lock": false,
+          "script": [
+            {
+              "warp": {
+                "map": "MAP_OLDALE_TOWN",
+                "x": 19,
+                "y": 8
+              }
+            }
+          ]
+        },
+        {
+          "id": "vers_rosyeres_9",
+          "x": 0,
+          "y": 9,
+          "lock": false,
+          "script": [
+            {
+              "warp": {
+                "map": "MAP_OLDALE_TOWN",
+                "x": 19,
+                "y": 9
+              }
+            }
+          ]
+        },
+        {
+          "id": "vers_rosyeres_10",
+          "x": 0,
+          "y": 10,
+          "lock": false,
+          "script": [
+            {
+              "warp": {
+                "map": "MAP_OLDALE_TOWN",
+                "x": 19,
+                "y": 10
+              }
+            }
+          ]
+        },
+        {
+          "id": "vers_rosyeres_11",
+          "x": 0,
+          "y": 11,
+          "lock": false,
+          "script": [
+            {
+              "warp": {
+                "map": "MAP_OLDALE_TOWN",
+                "x": 19,
+                "y": 11
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "EeOuvrage",
@@ -1132,6 +1106,148 @@
   "adapters": [
     {
       "map": "MAP_OLDALE_TOWN",
+      "coord_events": [
+        {
+          "id": "acces_r_8",
+          "x": 19,
+          "y": 8,
+          "lock": false,
+          "trigger": {
+            "var": "invite",
+            "value": 1
+          },
+          "script": [
+            {
+              "if": {
+                "cond": {
+                  "all": [
+                    {
+                      "flag": "FLAG_SYS_GAME_CLEAR"
+                    },
+                    {
+                      "flag": "accepted"
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "warp": {
+                      "map": "EePassage",
+                      "x": 1,
+                      "y": 8
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "acces_r_9",
+          "x": 19,
+          "y": 9,
+          "lock": false,
+          "trigger": {
+            "var": "invite",
+            "value": 1
+          },
+          "script": [
+            {
+              "if": {
+                "cond": {
+                  "all": [
+                    {
+                      "flag": "FLAG_SYS_GAME_CLEAR"
+                    },
+                    {
+                      "flag": "accepted"
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "warp": {
+                      "map": "EePassage",
+                      "x": 1,
+                      "y": 9
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "acces_r_10",
+          "x": 19,
+          "y": 10,
+          "lock": false,
+          "trigger": {
+            "var": "invite",
+            "value": 1
+          },
+          "script": [
+            {
+              "if": {
+                "cond": {
+                  "all": [
+                    {
+                      "flag": "FLAG_SYS_GAME_CLEAR"
+                    },
+                    {
+                      "flag": "accepted"
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "warp": {
+                      "map": "EePassage",
+                      "x": 1,
+                      "y": 10
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "acces_r_11",
+          "x": 19,
+          "y": 11,
+          "lock": false,
+          "trigger": {
+            "var": "invite",
+            "value": 1
+          },
+          "script": [
+            {
+              "if": {
+                "cond": {
+                  "all": [
+                    {
+                      "flag": "FLAG_SYS_GAME_CLEAR"
+                    },
+                    {
+                      "flag": "accepted"
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "warp": {
+                      "map": "EePassage",
+                      "x": 1,
+                      "y": 11
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "npcs": [
         {
           "id": "odile",

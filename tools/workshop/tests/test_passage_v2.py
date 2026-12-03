@@ -48,44 +48,73 @@ class PassageV2(unittest.TestCase):
         self.assertFalse(any('encounters' in m for m in p['maps']))
 
     # --- verrou pré-Ligue ------------------------------------------------------------
-    def test_gate_closed_has_no_public_entry(self):
-        m = route(load())
-        self.assertEqual(m['attach'], [{'map': 'MAP_OLDALE_TOWN', 'direction': 'left', 'offset': 0, 'gated': True}])
-        self.assertTrue(ee_quest._requires_flag(m['access']['open_if'], 'FLAG_SYS_GAME_CLEAR'))
-        for bits, rows in ee_quest.scenarios(m, None):
-            edge = [y for y in range(m['height']) if m['legend'][rows[y][0]]['collision'] == 0]
-            self.assertEqual(edge, [8, 9, 10, 11] if bits[0] else [])
-
-    def test_gate_open_path_reaches_ouvrage(self):
-        m = route(load())
-        rows = ee_quest.scenarios(m, None)[-1][1]
-        reached, back = ee_quest.reach_z(dict(m, rows=rows), [(0, y) for y in range(8, 12)])
-        self.assertIn((14, 9), reached)
-        self.assertEqual(reached, back)
-
-    def test_negative_ungated_hedge_is_refused(self):
+    def test_no_map_connection_only_guarded_warps(self):
         p = load()
+        self.assertFalse(any(m.get('attach') for m in p['maps']))
         m = route(p)
-        m['rows'] = [('..' + r[2:]) if 8 <= y <= 11 else r for y, r in enumerate(m['rows'])]
-        errs = errors(p)
-        self.assertTrue(any('connexion gardée' in e and 'verrou fermé' in e for e in errs), errs)
+        self.assertEqual(m['access']['via'], 'warp')
+        self.assertTrue(ee_quest._requires_flag(m['access']['open_if'], 'FLAG_SYS_GAME_CLEAR'))
+        oldale = [a for a in p['adapters'] if a['map'] == 'MAP_OLDALE_TOWN'][0]
+        self.assertEqual(sorted((c['x'], c['y']) for c in oldale['coord_events']), [(19, y) for y in range(8, 12)])
+        for c in oldale['coord_events']:
+            # inactive avant la Ligue : invite ne passe à 1 qu'après GAME_CLEAR (invitation de la mère)
+            self.assertEqual(c['trigger'], {'var': 'invite', 'value': 1})
+            paths = list(ee_quest.warp_paths(c['script'], p.get('scripts', {})))
+            self.assertEqual(len(paths), 1)
+            target, conds = paths[0]
+            self.assertEqual(target, 'EePassage')
+            self.assertTrue(any(ee_quest._requires_flag(x, 'FLAG_SYS_GAME_CLEAR') and
+                                ee_quest._requires_flag(x, 'accepted') for x in conds))
+        rep = ee_quest.validate(p)
+        self.assertTrue(any('accès par 4 warp(s)' in o for o in rep.checks), rep.checks)
+
+    def test_route_west_edge_warps_back(self):
+        m = route(load())
+        back = [c for c in m['coord_events'] if c['x'] == 0]
+        self.assertEqual(sorted(c['y'] for c in back), [8, 9, 10, 11])
+        for c in back:
+            self.assertEqual(c['script'], [{'warp': {'map': 'MAP_OLDALE_TOWN', 'x': 19, 'y': c['y']}}])
+        reached, back_ok = ee_quest.reach_z(m, [(1, 9)])
+        self.assertIn((14, 9), reached)
+        self.assertEqual(reached, back_ok)
+
+    def test_negative_unguarded_warp_is_refused(self):
+        p = load()
+        oldale = [a for a in p['adapters'] if a['map'] == 'MAP_OLDALE_TOWN'][0]
+        oldale['coord_events'][0]['script'] = [{'warp': {'map': 'EePassage', 'x': 1, 'y': 8}}]
+        self.assertTrue(any('sans exiger' in e for e in errors(p)), errors(p))
+        p = load()
+        oldale = [a for a in p['adapters'] if a['map'] == 'MAP_OLDALE_TOWN'][0]
+        oldale['coord_events'][0]['script'][0]['if']['cond'] = {'flag': 'accepted'}
+        self.assertTrue(any('sans exiger' in e for e in errors(p)))
+
+    def test_negative_map_connection_is_refused(self):
+        p = load()
+        route(p)['attach'] = [{'map': 'MAP_OLDALE_TOWN', 'direction': 'left', 'offset': 0}]
+        self.assertTrue(any('aucune connexion de carte' in e for e in errors(p)), errors(p))
 
     def test_negative_open_if_without_game_clear(self):
         p = load()
-        m = route(p)
-        cond = {'flag': 'accepted'}
-        m['access']['open_if'] = cond
-        m['tile_rules'][0]['if'] = cond
+        route(p)['access']['open_if'] = {'flag': 'accepted'}
         self.assertTrue(any('FLAG_SYS_GAME_CLEAR' in e for e in errors(p)))
 
-    def test_gate_mirror_outside_vanilla_bounds(self):
-        m = route(load())
-        cells, problem = ee_quest.gate_mirror(m, m['attach'][0], 20, 20, m['tile_rules'][0])
-        self.assertIsNone(problem)
-        self.assertEqual(sorted((x, y) for x, y, _ in cells), [(x, y) for x in (20, 21) for y in range(8, 12)])
-        self.assertTrue(all(x >= 20 for x, _, _ in cells))
-        _, problem = ee_quest.gate_mirror(m, dict(m['attach'][0], direction='right'), 20, 20, m['tile_rules'][0])
-        self.assertIn('non pris en charge', problem)
+    def test_access_coord_scripts_take_no_lock(self):
+        p = load()
+        names = ee_quest.Names(p)
+        ctx = dict(ee_quest.map_ctx(p), rewards=[])
+        out = ee_quest.shared_scripts(p, names, ctx, {}, lambda label, pages, cm: '', {})
+        i = out.index('EeQ_Passage_A0_AccesR8::')
+        body = out[i:out.index('\n\n', i)]
+        self.assertNotIn('lockall', body)
+        self.assertIn('warp MAP_EE_PASSAGE, 1, 8', body)
+        self.assertTrue(body.rstrip().endswith('end'))
+
+    def test_unhook_pack_restores_vanilla_header(self):
+        vanilla = 'O_MapScripts::\n\tmap_script MAP_SCRIPT_ON_TRANSITION, O_OnTransition\n\t.byte 0\n'
+        t, _ = ee_quest.hook_on_transition(vanilla, 'O_MapScripts', 'H1', 'passage')
+        t, _ = ee_quest.hook_on_transition(t, 'O_MapScripts', 'H2', 'passage', kind='ON_LOAD')
+        self.assertEqual(ee_quest.unhook_pack(t, 'passage'), vanilla)
+        self.assertEqual(ee_quest.unhook_pack(t, 'autre'), t)
 
     def test_aube_connection_untouched(self):
         aube = ee_pack.load(ROOT / 'examples' / 'aube' / 'pack.json')

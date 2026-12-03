@@ -386,6 +386,8 @@ def compile_script(names, label, acts, ctx, kind):
     elif kind in ('sign', 'coord'):
         em.put('releaseall')
         em.put('end')
+    elif kind == 'coord_free':
+        em.put('end')
     else:
         em.put('return')
     return '\n'.join(out + em.lines) + '\n'
@@ -892,28 +894,6 @@ def reach_z(m, entries):
     return reached, reached - stuck
 
 
-def gate_mirror(m, att, nw, nh, open_rule):
-    """Cells of the access rule seen through a gated connection, in the neighbour's coordinates.
-
-    The engine copies MAP_OFFSET columns/rows of the new map into the neighbour's grid
-    (src/fieldmap.c Fill*Connection) ; the neighbour's ON_LOAD must open the same cells there.
-    Only the neighbour's right/bottom edge yields coordinates >= 0 that setmetatile can reach.
-    Returns ([(nx, ny, ch)], error or None).
-    """
-    side, off = att['direction'], att['offset']
-    out = []
-    for x, y, ch in open_rule['set']:
-        if side == 'left':           # neighbour on the left: its x = nw + x
-            nx, ny, depth = nw + x, y - off, x
-        elif side == 'up':           # neighbour above
-            nx, ny, depth = x - off, nh + y, y
-        else:
-            return [], 'connexion gardée : côté %s non pris en charge (coordonnées négatives chez le voisin)' % side
-        if depth < MAP_OFFSET:
-            out.append((nx, ny, ch))
-    return out, None
-
-
 def check_map(pack, m, names, tree, rep, consts, all_maps):
     where = 'carte %s' % m.get('name')
     shim = {'map': m}
@@ -1017,39 +997,12 @@ def check_map(pack, m, names, tree, rep, consts, all_maps):
                          (side == 'up' and y == 0) or (side == 'down' and y == h - 1))]
         return out
     access = m.get('access')
-    gated = [a for a in m.get('attach', []) if a.get('gated')]
+    via_warp = bool(access) and access.get('via') == 'warp'
     wents = warp_entries(m, legend)
-    if access and not m.get('attach'):
-        rep.err('%s : access exige une connexion publique (attach)' % where)
-    if gated:
-        open_rules = [r for r in m.get('tile_rules', []) if access and r.get('if') == access.get('open_if')]
-        if not open_rules:
-            rep.err('%s : connexion gardée sans access.open_if porté par une tile_rule' % where)
-        elif len(gated) != len(m['attach']):
-            rep.err('%s : connexion gardée : toutes les connexions de la carte doivent l\'être' % where)
-        for att in gated:
-            if tree and open_rules:
-                try:
-                    _, nmap = ee_tree.map_json(tree, att['map'])
-                    nw, nh, _ = ee_tree.layout_blocks(tree, nmap['layout'])
-                except ee_tree.TreeError as exc:
-                    rep.err('%s : connexion gardée : %s' % (where, exc))
-                    continue
-                cells, problem = gate_mirror(m, att, nw, nh, open_rules[0])
-                if problem:
-                    rep.err('%s : %s' % (where, problem))
-                elif not cells:
-                    rep.err('%s : connexion gardée : aucune tuile du verrou dans la bande copiée chez %s' % (where, att['map']))
-                elif any(0 <= cx < nw and 0 <= cy < nh for cx, cy, _ in cells):
-                    rep.err('%s : connexion gardée : une tuile miroir tomberait dans %s (tuile vanilla modifiée)' % (
-                        where, att['map']))
-                else:
-                    rep.ok('%s : connexion gardée %s : %d tuile(s) miroir hors de la carte vanilla (x %d..%d, y %d..%d), '
-                           'ouvertes au chargement seulement si open_if' % (
-                               where, att['map'], len(cells), min(c[0] for c in cells), max(c[0] for c in cells),
-                               min(c[1] for c in cells), max(c[1] for c in cells)))
-            elif not tree:
-                rep.warn('%s : connexion gardée : tuiles miroir chez %s NOT MEASURED sans --tree' % (where, att['map']))
+    if access and not m.get('attach') and not via_warp:
+        rep.err('%s : access exige une connexion publique (attach) ou via=warp' % where)
+    if via_warp and m.get('attach'):
+        rep.err('%s : access via=warp : aucune connexion de carte permise (attach)' % where)
     if not m.get('attach') and not wents:
         rep.err('%s : aucune entrée (attach ou warps)' % where)
         return
@@ -1060,10 +1013,6 @@ def check_map(pack, m, names, tree, rep, consts, all_maps):
         attach_entries = attach_edges(sm)
         entries = attach_entries + [e for e, _ in wents]
         if not entries:
-            if gated:
-                rep.ok('%s [%s] : connexion gardée fermée, aucune entrée publique' % (
-                    where, 'règles %s' % ''.join('1' if b else '0' for b in bits)))
-                continue
             rep.err('%s : aucune entrée (attach ou warps)' % where)
             return
         reached, back = reach_z(sm, entries)
@@ -1094,19 +1043,80 @@ def check_map(pack, m, names, tree, rep, consts, all_maps):
             public, _ = reach_z(sm, attach_entries)
             if lock_idx and not bits[lock_idx[0]] and (ix, iy) in public:
                 rep.err('%s [%s] : access : la zone (%d,%d) est atteignable verrou fermé' % (where, tag, ix, iy))
-            if gated and lock_idx and not bits[lock_idx[0]] and public:
-                rep.err('%s [%s] : connexion gardée : %d tuile(s) atteignables depuis la carte vanilla verrou fermé' % (
-                    where, tag, len(public)))
             if bits == tuple(True for _ in bits) and (ix, iy) not in reached:
                 rep.err('%s : access : la zone (%d,%d) reste inaccessible verrou ouvert' % (where, ix, iy))
     if access:
         _check_cond(access.get('open_if', {}), names, rep, where + ' access', consts)
         if not _requires_flag(access.get('open_if', {}), 'FLAG_SYS_GAME_CLEAR'):
             rep.err('%s : access.open_if doit exiger FLAG_SYS_GAME_CLEAR (accès post-Ligue)' % where)
-        if not any(r.get('if') == access.get('open_if') for r in m.get('tile_rules', [])):
+        if via_warp:
+            _check_warp_access(pack, m, access, rep, where)
+        elif not any(r.get('if') == access.get('open_if') for r in m.get('tile_rules', [])):
             rep.err('%s : access.open_if doit être la condition d\'une tile_rule (verrou réel)' % where)
         else:
             rep.ok('%s : verrou d\'accès : zone %s fermée tant que open_if est faux' % (where, access['inside']))
+
+
+def warp_paths(acts, scripts, conds=(), seen=()):
+    """(target map, [conditions on the path]) of every `warp` action; `else` adds a negation."""
+    for a in acts:
+        (k, v), = a.items()
+        if k == 'warp':
+            yield v.get('map'), list(conds)
+        elif k == 'if':
+            yield from warp_paths(v.get('then', []), scripts, conds + (v['cond'],), seen)
+            yield from warp_paths(v.get('else', []), scripts, conds + ({'not': v['cond']},), seen)
+        elif k == 'call':
+            if v not in seen:
+                yield from warp_paths(scripts.get(v, []), scripts, conds, seen + (v,))
+        elif isinstance(v, dict):
+            for sub in ('then', 'else', 'yes', 'no', 'after', 'already', 'fail'):
+                if isinstance(v.get(sub), list):
+                    yield from warp_paths(v[sub], scripts, conds, seen)
+
+
+def _cond_flags(cond, out=None):
+    out = [] if out is None else out
+    (k, v), = cond.items()
+    if k == 'flag':
+        out.append(v)
+    elif k == 'all':
+        for c in v:
+            _cond_flags(c, out)
+    return out
+
+
+def _check_warp_access(pack, m, access, rep, where):
+    """Access by scripted warp only: no map connection anywhere in the pack, and every warp of an
+    adapter script into a pack map sits under a condition that requires each flag of open_if
+    (FLAG_SYS_GAME_CLEAR among them). Before the League no script can therefore enter the pack."""
+    need = _cond_flags(access.get('open_if', {}))
+    if 'FLAG_SYS_GAME_CLEAR' not in need:
+        return  # reported by the open_if check
+    if any(mm.get('attach') for mm in pack['maps']):
+        rep.err('%s : access via=warp : une carte du pack a une connexion (attach)' % where)
+    ids = {mm['name'] for mm in pack['maps']} | {mm['id'] for mm in pack['maps']}
+    scripts = pack.get('scripts', {})
+    entries = 0
+    for ad in pack.get('adapters', []):
+        lists = ([('coord ' + c['id'], c['script']) for c in ad.get('coord_events', [])] +
+                 [('npc ' + o['id'], o['script']) for o in ad.get('npcs', []) if 'script' in o] +
+                 [('sign ' + o['id'], o['script']) for o in ad.get('signs', []) if 'script' in o] +
+                 [('hook ' + h['id'], h['script']) for h in ad.get('object_hooks', [])])
+        for label, acts in lists:
+            for target, conds in warp_paths(acts, scripts):
+                if target not in ids:
+                    continue
+                if not any(all(_requires_flag(c, f) for f in need) for c in conds):
+                    rep.err('%s : access via=warp : %s (%s) entre dans %s sans exiger %s' % (
+                        where, label, ad['map'], target, ' + '.join(need)))
+                elif target in (m['name'], m['id']):
+                    entries += 1
+    if not entries:
+        rep.err('%s : access via=warp : aucun warp d\'adaptateur vers cette carte' % where)
+    else:
+        rep.ok('%s : accès par %d warp(s) scripté(s), tous sous %s ; aucune connexion de carte' % (
+            where, entries, ' + '.join(need)))
 
 
 def _requires_flag(cond, flag):
@@ -1561,7 +1571,8 @@ def map_scripts(pack, m, names, ctx, trainer_consts):
     for o in m.get('signs', []):
         body.append(_entity_script(names, object_label(m, o['id'], names), o, 'sign', mctx))
     for c in m.get('coord_events', []):
-        body.append(compile_script(names, object_label(m, c['id'], names), c['script'], mctx, 'coord'))
+        body.append(compile_script(names, object_label(m, c['id'], names), c['script'], mctx,
+                                   'coord' if c.get('lock', True) else 'coord_free'))
     for t in m.get('trainers', []):
         body.append('%s::\n\ttrainerbattle_single %s, %s, %s\n\tmsgbox %s, MSGBOX_AUTOCLOSE\n\tend\n' % (
             object_label(m, t['id'], names), trainer_consts[t['id']], names.text(t['intro']), names.text(t['defeat']),
@@ -1581,7 +1592,8 @@ def shared_scripts(pack, names, ctx, charmap, encode_text_block, hooks):
         for o in ad.get('signs', []):
             out.append(_entity_script(names, object_label(ad, o['id'], names, i), o, 'sign', actx))
         for c in ad.get('coord_events', []):
-            out.append(compile_script(names, object_label(ad, c['id'], names, i), c['script'], actx, 'coord'))
+            out.append(compile_script(names, object_label(ad, c['id'], names, i), c['script'], actx,
+                                      'coord' if c.get('lock', True) else 'coord_free'))
         for hk in ad.get('object_hooks', []):
             label = names.obj_label('A%d' % i, hk['id'])
             em = Emitter(names, label)
@@ -1665,20 +1677,16 @@ def adapt_vanilla_map_json(data, ad, idx, names):
     return data
 
 
-def gate_scripts(names, gates):
-    """ON_LOAD parts of the neighbours of gated connections: open the mirrored cells when open_if.
-
-    gates = [{'label', 'part', 'orig', 'cond', 'cells': [(x, y, metatile, collision)]}]"""
-    out = []
-    for g in gates:
-        out.append(_cond_script(names, g['part'], [(g['cond'], [
-            'setmetatile %d, %d, %d, %s' % (x, y, mt, 'TRUE' if col else 'FALSE') for x, y, mt, col in g['cells']], [])]))
-        out.append('%s::\n\tcall %s\n\t%s\n' % (g['label'], g['part'], 'goto %s' % g['orig'] if g['orig'] else 'end'))
-    return '\n'.join(out) + '\n'
-
-
 # [ \t] only: `\s` would swallow the newline and glue the next header line (seen with two hooks)
 HOOK_RE = r'^\tmap_script MAP_SCRIPT_ON_TRANSITION, (\w+)(?:[ \t]*@ ee:hook (\w+) orig=(\w+))?[ \t]*$'
+
+
+def unhook_pack(text, pack_id):
+    """Undo this pack's `@ ee:hook` header lines (orig restored, orig=none dropped): re-apply starts clean."""
+    def back(mm):
+        return '' if mm.group(2) == 'none' else '\tmap_script MAP_SCRIPT_%s, %s\n' % (mm.group(1), mm.group(2))
+    return re.sub(r'^\tmap_script MAP_SCRIPT_(\w+), \w+[ \t]*@ ee:hook %s orig=(\w+)[ \t]*\n' % re.escape(pack_id),
+                  back, text, flags=re.M)
 
 
 def hook_on_transition(text, header, label, pack_id, kind='ON_TRANSITION'):

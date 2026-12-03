@@ -278,13 +278,13 @@ y 5…12  W........~~~~~~........W   salle ouest | canal | salle est ; trappe l 
 y 13 WWWMWWWWWWWWWWWWWWWWWWWW      M (3,13) ↔ bouche de R (14,8)
 ```
 
-Validation (`ee validate --tree --strict`, modèle d'élévation) : avant drainage 174 cases atteintes, toutes avec retour ; la salle est n'est atteignable que par escaliers et passerelle (test négatif : passerelle coupée → salle est inaccessible) ; après drainage 187 cases (passage bas y 11–12 + trappe en échelle). Annexe : 38 cases, deux sorties. Route R : verrou fermé, aucune entrée publique ; ouvert, 287 cases.
+Validation (`ee validate --tree --strict`, modèle d'élévation ; chiffres inchangés après le passage à l'accès par warp) : avant drainage 174 cases atteintes, toutes avec retour ; la salle est n'est atteignable que par escaliers et passerelle (test négatif : passerelle coupée → salle est inaccessible) ; après drainage 187 cases (passage bas y 11–12 + trappe en échelle). Annexe : 38 cases, deux sorties. Route R : aucune connexion ; 287 cases atteintes depuis la bouche de D, toutes avec retour ; 4 warps d'entrée, tous sous `FLAG_SYS_GAME_CLEAR` + acceptation.
 
 ### Écarts au plan des sections 4–5
 
 - La passerelle **traverse** le canal (pont de la Route Victoire) au lieu de le longer ; elle relie les deux salles comme dans la spec et reste indépendante de l'eau.
 - Annexe : la sortie de décharge mène à la bouche de D (14,8), pas à (2,10) : un warp d'arrivée seule sur l'herbe exigerait une primitive de plus.
-- Accès C : garde par tuiles (haie dans R + miroir dans la grille de Rosyères), pas par filtrage moteur de la connexion ; R reste chargée comme voisine avant la Ligue (P-01 strict non tenu, aucune case accessible).
+- Accès C : **option C (repli) retenue après recette** : aucune connexion ; `coord_events` à Rosyères (19, 8..11) actifs si `invite = 1`, warp vers R (1, y) seulement si `FLAG_SYS_GAME_CLEAR` + mission acceptée ; retour par `coord_events` de R (0, 8..11). La garde par tuiles (haie dans R + cases miroir chez Rosyères) a été **invalidée en recette console** : sans `FLAG_SYS_GAME_CLEAR`, le joueur est entré dans `EePassage` depuis Rosyères (18,9) (rapport du coordinateur). Cause supposée, non analysée : le chargeur de carte 3DS/Android ne respecte pas la collision des cases du voisin.
 - Seko : branche ajoutée par crochet d'objet (repli sur le script vanilla), pas par patch de dialogue.
 
 ### Vérification exécutée (copie `~/ee-work/tree-lot`, `android_port` cohérent `dbc3432f`)
@@ -295,3 +295,10 @@ Validation (`ee validate --tree --strict`, modèle d'élévation) : avant draina
 - Vanilla intact : layouts Rosyères, Route 101, laboratoire ; cartes Routes 101–103 et Aube identiques à l'arbre source ; Rosyères ne change que par la connexion, l'objet Odile et deux lignes d'en-tête ; Route 101 garde `MAP_EE_AUBE left 6`.
 - `ee build` : PASS, pak vérifié (blockdata des 3 cartes + Aube, 42 textes du pack présents, aucun absent).
 - `render-2d` / `render-voxel` des 3 cartes : PNG hors dépôt (`~/ee-work/out-lot/`). Voxel : rendu plat, sans hauteur de passerelle (relief **NOT MEASURED**).
+
+### Vérification après correction de l'accès (copie neuve `~/ee-work/tree-fix`)
+
+- `ee validate --strict` : code 0 avant et après `apply` ; « accès par 4 warp(s) scripté(s), tous sous FLAG_SYS_GAME_CLEAR + accepted ; aucune connexion de carte ».
+- `ee apply` ×2 : PASS, empreinte identique ; `ee_ids.py verify` : PASS.
+- Connexions de Rosyères et des Routes 101–103 identiques à l'arbre source (Route 101 garde `MAP_EE_AUBE left 6`) ; `EePassage` : `connections: []` ; aucune `map.json` vanilla ne cite `MAP_EE_PASSAGE`. En-tête de Rosyères : seul le crochet `ON_TRANSITION` (Odile).
+- `ee build` : PASS (pak, 3 cartes + Aube, 42 textes, aucun absent). `render-2d` de R : PASS.

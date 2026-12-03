@@ -1,6 +1,6 @@
 # Chapitre pilote « Un passage à rétablir » — contenu atelier
 
-Date : 3 décembre 2026. Statut : **PARTIAL**. Pack `ee-pack/2` complet, validé (`--strict`), appliqué deux fois à l'identique et compilé (pak) sur une copie d'arbre FR WSL. Jeu, sauvegarde/reprise, export et Thor : **NOT MEASURED**. Référence : [PILOT_CHAPTER_SPEC.md](../architecture/PILOT_CHAPTER_SPEC.md). Plan et mesures : [PASSAGE_LEVEL_DESIGN.md](PASSAGE_LEVEL_DESIGN.md).
+Date : 3 décembre 2026 (révisé après recette console). Statut : **PARTIAL**. Pack `ee-pack/2` complet, validé (`--strict`), appliqué deux fois à l'identique et compilé (pak) sur une copie d'arbre FR WSL. Jeu, sauvegarde/reprise, export et Thor : **NOT MEASURED**. Référence : [PILOT_CHAPTER_SPEC.md](../architecture/PILOT_CHAPTER_SPEC.md). Plan et mesures : [PASSAGE_LEVEL_DESIGN.md](PASSAGE_LEVEL_DESIGN.md).
 
 ## Fichiers (`tools/workshop/examples/passage/`)
 
@@ -22,7 +22,7 @@ Mesuré dans l'arbre FR (`src/data/region_map/region_map_entries.h:10,16`) : `MA
 | --- | --- |
 | Invitation de la mère | 4 `coord_events` devant les portes des deux maisons ; `FLAG_SYS_GAME_CLEAR` et `VAR_LITTLEROOT_HOUSES_STATE_MAY >= 4` ; pose `invite=1` ; aucun dialogue vanilla touché |
 | Seko (laboratoire) | **crochet d'objet** : le script de Birch (6,4) devient `EeQ_Passage_A3_Seko`, qui retombe sur `LittlerootTown_ProfessorBirchsLab_EventScript_Birch` sauf si : post-Ligue, invité, rapport non remis, scènes Johto (`VAR_DEX_UPGRADE_JOHTO_STARTER_STATE` 2 ou 5) non en cours, et (mission non acceptée ou relevé acquis). Briefing avec niveau repère `{STR_VAR_1}`, acceptation volontaire (R figé par `EeComputeDifficultyRef`), puis rapport |
-| Accès C (Rosyères, bord est) | connexion `right` → `MAP_EE_PASSAGE`, **gardée** : haie 2 × 4 (x 0–1, y 8–11 de R) bloquante dans le layout ; R l'ouvre en `ON_LOAD` ; Rosyères l'ouvre dans sa grille (x 20–21, y 8–11, hors de ses 20 colonnes) par un crochet `ON_LOAD`, seulement si `FLAG_SYS_GAME_CLEAR` et mission acceptée. Habitante Odile (17,9) visible après acceptation |
+| Accès C (Rosyères, bord est) | **aucune connexion de carte**. Quatre `coord_events` à Rosyères (19, 8..11), au bout du chemin vanilla, actifs seulement si `invite == 1` (posée par la mère après la Ligue) ; script sans `lockall` qui sort aussitôt si `FLAG_SYS_GAME_CLEAR` + `FLAG_EE_PASSAGE_ACCEPTED` est faux, sinon `warp MAP_EE_PASSAGE, 1, y` (fondu du `warp`). Retour : quatre `coord_events` de R (0, 8..11) → `warp MAP_OLDALE_TOWN, 19, y`. Habitante Odile (17,9) visible après acceptation |
 | Route R `EePassage` 30 × 20 | technicien (variantes par étape), assistante (carnet), panneau (variante), repère A, T1 Campeur MATHIS (+3), T3 Pique-niqueuse SOLENE (+5), bouche de D (14,8) = warp |
 | Ouvrage D `EeOuvrage` 24 × 14 | deux niveaux réels : sol bas (élév. 3), plateaux et passerelle haute (élév. 4, pont au milieu élév. 15), escaliers (élév. 0) ; T2 Expert HUGO (+4) sur la passerelle (objet élév. 4) ; repères B, C ; 3 commandes de vannes ; trappe (22,10) |
 | Annexe `EeAnnexe` 12 × 7 | appareil (relevé unique, étape 4), échelle vers D, sortie de décharge à sens unique vers la bouche de D |
@@ -33,17 +33,27 @@ Mesuré dans l'arbre FR (`src/data/region_map/region_map_entries.h:10,16`) : `MA
 
 ## Primitives ajoutées à `ee-pack/2` (minimum nécessaire)
 
-- `attach[].gated` : connexion vers une carte vanilla fermée par les tuiles de la `tile_rule` d'`access` ; contrôle d'atteignabilité : verrou fermé, **aucune** tuile du pack atteignable depuis la carte vanilla ; tuiles miroir hors des bornes vanilla (sinon refus) ; côté droit/bas de la carte vanilla seulement.
+- `access.via = "warp"` : accès par warp scripté seulement. Le validateur exige : aucune connexion (`attach`) dans tout le pack ; chaque `warp` d'un script d'adaptateur vers une carte du pack sous une condition qui exige chaque flag d'`open_if` (dont `FLAG_SYS_GAME_CLEAR`) ; au moins un tel warp vers la carte. `coord_events[].lock: false` : script sans `lockall`.
+- `ee apply` réconcilie : retire les crochets `@ ee:hook <pack>` et les connexions vers les cartes du pack laissés par une version antérieure.
+- **Retiré** : `attach[].gated` (haie + cases miroir + crochet `ON_LOAD` de garde), invalidé en recette (voir ci-dessous).
 - `adapters[].object_hooks` : redirection du script d'un objet vanilla, condition exigeant `FLAG_SYS_GAME_CLEAR`, repli `goto` vers le script d'origine.
 - Modèle d'élévation dans l'atteignabilité (`ee_quest.reach_z`, règles d'`IsElevationMismatchAt`).
 - Objets : `elevation` optionnelle ; warps fermés ouverts par `tile_rules` ; `reward.annotation`.
 - `ee render-2d|render-voxel --map` pour un pack à plusieurs cartes.
 - Correctif : `hook_on_transition` collait la ligne suivante de l'en-tête (`\s*$`) ; corrigé, testé.
 
+## Défaut mesuré en recette console (3 décembre 2026) et correction
+
+FAIT (rapport du coordinateur, APK construit depuis la version « connexion gardée » + patch 0091) : sauvegarde sans `FLAG_SYS_GAME_CLEAR` (0x864 faux au départ et dans la sauvegarde faite en jeu) ; le joueur, à Rosyères (18,9), marche vers l'est et entre dans `EePassage` (carte 34/1, case (5,9)). Le verrou haie + cases miroir ne tenait pas.
+
+HYPOTHÈSE (non analysée plus avant) : le chargeur de carte du port 3DS/Android ne respecte pas la collision des cases du voisin copiées dans la grille (ou ne les copie pas comme le GBA), donc la connexion reste franchissable.
+
+Correction : repli « warp scripté » ci-dessus, sans aucune connexion ; la preuve d'inaccessibilité n'est plus géométrique : aucune connexion + tout warp d'entrée sous `FLAG_SYS_GAME_CLEAR` + acceptation, déclencheurs inactifs tant que `invite = 0`. Nouvelle recette console nécessaire.
+
 ## NOT MEASURED / écarts
 
 - Jeu sur console ou émulateur : ouverture effective de la haie, crochets `ON_LOAD`, passerelle (collisions par élévation, T2 sur le pont), animation de drainage, texte à l'écran.
 - Sauvegarde/reprise par étape, transaction sidecar (non implémentée : état natif Gen III), export (P-11).
-- Avant la Ligue, la carte R est chargée comme voisine de Rosyères (blocs copiés, aucun accès) : P-01 « aucun ID Extended chargé » n'est pas tenu au sens strict.
+- Entrée par warp : fondu, puis arrivée en (1, y) ; retour en Rosyères (19, y), sur une case déclencheur (pas de redéclenchement à l'arrivée, à vérifier en jeu). Le bord est de Rosyères reste visuellement une haie (pas de chemin continu).
 - Relief voxel : rendu plat (aucune entrée `relief_fixes` pour les nouvelles cartes) ; la passerelle n'a pas de hauteur visible en voxel.
 - Visuel : le plateau haut de D réutilise la metatile de roche 529 (même image que les parois) ; lisibilité à juger.
