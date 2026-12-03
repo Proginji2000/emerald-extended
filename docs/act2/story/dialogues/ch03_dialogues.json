@@ -1,0 +1,4406 @@
+{
+  "schema": 1,
+  "id": "act2_ch03_dialogues",
+  "title_fr": "Les pièces manquantes",
+  "status": "proposition locale non intégrée",
+  "language": "fr",
+  "format_note": "Boîtes de deux lignes au maximum ; identifiants et états virtuels non alloués.",
+  "sources": [
+    "docs/act2/story/CHAPTERS_01_03.md",
+    "docs/act2/story/CAST.md",
+    "docs/act2/level/CHAPTERS_01_02.md",
+    "docs/act2/level/CHAPTERS_03_04.md",
+    "docs/act2/story/dialogues/ch01_dialogues.json"
+  ],
+  "registry": {
+    "flags": [],
+    "vars": [],
+    "trainers": [],
+    "texts": [
+      1303000,
+      1303001,
+      1303002,
+      1303003,
+      1303004,
+      1303005,
+      1303006,
+      1303007,
+      1303008,
+      1303009,
+      1303010,
+      1303011,
+      1303012,
+      1303013,
+      1303014,
+      1303015,
+      1303016,
+      1303017,
+      1303018,
+      1303019,
+      1303020,
+      1303021,
+      1303022,
+      1303023,
+      1303024,
+      1303025,
+      1303026,
+      1303027,
+      1303028,
+      1303029,
+      1303030,
+      1303031,
+      1303032,
+      1303033,
+      1303034,
+      1303035,
+      1303036,
+      1303037,
+      1303038,
+      1303039,
+      1303040,
+      1303041,
+      1303042,
+      1303043,
+      1303044,
+      1303045,
+      1303046,
+      1303047,
+      1303048,
+      1303049,
+      1303050,
+      1303051,
+      1303052,
+      1303053,
+      1303054,
+      1303055,
+      1303056,
+      1303057,
+      1303058,
+      1303059,
+      1303060,
+      1303061,
+      1303062,
+      1303063,
+      1303064,
+      1303065,
+      1303066,
+      1303067,
+      1303068,
+      1303069,
+      1303070,
+      1303071,
+      1303072,
+      1303073,
+      1303074,
+      1303075,
+      1303076,
+      1303077,
+      1303078,
+      1303079,
+      1303080,
+      1303081,
+      1303082,
+      1303083,
+      1303084,
+      1303085,
+      1303086,
+      1303087,
+      1303088,
+      1303089,
+      1303090,
+      1303091,
+      1303092,
+      1303093,
+      1303094,
+      1303095,
+      1303096,
+      1303097,
+      1303098,
+      1303099,
+      1303100,
+      1303101,
+      1303102,
+      1303103,
+      1303104,
+      1303105,
+      1303106,
+      1303107,
+      1303108
+    ]
+  },
+  "registry_note": "Identifiants éditoriaux virtuels, non alloués dans le jeu.",
+  "maps": [
+    {
+      "id": "a2.c3.map.devon",
+      "group": 1005,
+      "num": 0,
+      "name_fr": "Mérouville, Devon",
+      "status": "repere_editorial_virtuel_non_alloue"
+    },
+    {
+      "id": "a2.c3.map.archives",
+      "group": 1005,
+      "num": 1,
+      "name_fr": "Devon, archives",
+      "status": "repere_editorial_virtuel_non_alloue"
+    },
+    {
+      "id": "a2.c3.map.entree",
+      "group": 1005,
+      "num": 2,
+      "name_fr": "Chantier du Sillage, entrée proposée",
+      "status": "repere_editorial_virtuel_non_alloue"
+    },
+    {
+      "id": "a2.c3.map.mine",
+      "group": 1005,
+      "num": 3,
+      "name_fr": "Mine du Sillage, galerie proposée",
+      "status": "repere_editorial_virtuel_non_alloue"
+    },
+    {
+      "id": "a2.c3.map.route",
+      "group": 1005,
+      "num": 4,
+      "name_fr": "Route 115, chemin côtier",
+      "status": "repere_editorial_virtuel_non_alloue"
+    },
+    {
+      "id": "a2.c3.map.arene",
+      "group": 1005,
+      "num": 5,
+      "name_fr": "Mérouville, arène",
+      "status": "repere_editorial_virtuel_non_alloue"
+    }
+  ],
+  "graph_note": "Graphe éditorial indicatif, aucune liaison réelle démontrée.",
+  "acts": {
+    "I": {
+      "start": "a2.c3.map.devon",
+      "safe": [
+        "a2.c3.map.devon"
+      ],
+      "goals": [
+        "a2.c3.map.devon"
+      ],
+      "connections": []
+    },
+    "II": {
+      "start": "a2.c3.map.devon",
+      "safe": [
+        "a2.c3.map.devon"
+      ],
+      "goals": [
+        "a2.c3.map.devon"
+      ],
+      "connections": [
+        {
+          "from": "a2.c3.map.devon",
+          "to": "a2.c3.map.archives"
+        },
+        {
+          "from": "a2.c3.map.archives",
+          "to": "a2.c3.map.devon"
+        },
+        {
+          "from": "a2.c3.map.devon",
+          "to": "a2.c3.map.entree"
+        },
+        {
+          "from": "a2.c3.map.entree",
+          "to": "a2.c3.map.devon"
+        },
+        {
+          "from": "a2.c3.map.devon",
+          "to": "a2.c3.map.mine"
+        },
+        {
+          "from": "a2.c3.map.mine",
+          "to": "a2.c3.map.devon"
+        },
+        {
+          "from": "a2.c3.map.devon",
+          "to": "a2.c3.map.route"
+        },
+        {
+          "from": "a2.c3.map.route",
+          "to": "a2.c3.map.devon"
+        },
+        {
+          "from": "a2.c3.map.devon",
+          "to": "a2.c3.map.arene"
+        },
+        {
+          "from": "a2.c3.map.arene",
+          "to": "a2.c3.map.devon"
+        }
+      ]
+    },
+    "III": {
+      "start": "a2.c3.map.devon",
+      "safe": [
+        "a2.c3.map.devon"
+      ],
+      "goals": [
+        "a2.c3.map.devon"
+      ],
+      "connections": []
+    }
+  },
+  "npcs": [
+    {
+      "id": "a2.c3.pnj.pierre",
+      "name_fr": "Pierre",
+      "map": "a2.c3.map.devon",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c3.dlg.accueil",
+        "a2.c3.dlg.depart_archives",
+        "a2.c3.dlg.depart_chantier",
+        "a2.c3.dlg.depart_tard",
+        "a2.c3.dlg.terrain_reprise",
+        "a2.c3.dlg.pierre_resultat",
+        "a2.c3.dlg.pierre_objection",
+        "a2.c3.dlg.pierre_pistes",
+        "a2.c3.dlg.pierre_sortie"
+      ]
+    },
+    {
+      "id": "a2.c3.pnj.roxanne",
+      "name_fr": "Roxanne",
+      "map": "a2.c3.map.arene",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c3.dlg.roxanne_intro",
+        "a2.c3.dlg.roxanne_versions",
+        "a2.c3.dlg.examen_note",
+        "a2.c3.dlg.roxanne_before",
+        "a2.c3.dlg.roxanne_declined",
+        "a2.c3.dlg.roxanne_retry",
+        "a2.c3.dlg.roxanne_player_defeated",
+        "a2.c3.dlg.roxanne_trainer_defeated",
+        "a2.c3.dlg.roxanne_after",
+        "a2.c3.dlg.remise"
+      ]
+    },
+    {
+      "id": "a2.c3.pnj.elise",
+      "name_fr": "Élise",
+      "map": "a2.c3.map.archives",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c3.dlg.elise_intro",
+        "a2.c3.dlg.C3Q1_register_read",
+        "a2.c3.dlg.C3Q2_file_matched"
+      ]
+    },
+    {
+      "id": "a2.c3.pnj.marin",
+      "name_fr": "Marin",
+      "map": "a2.c3.map.entree",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c3.dlg.marin_intro",
+        "a2.c3.dlg.site_safe",
+        "a2.c3.dlg.local_procedure",
+        "a2.c3.dlg.local_mode",
+        "a2.c3.dlg.C3Q1_active",
+        "a2.c3.dlg.C3Q1_done",
+        "a2.c3.dlg.C3Q2_unused_confirmed",
+        "a2.c3.dlg.C3Q3_worker_review",
+        "a2.c3.dlg.local_relire",
+        "a2.c3.dlg.local_tard"
+      ]
+    },
+    {
+      "id": "a2.c3.pnj.iris",
+      "name_fr": "Iris",
+      "map": "a2.c3.map.mine",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c3.dlg.iris_field_sheet",
+        "a2.c3.dlg.test_resultat",
+        "a2.c3.dlg.examen_suite"
+      ]
+    },
+    {
+      "id": "a2.c3.pnj.aster",
+      "name_fr": "Aster",
+      "map": "a2.c3.map.devon",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c3.dlg.aster_entree",
+        "a2.c3.dlg.aster_questions",
+        "a2.c3.dlg.aster_test",
+        "a2.c3.dlg.aster_risque",
+        "a2.c3.dlg.aster_arret",
+        "a2.c3.dlg.examen_fin"
+      ]
+    },
+    {
+      "id": "a2.c3.pnj.timmy",
+      "name_fr": "Timmy",
+      "map": "a2.c3.map.entree",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c3.dlg.timmy_retour",
+        "a2.c3.dlg.timmy_rappel",
+        "a2.c3.dlg.timmy_sans_rappel",
+        "a2.c3.dlg.timmy_sortie",
+        "a2.c3.dlg.C3Q3_active",
+        "a2.c3.dlg.C3Q3_legend_written",
+        "a2.c3.dlg.C3Q3_done"
+      ]
+    },
+    {
+      "id": "a2.c3.pnj.notes",
+      "name_fr": "Notes de terrain",
+      "map": "a2.c3.map.mine",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c3.dlg.delivery",
+        "a2.c3.dlg.limiter_plan",
+        "a2.c3.dlg.amendment",
+        "a2.c3.dlg.safety_entry",
+        "a2.c3.dlg.safety_load",
+        "a2.c3.dlg.safety_exit",
+        "a2.c3.dlg.support_plate",
+        "a2.c3.dlg.command_cable",
+        "a2.c3.dlg.local_scale",
+        "a2.c3.dlg.C3Q1_names_checked",
+        "a2.c3.dlg.C3Q3_stable_points_read",
+        "a2.c3.dlg.repere_route"
+      ]
+    },
+    {
+      "id": "a2.c3.pnj.carnet",
+      "name_fr": "PokéNav",
+      "map": "a2.c3.map.devon",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c3.dlg.journal_C3Q1_0",
+        "a2.c3.dlg.journal_C3Q1_1",
+        "a2.c3.dlg.journal_C3Q1_2",
+        "a2.c3.dlg.journal_C3Q1_3",
+        "a2.c3.dlg.journal_C3Q2_0",
+        "a2.c3.dlg.journal_C3Q2_1",
+        "a2.c3.dlg.journal_C3Q2_2",
+        "a2.c3.dlg.journal_C3Q2_3",
+        "a2.c3.dlg.journal_C3Q3_0",
+        "a2.c3.dlg.journal_C3Q3_1",
+        "a2.c3.dlg.journal_C3Q3_2",
+        "a2.c3.dlg.journal_C3Q3_3",
+        "a2.c3.dlg.journal_C3Q3_4",
+        "a2.c3.dlg.journal_m_0",
+        "a2.c3.dlg.journal_m_1",
+        "a2.c3.dlg.journal_m_2",
+        "a2.c3.dlg.journal_m_3",
+        "a2.c3.dlg.journal_m_4",
+        "a2.c3.dlg.journal_m_5",
+        "a2.c3.dlg.journal_m_etat_archives",
+        "a2.c3.dlg.journal_m_etat_terrain",
+        "a2.c3.dlg.journal_m_etat_deux"
+      ]
+    },
+    {
+      "id": "a2.c3.pnj.ouvrier",
+      "name_fr": "Ouvrier en pause",
+      "map": "a2.c3.map.devon",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c3.dlg.ouvrier_before",
+        "a2.c3.dlg.ouvrier_declined",
+        "a2.c3.dlg.ouvrier_retry",
+        "a2.c3.dlg.ouvrier_player_defeated",
+        "a2.c3.dlg.ouvrier_trainer_defeated",
+        "a2.c3.dlg.ouvrier_after"
+      ]
+    },
+    {
+      "id": "a2.c3.pnj.randonneur",
+      "name_fr": "Randonneur",
+      "map": "a2.c3.map.route",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c3.dlg.randonneur_before",
+        "a2.c3.dlg.randonneur_declined",
+        "a2.c3.dlg.randonneur_retry",
+        "a2.c3.dlg.randonneur_player_defeated",
+        "a2.c3.dlg.randonneur_trainer_defeated",
+        "a2.c3.dlg.randonneur_after"
+      ]
+    },
+    {
+      "id": "a2.c3.pnj.technicien",
+      "name_fr": "Technicien de chantier",
+      "map": "a2.c3.map.mine",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c3.dlg.technicien_before",
+        "a2.c3.dlg.technicien_declined",
+        "a2.c3.dlg.technicien_retry",
+        "a2.c3.dlg.technicien_player_defeated",
+        "a2.c3.dlg.technicien_trainer_defeated",
+        "a2.c3.dlg.technicien_after"
+      ]
+    },
+    {
+      "id": "a2.c3.pnj.employee",
+      "name_fr": "Employee",
+      "map": "a2.c3.map.devon",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c3.dlg.C3Q2_active",
+        "a2.c3.dlg.C3Q2_done"
+      ]
+    },
+    {
+      "id": "a2.c3.pnj.panneau",
+      "name_fr": "Panneau",
+      "map": "a2.c3.map.devon",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c3.dlg.panneau_devon",
+        "a2.c3.dlg.panneau_entree",
+        "a2.c3.dlg.plan_mine"
+      ]
+    },
+    {
+      "id": "a2.c3.pnj.eleve",
+      "name_fr": "Eleve",
+      "map": "a2.c3.map.devon",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c3.dlg.couleur1"
+      ]
+    },
+    {
+      "id": "a2.c3.pnj.passante",
+      "name_fr": "Passante",
+      "map": "a2.c3.map.route",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c3.dlg.couleur2"
+      ]
+    },
+    {
+      "id": "a2.c3.pnj.ouvriere",
+      "name_fr": "Ouvriere",
+      "map": "a2.c3.map.entree",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c3.dlg.couleur3"
+      ]
+    },
+    {
+      "id": "a2.c3.pnj.archiviste",
+      "name_fr": "Archiviste",
+      "map": "a2.c3.map.archives",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c3.dlg.couleur4"
+      ]
+    }
+  ],
+  "trainers": [],
+  "encounters": [],
+  "quests": [],
+  "dialogues": [
+    {
+      "id": "a2.c3.dlg.accueil",
+      "text_id": 1303000,
+      "speaker": "a2.c3.pnj.pierre",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "flag": "a2.m2"
+      },
+      "section": "C3.1 — Devon",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Bastien a envoyé une copie. La",
+          "fixation ressemble à une pièce"
+        ],
+        [
+          "de chez nous. Il faut savoir",
+          "ce qu'on lui a fait tenir."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "choices": [
+        {
+          "label": "Voir les archives",
+          "target": "a2.c3.dlg.depart_archives"
+        },
+        {
+          "label": "Voir l'installation",
+          "target": "a2.c3.dlg.depart_chantier"
+        },
+        {
+          "label": "Plus tard",
+          "target": "a2.c3.dlg.depart_tard"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.depart_archives",
+      "text_id": 1303001,
+      "speaker": "a2.c3.pnj.pierre",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "flag": "a2.m2"
+      },
+      "section": "C3.1 — Devon",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Élise te montrera les",
+          "livraisons. Marin accompagnera"
+        ],
+        [
+          "ton inspection. Gardons aussi",
+          "ce qui n'est pas à nous."
+        ]
+      ],
+      "entry_modes": [
+        "choix"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.done.briefing"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.depart_chantier",
+      "text_id": 1303002,
+      "speaker": "a2.c3.pnj.pierre",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "flag": "a2.m2"
+      },
+      "section": "C3.1 — Devon",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Marin t'accompagnera au",
+          "chantier. Élise gardera les"
+        ],
+        [
+          "archives accessibles quand tu",
+          "voudras les lire."
+        ]
+      ],
+      "entry_modes": [
+        "choix"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.done.briefing"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.depart_tard",
+      "text_id": 1303003,
+      "speaker": "a2.c3.pnj.pierre",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "flag": "a2.m2"
+      },
+      "section": "C3.1 — Devon",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Le dossier restera disponible.",
+          "Reviens quand tu voudras."
+        ]
+      ],
+      "entry_modes": [
+        "choix"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.roxanne_intro",
+      "text_id": 1303004,
+      "speaker": "a2.c3.pnj.roxanne",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.done.briefing"
+          }
+        ]
+      },
+      "section": "C3.1 — Devon",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Les documents ne défendent pas",
+          "un nom. Ils doivent permettre"
+        ],
+        [
+          "de retrouver une décision."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.elise_intro",
+      "text_id": 1303005,
+      "speaker": "a2.c3.pnj.elise",
+      "map": "a2.c3.map.archives",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.done.briefing"
+          }
+        ]
+      },
+      "section": "C3.2A — Archives",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Le bordereau dit ce qui est",
+          "parti ; le schéma, ce que la"
+        ],
+        [
+          "pièce devait faire ;",
+          "l'avenant, ce que le client"
+        ],
+        [
+          "voulait changer."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.delivery",
+      "text_id": 1303006,
+      "speaker": "a2.c3.pnj.notes",
+      "map": "a2.c3.map.archives",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.done.briefing"
+          }
+        ]
+      },
+      "section": "C3.2A — Archives",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Supports, capteurs et",
+          "limiteurs locaux : programme"
+        ],
+        [
+          "de suivi côtier. Les",
+          "modifications de commande ne"
+        ],
+        [
+          "font pas partie de cette",
+          "livraison."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.known.delivery"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.limiter_plan",
+      "text_id": 1303007,
+      "speaker": "a2.c3.pnj.notes",
+      "map": "a2.c3.map.archives",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.done.briefing"
+          }
+        ]
+      },
+      "section": "C3.2A — Archives",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Limiteur local : une marge de",
+          "décharge propre au site. Les"
+        ],
+        [
+          "relevés restent indépendants."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.known.limiter_plan"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.amendment",
+      "text_id": 1303008,
+      "speaker": "a2.c3.pnj.notes",
+      "map": "a2.c3.map.archives",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.done.briefing"
+          }
+        ]
+      },
+      "section": "C3.2A — Archives",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Avenant Horizon : commande",
+          "distante et réglage commun."
+        ],
+        [
+          "Validation du programme :",
+          "Aster."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.known.amendment"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.roxanne_versions",
+      "text_id": 1303009,
+      "speaker": "a2.c3.pnj.roxanne",
+      "map": "a2.c3.map.archives",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.known.delivery"
+          },
+          {
+            "flag": "a2.c3.known.limiter_plan"
+          },
+          {
+            "flag": "a2.c3.known.amendment"
+          }
+        ]
+      },
+      "section": "C3.2A — Archives",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Deux versions ont existé. Dire",
+          "seulement matériel Devon"
+        ],
+        [
+          "serait exact et insuffisant.",
+          "Conservons les deux copies."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.marin_intro",
+      "text_id": 1303010,
+      "speaker": "a2.c3.pnj.marin",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.done.briefing"
+          }
+        ]
+      },
+      "section": "C3.2B — Chantier",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Tu as l'autorisation de",
+          "regarder. Pas de passage sous"
+        ],
+        [
+          "une charge tant que le retour",
+          "n'est pas prêt."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.safety_entry",
+      "text_id": 1303011,
+      "speaker": "a2.c3.pnj.notes",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.done.briefing"
+          }
+        ]
+      },
+      "section": "C3.2B — Chantier",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "L'accès reste libre. Une",
+          "plaque indique le sens de"
+        ],
+        [
+          "déplacement de la charge."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.done.safety_checks.entry"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.safety_load",
+      "text_id": 1303012,
+      "speaker": "a2.c3.pnj.notes",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.done.briefing"
+          }
+        ]
+      },
+      "section": "C3.2B — Chantier",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Le point de délestage permet",
+          "d'arrêter la charge sans"
+        ],
+        [
+          "condamner le passage."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.done.safety_checks.load"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.safety_exit",
+      "text_id": 1303013,
+      "speaker": "a2.c3.pnj.notes",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.done.briefing"
+          }
+        ]
+      },
+      "section": "C3.2B — Chantier",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "La sortie haute reste un",
+          "chemin de retour, avant comme"
+        ],
+        [
+          "après les travaux."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.done.safety_checks.exit"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.timmy_retour",
+      "text_id": 1303014,
+      "speaker": "a2.c3.pnj.timmy",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.done.safety_checks.entry"
+          },
+          {
+            "flag": "a2.c3.done.safety_checks.load"
+          },
+          {
+            "flag": "a2.c3.done.safety_checks.exit"
+          }
+        ]
+      },
+      "section": "C3.2B — Chantier",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "J'ai demandé ma propre",
+          "autorisation. J'ai vérifié le"
+        ],
+        [
+          "retour extérieur : voici un",
+          "repère visible des deux"
+        ],
+        [
+          "entrées."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.timmy_rappel",
+      "text_id": 1303015,
+      "speaker": "a2.c3.pnj.timmy",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "a2.c3.done.safety_checks.entry"
+              },
+              {
+                "flag": "a2.c3.done.safety_checks.load"
+              },
+              {
+                "flag": "a2.c3.done.safety_checks.exit"
+              }
+            ]
+          },
+          {
+            "eq": {
+              "state": "a2.s.C1Q3.status",
+              "value": "done"
+            }
+          }
+        ]
+      },
+      "section": "C3.2B — Chantier",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Cette fois, j'ai gardé deux",
+          "repères avant de partir."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.timmy_sans_rappel",
+      "text_id": 1303016,
+      "speaker": "a2.c3.pnj.timmy",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "a2.c3.done.safety_checks.entry"
+              },
+              {
+                "flag": "a2.c3.done.safety_checks.load"
+              },
+              {
+                "flag": "a2.c3.done.safety_checks.exit"
+              }
+            ]
+          },
+          {
+            "not": {
+              "eq": {
+                "state": "a2.s.C1Q3.status",
+                "value": "done"
+              }
+            }
+          }
+        ]
+      },
+      "section": "C3.2B — Chantier",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Je préfère deux repères qui se",
+          "répondent. Je peux manquer le"
+        ],
+        [
+          "premier."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.site_safe",
+      "text_id": 1303017,
+      "speaker": "a2.c3.pnj.marin",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.done.safety_checks.entry"
+          },
+          {
+            "flag": "a2.c3.done.safety_checks.load"
+          },
+          {
+            "flag": "a2.c3.done.safety_checks.exit"
+          }
+        ]
+      },
+      "section": "C3.2B — Chantier",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Nous avons un aller, un arrêt",
+          "pour la charge et un retour."
+        ],
+        [
+          "Mon équipe effectue la",
+          "manutention. Le passage est"
+        ],
+        [
+          "stable."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.done.site_safe"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.support_plate",
+      "text_id": 1303018,
+      "speaker": "a2.c3.pnj.notes",
+      "map": "a2.c3.map.mine",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.done.site_safe"
+          }
+        ]
+      },
+      "section": "C3.3 — Montage",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "La référence correspond au",
+          "modèle côtier. Deux trous"
+        ],
+        [
+          "neufs entourent l'emplacement",
+          "d'une pièce déposée."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.known.support_plate"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.command_cable",
+      "text_id": 1303019,
+      "speaker": "a2.c3.pnj.notes",
+      "map": "a2.c3.map.mine",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.done.site_safe"
+          }
+        ]
+      },
+      "section": "C3.3 — Montage",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Le câble rejoint un boîtier de",
+          "commande, pas seulement un"
+        ],
+        [
+          "appareil d'enregistrement."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.known.command_cable"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.local_scale",
+      "text_id": 1303020,
+      "speaker": "a2.c3.pnj.notes",
+      "map": "a2.c3.map.mine",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.done.site_safe"
+          }
+        ]
+      },
+      "section": "C3.3 — Montage",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Après chaque impulsion, la",
+          "commande revient au même"
+        ],
+        [
+          "réglage. Le repère de décharge",
+          "locale n'est plus relié."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.known.local_scale"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.iris_field_sheet",
+      "text_id": 1303021,
+      "speaker": "a2.c3.pnj.iris",
+      "map": "a2.c3.map.mine",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.done.site_safe"
+          }
+        ]
+      },
+      "section": "C3.3 — Montage",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Ce montage peut agir sur le",
+          "site. Ma fiche disait"
+        ],
+        [
+          "seulement suivi. Gardons-la :",
+          "elle montre ce que les équipes"
+        ],
+        [
+          "pouvaient croire."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.known.iris_field_sheet"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.terrain_reprise",
+      "text_id": 1303022,
+      "speaker": "a2.c3.pnj.pierre",
+      "map": "a2.c3.map.mine",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.known.support_plate"
+          },
+          {
+            "flag": "a2.c3.known.command_cable"
+          },
+          {
+            "flag": "a2.c3.known.local_scale"
+          },
+          {
+            "flag": "a2.c3.known.iris_field_sheet"
+          }
+        ]
+      },
+      "section": "C3.3 — Montage",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Le boîtier commande quelque",
+          "chose. Pour comprendre ce qui"
+        ],
+        [
+          "a été remplacé, retrouvons les",
+          "versions des plans. Ne le"
+        ],
+        [
+          "coupons pas au hasard."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.local_procedure",
+      "text_id": 1303023,
+      "speaker": "a2.c3.pnj.marin",
+      "map": "a2.c3.map.mine",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.known.delivery"
+          },
+          {
+            "flag": "a2.c3.known.limiter_plan"
+          },
+          {
+            "flag": "a2.c3.known.amendment"
+          },
+          {
+            "flag": "a2.c3.known.support_plate"
+          },
+          {
+            "flag": "a2.c3.known.command_cable"
+          },
+          {
+            "flag": "a2.c3.known.local_scale"
+          },
+          {
+            "flag": "a2.c3.known.iris_field_sheet"
+          }
+        ]
+      },
+      "section": "C3.4 — Mode local",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Les plans et la procédure sont",
+          "là. Je peux retirer la"
+        ],
+        [
+          "commande distante sans fermer",
+          "la décharge locale. Iris note"
+        ],
+        [
+          "l'heure ; tu surveilles le",
+          "repère."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "choices": [
+        {
+          "label": "Prêt",
+          "target": "a2.c3.dlg.local_mode"
+        },
+        {
+          "label": "Relire la procédure",
+          "target": "a2.c3.dlg.local_relire"
+        },
+        {
+          "label": "Plus tard",
+          "target": "a2.c3.dlg.local_tard"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.local_mode",
+      "text_id": 1303024,
+      "speaker": "a2.c3.pnj.marin",
+      "map": "a2.c3.map.mine",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.known.delivery"
+          },
+          {
+            "flag": "a2.c3.known.limiter_plan"
+          },
+          {
+            "flag": "a2.c3.known.amendment"
+          },
+          {
+            "flag": "a2.c3.known.support_plate"
+          },
+          {
+            "flag": "a2.c3.known.command_cable"
+          },
+          {
+            "flag": "a2.c3.known.local_scale"
+          },
+          {
+            "flag": "a2.c3.known.iris_field_sheet"
+          }
+        ]
+      },
+      "section": "C3.4 — Mode local",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Quand tu seras prêt, mon",
+          "équipe applique la procédure"
+        ],
+        [
+          "du chantier. Le réglage local",
+          "est rétabli. Lis maintenant le"
+        ],
+        [
+          "résultat du test."
+        ]
+      ],
+      "entry_modes": [
+        "choix"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.done.local_mode"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.test_resultat",
+      "text_id": 1303025,
+      "speaker": "a2.c3.pnj.iris",
+      "map": "a2.c3.map.mine",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.done.local_mode"
+          }
+        ]
+      },
+      "section": "C3.4 — Mode local",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "À conditions égales, la",
+          "réponse a changé. Cela établit"
+        ],
+        [
+          "ce que faisait ce montage ici,",
+          "pas dans tout Hoenn."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.known.controlled_result"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.pierre_resultat",
+      "text_id": 1303026,
+      "speaker": "a2.c3.pnj.pierre",
+      "map": "a2.c3.map.mine",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.known.controlled_result"
+          }
+        ]
+      },
+      "section": "C3.4 — Mode local",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Une preuve locale solide vaut",
+          "mieux qu'une explication"
+        ],
+        [
+          "générale trop tôt."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.aster_entree",
+      "text_id": 1303027,
+      "speaker": "a2.c3.pnj.aster",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.known.controlled_result"
+          }
+        ]
+      },
+      "section": "C3.5 — Examen public",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "J'ai signé la modification.",
+          "Les anciens limiteurs ne"
+        ],
+        [
+          "prévoyaient pas ces",
+          "variations. Attendre comporte"
+        ],
+        [
+          "aussi un risque."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.pierre_objection",
+      "text_id": 1303028,
+      "speaker": "a2.c3.pnj.pierre",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.known.controlled_result"
+          }
+        ]
+      },
+      "section": "C3.5 — Examen public",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Vos équipes ont reçu une fiche",
+          "parlant seulement de suivi."
+        ],
+        [
+          "Elles ne pouvaient pas évaluer",
+          "ce qu'on leur demandait."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.aster_questions",
+      "text_id": 1303029,
+      "speaker": "a2.c3.pnj.aster",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.known.controlled_result"
+          }
+        ]
+      },
+      "section": "C3.5 — Examen public",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "J'ai fait simplifier les",
+          "fiches pour le déploiement. Je"
+        ],
+        [
+          "vois maintenant ce qu'elles",
+          "ont masqué. Que veux-tu"
+        ],
+        [
+          "demander ?"
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "choices": [
+        {
+          "label": "Le test",
+          "target": "a2.c3.dlg.aster_test"
+        },
+        {
+          "label": "Qui a choisi le risque ?",
+          "target": "a2.c3.dlg.aster_risque"
+        },
+        {
+          "label": "Pourquoi continuer ?",
+          "target": "a2.c3.dlg.aster_arret"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.aster_test",
+      "text_id": 1303030,
+      "speaker": "a2.c3.pnj.aster",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.known.controlled_result"
+          }
+        ]
+      },
+      "section": "C3.5 — Examen public",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Je ne conteste pas le résultat",
+          "local. Un arrêt général peut"
+        ],
+        [
+          "avoir des effets ailleurs ; il",
+          "faut les calculer."
+        ]
+      ],
+      "entry_modes": [
+        "choix"
+      ],
+      "next": "a2.c3.dlg.examen_note"
+    },
+    {
+      "id": "a2.c3.dlg.aster_risque",
+      "text_id": 1303031,
+      "speaker": "a2.c3.pnj.aster",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.known.controlled_result"
+          }
+        ]
+      },
+      "section": "C3.5 — Examen public",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Moi. J'ai accepté une",
+          "redistribution transitoire des"
+        ],
+        [
+          "contraintes, pensant ce coût",
+          "inférieur à une nouvelle"
+        ],
+        [
+          "catastrophe."
+        ]
+      ],
+      "entry_modes": [
+        "choix"
+      ],
+      "next": "a2.c3.dlg.examen_note"
+    },
+    {
+      "id": "a2.c3.dlg.aster_arret",
+      "text_id": 1303032,
+      "speaker": "a2.c3.pnj.aster",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.known.controlled_result"
+          }
+        ]
+      },
+      "section": "C3.5 — Examen public",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Le danger ne disparaît pas",
+          "avec l'instrument. Cherchons"
+        ],
+        [
+          "un arrêt qui protège aussi les",
+          "autres sites."
+        ]
+      ],
+      "entry_modes": [
+        "choix"
+      ],
+      "next": "a2.c3.dlg.examen_note"
+    },
+    {
+      "id": "a2.c3.dlg.examen_note",
+      "text_id": 1303033,
+      "speaker": "a2.c3.pnj.roxanne",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.known.controlled_result"
+          }
+        ]
+      },
+      "section": "C3.5 — Examen public",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "La note signée est publique :",
+          "maintien du programme malgré"
+        ],
+        [
+          "les écarts locaux, sous",
+          "responsabilité de la"
+        ],
+        [
+          "direction. Les personnes",
+          "exposées doivent pouvoir en"
+        ],
+        [
+          "discuter."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.known.risk_note"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.examen_fin",
+      "text_id": 1303034,
+      "speaker": "a2.c3.pnj.aster",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.known.risk_note"
+          }
+        ]
+      },
+      "section": "C3.5 — Examen public",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Joignez les relevés de",
+          "terrain. Ce module restera en"
+        ],
+        [
+          "mode local pendant l'examen.",
+          "Je ne renonce pas au"
+        ],
+        [
+          "programme."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.done.public_review"
+        },
+        {
+          "set_flag": "a2.c3.done.suspension_local"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.examen_suite",
+      "text_id": 1303035,
+      "speaker": "a2.c3.pnj.iris",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.done.public_review"
+          }
+        ]
+      },
+      "section": "C3.5 — Examen public",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Que les relevés de terrain",
+          "soient joints à chaque"
+        ],
+        [
+          "décision, pas résumés à notre",
+          "place."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.pierre_pistes",
+      "text_id": 1303036,
+      "speaker": "a2.c3.pnj.pierre",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.done.public_review"
+          }
+        ]
+      },
+      "section": "C3.5 — Examen public",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Nous avons une preuve et un",
+          "désaccord. Il faut examiner"
+        ],
+        [
+          "les alarmes de montagne et la",
+          "consommation du réseau"
+        ],
+        [
+          "électrique."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.roxanne_before",
+      "text_id": 1303037,
+      "speaker": "a2.c3.pnj.roxanne",
+      "map": "a2.c3.map.arene",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.done.public_review"
+          },
+          {
+            "flag": "a2.c3.done.suspension_local"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "before",
+      "boxes": [
+        [
+          "Une réponse doit pouvoir être",
+          "retrouvée. Appuie-toi sur ce"
+        ],
+        [
+          "que le combat t'apprend."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.roxanne_declined",
+      "text_id": 1303038,
+      "speaker": "a2.c3.pnj.roxanne",
+      "map": "a2.c3.map.arene",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.done.public_review"
+          },
+          {
+            "flag": "a2.c3.done.suspension_local"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "declined",
+      "boxes": [
+        [
+          "Entendu. Reviens quand tu",
+          "seras prêt."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.roxanne_retry",
+      "text_id": 1303039,
+      "speaker": "a2.c3.pnj.roxanne",
+      "map": "a2.c3.map.arene",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.done.public_review"
+          },
+          {
+            "flag": "a2.c3.done.suspension_local"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "retry",
+      "boxes": [
+        [
+          "Une nouvelle tentative ? Tes",
+          "observations sont toujours là."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.roxanne_player_defeated",
+      "text_id": 1303040,
+      "speaker": "a2.c3.pnj.roxanne",
+      "map": "a2.c3.map.arene",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.done.public_review"
+          },
+          {
+            "flag": "a2.c3.done.suspension_local"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "player_defeated",
+      "boxes": [
+        [
+          "Garde ce que tu as observé.",
+          "Le dossier reste ouvert."
+        ]
+      ],
+      "entry_modes": [
+        "resultat_combat"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.roxanne_trainer_defeated",
+      "text_id": 1303041,
+      "speaker": "a2.c3.pnj.roxanne",
+      "map": "a2.c3.map.arene",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.done.public_review"
+          },
+          {
+            "flag": "a2.c3.done.suspension_local"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "trainer_defeated",
+      "boxes": [
+        [
+          "Tu as bien lu le terrain.",
+          "Merci pour ce combat."
+        ]
+      ],
+      "entry_modes": [
+        "resultat_combat"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.battle.roxanne.won"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.roxanne_after",
+      "text_id": 1303042,
+      "speaker": "a2.c3.pnj.roxanne",
+      "map": "a2.c3.map.arene",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.battle.roxanne.won"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "after",
+      "boxes": [
+        [
+          "Je garde ce combat en mémoire.",
+          "Bonne route !"
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.remise",
+      "text_id": 1303043,
+      "speaker": "a2.c3.pnj.roxanne",
+      "map": "a2.c3.map.arene",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.known.delivery"
+          },
+          {
+            "flag": "a2.c3.known.limiter_plan"
+          },
+          {
+            "flag": "a2.c3.known.amendment"
+          },
+          {
+            "flag": "a2.c3.done.safety_checks.entry"
+          },
+          {
+            "flag": "a2.c3.done.safety_checks.load"
+          },
+          {
+            "flag": "a2.c3.done.safety_checks.exit"
+          },
+          {
+            "flag": "a2.c3.done.site_safe"
+          },
+          {
+            "flag": "a2.c3.known.support_plate"
+          },
+          {
+            "flag": "a2.c3.known.command_cable"
+          },
+          {
+            "flag": "a2.c3.known.local_scale"
+          },
+          {
+            "flag": "a2.c3.known.iris_field_sheet"
+          },
+          {
+            "flag": "a2.c3.done.local_mode"
+          },
+          {
+            "flag": "a2.c3.known.controlled_result"
+          },
+          {
+            "flag": "a2.c3.known.risk_note"
+          },
+          {
+            "flag": "a2.c3.done.public_review"
+          },
+          {
+            "flag": "a2.c3.done.suspension_local"
+          },
+          {
+            "flag": "a2.c3.battle.roxanne.won"
+          }
+        ]
+      },
+      "section": "C3.6 — Mémoire",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Tu as donné un sens aux",
+          "informations, puis tu as agi."
+        ],
+        [
+          "Voici la maîtrise Mémoire. Les",
+          "plans et le test resteront"
+        ],
+        [
+          "consultables."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.done.report"
+        },
+        {
+          "set_flag": "a2.m3"
+        }
+      ],
+      "atomic_group": "M3 et rapport, après victoire effective"
+    },
+    {
+      "id": "a2.c3.dlg.timmy_sortie",
+      "text_id": 1303044,
+      "speaker": "a2.c3.pnj.timmy",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.done.report"
+          }
+        ]
+      },
+      "section": "C3.6 — Mémoire",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Je pars vérifier le chemin des",
+          "refuges. Si tu prends l'autre"
+        ],
+        [
+          "piste, nous comparerons nos",
+          "relevés."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.pierre_sortie",
+      "text_id": 1303045,
+      "speaker": "a2.c3.pnj.pierre",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.done.report"
+          }
+        ]
+      },
+      "section": "C3.6 — Mémoire",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Tu peux commencer par les",
+          "alarmes ou par l'énergie. Nous"
+        ],
+        [
+          "allons nous répartir les",
+          "recherches."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.ouvrier_before",
+      "text_id": 1303046,
+      "speaker": "a2.c3.pnj.ouvrier",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "before",
+      "boxes": [
+        [
+          "Ouvrier en pause : Prêt pour",
+          "un combat ? Prends le temps de"
+        ],
+        [
+          "choisir."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.ouvrier_declined",
+      "text_id": 1303047,
+      "speaker": "a2.c3.pnj.ouvrier",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "declined",
+      "boxes": [
+        [
+          "Entendu. Reviens quand tu",
+          "seras prêt."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.ouvrier_retry",
+      "text_id": 1303048,
+      "speaker": "a2.c3.pnj.ouvrier",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "retry",
+      "boxes": [
+        [
+          "Une nouvelle tentative ? Tes",
+          "observations sont toujours là."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.ouvrier_player_defeated",
+      "text_id": 1303049,
+      "speaker": "a2.c3.pnj.ouvrier",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "player_defeated",
+      "boxes": [
+        [
+          "Repose ton équipe. Tu peux",
+          "revenir sans perdre tes notes."
+        ]
+      ],
+      "entry_modes": [
+        "resultat_combat"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.ouvrier_trainer_defeated",
+      "text_id": 1303050,
+      "speaker": "a2.c3.pnj.ouvrier",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "trainer_defeated",
+      "boxes": [
+        [
+          "Tu as bien lu le terrain.",
+          "Merci pour ce combat."
+        ]
+      ],
+      "entry_modes": [
+        "resultat_combat"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.battle.ouvrier.won"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.ouvrier_after",
+      "text_id": 1303051,
+      "speaker": "a2.c3.pnj.ouvrier",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.battle.ouvrier.won"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "after",
+      "boxes": [
+        [
+          "Je garde ce combat en mémoire.",
+          "Bonne route !"
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.randonneur_before",
+      "text_id": 1303052,
+      "speaker": "a2.c3.pnj.randonneur",
+      "map": "a2.c3.map.route",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "before",
+      "boxes": [
+        [
+          "Randonneur : Prêt pour un",
+          "combat ? Prends le temps de"
+        ],
+        [
+          "choisir."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.randonneur_declined",
+      "text_id": 1303053,
+      "speaker": "a2.c3.pnj.randonneur",
+      "map": "a2.c3.map.route",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "declined",
+      "boxes": [
+        [
+          "Entendu. Reviens quand tu",
+          "seras prêt."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.randonneur_retry",
+      "text_id": 1303054,
+      "speaker": "a2.c3.pnj.randonneur",
+      "map": "a2.c3.map.route",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "retry",
+      "boxes": [
+        [
+          "Une nouvelle tentative ? Tes",
+          "observations sont toujours là."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.randonneur_player_defeated",
+      "text_id": 1303055,
+      "speaker": "a2.c3.pnj.randonneur",
+      "map": "a2.c3.map.route",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "player_defeated",
+      "boxes": [
+        [
+          "Repose ton équipe. Tu peux",
+          "revenir sans perdre tes notes."
+        ]
+      ],
+      "entry_modes": [
+        "resultat_combat"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.randonneur_trainer_defeated",
+      "text_id": 1303056,
+      "speaker": "a2.c3.pnj.randonneur",
+      "map": "a2.c3.map.route",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "trainer_defeated",
+      "boxes": [
+        [
+          "Tu as bien lu le terrain.",
+          "Merci pour ce combat."
+        ]
+      ],
+      "entry_modes": [
+        "resultat_combat"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.battle.randonneur.won"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.randonneur_after",
+      "text_id": 1303057,
+      "speaker": "a2.c3.pnj.randonneur",
+      "map": "a2.c3.map.route",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.battle.randonneur.won"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "after",
+      "boxes": [
+        [
+          "Je garde ce combat en mémoire.",
+          "Bonne route !"
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.technicien_before",
+      "text_id": 1303058,
+      "speaker": "a2.c3.pnj.technicien",
+      "map": "a2.c3.map.mine",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "before",
+      "boxes": [
+        [
+          "Technicien de chantier : Prêt",
+          "pour un combat ? Prends le"
+        ],
+        [
+          "temps de choisir."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.technicien_declined",
+      "text_id": 1303059,
+      "speaker": "a2.c3.pnj.technicien",
+      "map": "a2.c3.map.mine",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "declined",
+      "boxes": [
+        [
+          "Entendu. Reviens quand tu",
+          "seras prêt."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.technicien_retry",
+      "text_id": 1303060,
+      "speaker": "a2.c3.pnj.technicien",
+      "map": "a2.c3.map.mine",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "retry",
+      "boxes": [
+        [
+          "Une nouvelle tentative ? Tes",
+          "observations sont toujours là."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.technicien_player_defeated",
+      "text_id": 1303061,
+      "speaker": "a2.c3.pnj.technicien",
+      "map": "a2.c3.map.mine",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "player_defeated",
+      "boxes": [
+        [
+          "Repose ton équipe. Tu peux",
+          "revenir sans perdre tes notes."
+        ]
+      ],
+      "entry_modes": [
+        "resultat_combat"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.technicien_trainer_defeated",
+      "text_id": 1303062,
+      "speaker": "a2.c3.pnj.technicien",
+      "map": "a2.c3.map.mine",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "trainer_defeated",
+      "boxes": [
+        [
+          "Tu as bien lu le terrain.",
+          "Merci pour ce combat."
+        ]
+      ],
+      "entry_modes": [
+        "resultat_combat"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.battle.technicien.won"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.technicien_after",
+      "text_id": 1303063,
+      "speaker": "a2.c3.pnj.technicien",
+      "map": "a2.c3.map.mine",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.battle.technicien.won"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "after",
+      "boxes": [
+        [
+          "Je garde ce combat en mémoire.",
+          "Bonne route !"
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.C3Q1_active",
+      "text_id": 1303064,
+      "speaker": "a2.c3.pnj.marin",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          }
+        ]
+      },
+      "section": "C3Q1 — Les noms sur la plaque",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Cette plaque a changé de",
+          "place. Élise conserve les noms"
+        ],
+        [
+          "complets de l'équipe de remise",
+          "en état."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.quest.C3Q1.active"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.journal_C3Q1_0",
+      "text_id": 1303065,
+      "speaker": "a2.c3.pnj.carnet",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.quest.C3Q1.active"
+          }
+        ]
+      },
+      "section": "Carnet C3Q1",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "En cours : Voici une copie du",
+          "registre."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.C3Q1_register_read",
+      "text_id": 1303066,
+      "speaker": "a2.c3.pnj.elise",
+      "map": "a2.c3.map.archives",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.quest.C3Q1.active"
+          }
+        ]
+      },
+      "section": "C3Q1 — Les noms sur la plaque",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Voici une copie du registre.",
+          "La date et les deux initiales"
+        ],
+        [
+          "sont encore lisibles sur la",
+          "plaque."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.quest.C3Q1.register_read"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.journal_C3Q1_1",
+      "text_id": 1303067,
+      "speaker": "a2.c3.pnj.carnet",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.quest.C3Q1.register_read"
+          }
+        ]
+      },
+      "section": "Carnet C3Q1",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "En cours : Les deux initiales",
+          "et la date correspondent au"
+        ],
+        [
+          "registre."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.C3Q1_names_checked",
+      "text_id": 1303068,
+      "speaker": "a2.c3.pnj.notes",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.quest.C3Q1.register_read"
+          }
+        ]
+      },
+      "section": "C3Q1 — Les noms sur la plaque",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Les deux initiales et la date",
+          "correspondent au registre. Les"
+        ],
+        [
+          "noms sont complets."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.quest.C3Q1.names_checked"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.journal_C3Q1_2",
+      "text_id": 1303069,
+      "speaker": "a2.c3.pnj.carnet",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.quest.C3Q1.names_checked"
+          }
+        ]
+      },
+      "section": "Carnet C3Q1",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "À rendre : Mon équipe fixe la",
+          "plaque près du passage sûr."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.C3Q1_done",
+      "text_id": 1303070,
+      "speaker": "a2.c3.pnj.marin",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.quest.C3Q1.names_checked"
+          }
+        ]
+      },
+      "section": "C3Q1 — Les noms sur la plaque",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Mon équipe fixe la plaque près",
+          "du passage sûr. Il faut"
+        ],
+        [
+          "parfois un nom pour se",
+          "souvenir du travail."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.quest.C3Q1.done"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.journal_C3Q1_3",
+      "text_id": 1303071,
+      "speaker": "a2.c3.pnj.carnet",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.quest.C3Q1.done"
+          }
+        ]
+      },
+      "section": "Carnet C3Q1",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "Terminé : La demande est",
+          "close."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.C3Q2_active",
+      "text_id": 1303072,
+      "speaker": "a2.c3.pnj.employee",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          }
+        ]
+      },
+      "section": "C3Q2 — La caisse sans destination",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Le client a annulé",
+          "l'installation. La caisse est"
+        ],
+        [
+          "revenue fermée, sans consigne.",
+          "Il faut demander avant de la"
+        ],
+        [
+          "remettre en circuit."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.quest.C3Q2.active"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.journal_C3Q2_0",
+      "text_id": 1303073,
+      "speaker": "a2.c3.pnj.carnet",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.quest.C3Q2.active"
+          }
+        ]
+      },
+      "section": "Carnet C3Q2",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "En cours : Le numéro de",
+          "transport correspond à ce"
+        ],
+        [
+          "dossier annulé."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.C3Q2_file_matched",
+      "text_id": 1303074,
+      "speaker": "a2.c3.pnj.elise",
+      "map": "a2.c3.map.archives",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.quest.C3Q2.active"
+          }
+        ]
+      },
+      "section": "C3Q2 — La caisse sans destination",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Le numéro de transport",
+          "correspond à ce dossier"
+        ],
+        [
+          "annulé."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.quest.C3Q2.file_matched"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.journal_C3Q2_1",
+      "text_id": 1303075,
+      "speaker": "a2.c3.pnj.carnet",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.quest.C3Q2.file_matched"
+          }
+        ]
+      },
+      "section": "Carnet C3Q2",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "En cours : Cette caisse n'a",
+          "jamais été installée."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.C3Q2_unused_confirmed",
+      "text_id": 1303076,
+      "speaker": "a2.c3.pnj.marin",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.quest.C3Q2.file_matched"
+          }
+        ]
+      },
+      "section": "C3Q2 — La caisse sans destination",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Cette caisse n'a jamais été",
+          "installée. Elle doit aller en"
+        ],
+        [
+          "réserve de contrôle."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.quest.C3Q2.unused_confirmed"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.journal_C3Q2_2",
+      "text_id": 1303077,
+      "speaker": "a2.c3.pnj.carnet",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.quest.C3Q2.unused_confirmed"
+          }
+        ]
+      },
+      "section": "Carnet C3Q2",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "À rendre : Elle attendra en",
+          "réserve avec son historique."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.C3Q2_done",
+      "text_id": 1303078,
+      "speaker": "a2.c3.pnj.employee",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.quest.C3Q2.unused_confirmed"
+          }
+        ]
+      },
+      "section": "C3Q2 — La caisse sans destination",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Elle attendra en réserve avec",
+          "son historique. Nous savons"
+        ],
+        [
+          "pourquoi elle n'est pas",
+          "repartie."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.quest.C3Q2.done"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.journal_C3Q2_3",
+      "text_id": 1303079,
+      "speaker": "a2.c3.pnj.carnet",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.quest.C3Q2.done"
+          }
+        ]
+      },
+      "section": "Carnet C3Q2",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "Terminé : La demande est",
+          "close."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.C3Q3_active",
+      "text_id": 1303080,
+      "speaker": "a2.c3.pnj.timmy",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.done.site_safe"
+          }
+        ]
+      },
+      "section": "C3Q3 — Une mesure pour demain",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Comment saura-t-on que ce lieu",
+          "a changé ? Notons deux points"
+        ],
+        [
+          "stables et une légende pour",
+          "les retrouver."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.quest.C3Q3.active"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.journal_C3Q3_0",
+      "text_id": 1303081,
+      "speaker": "a2.c3.pnj.carnet",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.quest.C3Q3.active"
+          }
+        ]
+      },
+      "section": "Carnet C3Q3",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "En cours : La distance entre",
+          "les deux repères stables est"
+        ],
+        [
+          "consignée."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.C3Q3_stable_points_read",
+      "text_id": 1303082,
+      "speaker": "a2.c3.pnj.notes",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.quest.C3Q3.active"
+          }
+        ]
+      },
+      "section": "C3Q3 — Une mesure pour demain",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "La distance entre les deux",
+          "repères stables est consignée."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.quest.C3Q3.stable_points_read"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.journal_C3Q3_1",
+      "text_id": 1303083,
+      "speaker": "a2.c3.pnj.carnet",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.quest.C3Q3.stable_points_read"
+          }
+        ]
+      },
+      "section": "Carnet C3Q3",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "En cours : J'ajoute une",
+          "légende au croquis."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.C3Q3_legend_written",
+      "text_id": 1303084,
+      "speaker": "a2.c3.pnj.timmy",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.quest.C3Q3.stable_points_read"
+          }
+        ]
+      },
+      "section": "C3Q3 — Une mesure pour demain",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "J'ajoute une légende au",
+          "croquis. Demandons à Marin si"
+        ],
+        [
+          "cet emplacement restera",
+          "accessible."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.quest.C3Q3.legend_written"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.journal_C3Q3_2",
+      "text_id": 1303085,
+      "speaker": "a2.c3.pnj.carnet",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.quest.C3Q3.legend_written"
+          }
+        ]
+      },
+      "section": "Carnet C3Q3",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "En cours : Le premier point",
+          "gêne le stockage quotidien."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.C3Q3_worker_review",
+      "text_id": 1303086,
+      "speaker": "a2.c3.pnj.marin",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.quest.C3Q3.legend_written"
+          }
+        ]
+      },
+      "section": "C3Q3 — Une mesure pour demain",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Le premier point gêne le",
+          "stockage quotidien. Celui-ci"
+        ],
+        [
+          "conviendra mieux aux ouvriers."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.quest.C3Q3.worker_review"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.journal_C3Q3_3",
+      "text_id": 1303087,
+      "speaker": "a2.c3.pnj.carnet",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.quest.C3Q3.worker_review"
+          }
+        ]
+      },
+      "section": "Carnet C3Q3",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "À rendre : Je pensais au",
+          "voyageur ; Marin a pensé à son"
+        ],
+        [
+          "équipe."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.C3Q3_done",
+      "text_id": 1303088,
+      "speaker": "a2.c3.pnj.timmy",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m2"
+          },
+          {
+            "flag": "a2.c3.quest.C3Q3.worker_review"
+          }
+        ]
+      },
+      "section": "C3Q3 — Une mesure pour demain",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Je pensais au voyageur ; Marin",
+          "a pensé à son équipe. Voici un"
+        ],
+        [
+          "double signé de notre relevé."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c3.quest.C3Q3.done"
+        }
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.journal_C3Q3_4",
+      "text_id": 1303089,
+      "speaker": "a2.c3.pnj.carnet",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.quest.C3Q3.done"
+          }
+        ]
+      },
+      "section": "Carnet C3Q3",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "Terminé : La demande est",
+          "close."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.panneau_devon",
+      "text_id": 1303090,
+      "speaker": "a2.c3.pnj.panneau",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "flag": "a2.m2"
+      },
+      "section": "Panneaux et vie locale",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Tableau public : livraisons et",
+          "horaires. Aucun colis privé"
+        ],
+        [
+          "n'est exposé."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.panneau_entree",
+      "text_id": 1303091,
+      "speaker": "a2.c3.pnj.panneau",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "flag": "a2.m2"
+      },
+      "section": "Panneaux et vie locale",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Chantier : visite accompagnée",
+          "avec autorisation. Le retour"
+        ],
+        [
+          "reste libre."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.repere_route",
+      "text_id": 1303092,
+      "speaker": "a2.c3.pnj.notes",
+      "map": "a2.c3.map.route",
+      "condition": {
+        "flag": "a2.m2"
+      },
+      "section": "Panneaux et vie locale",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Une roche immobile sert de",
+          "référence aux deux visées. La"
+        ],
+        [
+          "balise est désalignée ; cela",
+          "ne prouve pas la cause."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.plan_mine",
+      "text_id": 1303093,
+      "speaker": "a2.c3.pnj.panneau",
+      "map": "a2.c3.map.mine",
+      "condition": {
+        "flag": "a2.m2"
+      },
+      "section": "Panneaux et vie locale",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Plan local : conserver la",
+          "décharge et le chemin de"
+        ],
+        [
+          "sortie. L'équipe conduit les",
+          "opérations."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.couleur1",
+      "text_id": 1303094,
+      "speaker": "a2.c3.pnj.eleve",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "flag": "a2.m2"
+      },
+      "section": "Panneaux et vie locale",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Je copie les titres des plans.",
+          "Mon écriture change plus vite"
+        ],
+        [
+          "que la pierre !"
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.couleur2",
+      "text_id": 1303095,
+      "speaker": "a2.c3.pnj.passante",
+      "map": "a2.c3.map.route",
+      "condition": {
+        "flag": "a2.m2"
+      },
+      "section": "Panneaux et vie locale",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Par temps clair, je reconnais",
+          "cette roche avant de voir la"
+        ],
+        [
+          "ville."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.couleur3",
+      "text_id": 1303096,
+      "speaker": "a2.c3.pnj.ouvriere",
+      "map": "a2.c3.map.entree",
+      "condition": {
+        "flag": "a2.m2"
+      },
+      "section": "Panneaux et vie locale",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Nous laissons toujours un",
+          "passage pour ceux qui rentrent"
+        ],
+        [
+          "après nous."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.couleur4",
+      "text_id": 1303097,
+      "speaker": "a2.c3.pnj.archiviste",
+      "map": "a2.c3.map.archives",
+      "condition": {
+        "flag": "a2.m2"
+      },
+      "section": "Panneaux et vie locale",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Une date au crayon peut être",
+          "utile. Je note aussi qui l'a"
+        ],
+        [
+          "ajoutée."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.journal_m_0",
+      "text_id": 1303098,
+      "speaker": "a2.c3.pnj.carnet",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.done.briefing"
+          }
+        ]
+      },
+      "section": "Carnet principal",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "Comparer les archives Devon et",
+          "le montage du chantier."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.journal_m_1",
+      "text_id": 1303099,
+      "speaker": "a2.c3.pnj.carnet",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.done.site_safe"
+          }
+        ]
+      },
+      "section": "Carnet principal",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "Inspecter le montage et",
+          "conserver chaque observation."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.journal_m_2",
+      "text_id": 1303100,
+      "speaker": "a2.c3.pnj.carnet",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.done.local_mode"
+          }
+        ]
+      },
+      "section": "Carnet principal",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "Lire le résultat du test",
+          "contrôlé."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.journal_m_3",
+      "text_id": 1303101,
+      "speaker": "a2.c3.pnj.carnet",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.known.controlled_result"
+          }
+        ]
+      },
+      "section": "Carnet principal",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "Présenter les preuves à",
+          "Roxanne et à Pierre."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.journal_m_4",
+      "text_id": 1303102,
+      "speaker": "a2.c3.pnj.carnet",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.done.public_review"
+          }
+        ]
+      },
+      "section": "Carnet principal",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "Relever l'épreuve de maîtrise",
+          "de Roxanne."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.journal_m_5",
+      "text_id": 1303103,
+      "speaker": "a2.c3.pnj.carnet",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.done.report"
+          }
+        ]
+      },
+      "section": "Carnet principal",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "Choisir entre les alarmes et",
+          "l'enquête sur l'énergie."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.local_relire",
+      "text_id": 1303104,
+      "speaker": "a2.c3.pnj.marin",
+      "map": "a2.c3.map.mine",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.known.delivery"
+          },
+          {
+            "flag": "a2.c3.known.limiter_plan"
+          },
+          {
+            "flag": "a2.c3.known.amendment"
+          },
+          {
+            "flag": "a2.c3.known.support_plate"
+          },
+          {
+            "flag": "a2.c3.known.command_cable"
+          },
+          {
+            "flag": "a2.c3.known.local_scale"
+          },
+          {
+            "flag": "a2.c3.known.iris_field_sheet"
+          }
+        ]
+      },
+      "section": "C3.4 — Mode local",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "L'équipe retire la commande",
+          "distante et conserve la"
+        ],
+        [
+          "décharge locale. Le résultat",
+          "sera lu après l'essai."
+        ]
+      ],
+      "entry_modes": [
+        "choix"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.local_tard",
+      "text_id": 1303105,
+      "speaker": "a2.c3.pnj.marin",
+      "map": "a2.c3.map.mine",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.known.delivery"
+          },
+          {
+            "flag": "a2.c3.known.limiter_plan"
+          },
+          {
+            "flag": "a2.c3.known.amendment"
+          },
+          {
+            "flag": "a2.c3.known.support_plate"
+          },
+          {
+            "flag": "a2.c3.known.command_cable"
+          },
+          {
+            "flag": "a2.c3.known.local_scale"
+          },
+          {
+            "flag": "a2.c3.known.iris_field_sheet"
+          }
+        ]
+      },
+      "section": "C3.4 — Mode local",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "La procédure reste ici.",
+          "Reviens quand tu seras prêt."
+        ]
+      ],
+      "entry_modes": [
+        "choix"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.journal_m_etat_archives",
+      "text_id": 1303106,
+      "speaker": "a2.c3.pnj.carnet",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.known.delivery"
+          },
+          {
+            "flag": "a2.c3.known.limiter_plan"
+          },
+          {
+            "flag": "a2.c3.known.amendment"
+          }
+        ]
+      },
+      "section": "Carnet principal",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "Archives complètes. Inspecte",
+          "le montage avec Marin."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.journal_m_etat_terrain",
+      "text_id": 1303107,
+      "speaker": "a2.c3.pnj.carnet",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.known.support_plate"
+          },
+          {
+            "flag": "a2.c3.known.command_cable"
+          },
+          {
+            "flag": "a2.c3.known.local_scale"
+          },
+          {
+            "flag": "a2.c3.known.iris_field_sheet"
+          }
+        ]
+      },
+      "section": "Carnet principal",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "Montage relevé. Retrouve les",
+          "versions des plans."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c3.dlg.journal_m_etat_deux",
+      "text_id": 1303108,
+      "speaker": "a2.c3.pnj.carnet",
+      "map": "a2.c3.map.devon",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c3.known.delivery"
+          },
+          {
+            "flag": "a2.c3.known.limiter_plan"
+          },
+          {
+            "flag": "a2.c3.known.amendment"
+          },
+          {
+            "flag": "a2.c3.known.support_plate"
+          },
+          {
+            "flag": "a2.c3.known.command_cable"
+          },
+          {
+            "flag": "a2.c3.known.local_scale"
+          },
+          {
+            "flag": "a2.c3.known.iris_field_sheet"
+          }
+        ]
+      },
+      "section": "Carnet principal",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "Compare les versions et",
+          "prépare le mode local avec"
+        ],
+        [
+          "l'équipe."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    }
+  ],
+  "condition_contract": {
+    "operators": {
+      "flag": "booléen vrai",
+      "not_flag": "booléen faux",
+      "all": "toutes les conditions",
+      "any": "au moins une condition",
+      "not": "négation"
+    },
+    "defaults": "Flag absent : faux. Les effets sont proposés à la clôture du dialogue, idempotents.",
+    "events": "Un résultat de combat exige le signal effectif correspondant ; les conditions seules ne déclenchent rien.",
+    "priority": "Progression et quête avant couleur locale ; une suite interne ne se présente pas comme interaction.",
+    "scope": "Aucun script, allocation native, carte ou récompense ne résulte de ce catalogue."
+  },
+  "battle_catalog": [
+    {
+      "speaker": "a2.c3.pnj.roxanne",
+      "optional": false,
+      "dialogues": {
+        "before": "a2.c3.dlg.roxanne_before",
+        "declined": "a2.c3.dlg.roxanne_declined",
+        "retry": "a2.c3.dlg.roxanne_retry",
+        "player_defeated": "a2.c3.dlg.roxanne_player_defeated",
+        "trainer_defeated": "a2.c3.dlg.roxanne_trainer_defeated",
+        "after": "a2.c3.dlg.roxanne_after"
+      }
+    },
+    {
+      "speaker": "a2.c3.pnj.ouvrier",
+      "optional": true,
+      "dialogues": {
+        "before": "a2.c3.dlg.ouvrier_before",
+        "declined": "a2.c3.dlg.ouvrier_declined",
+        "retry": "a2.c3.dlg.ouvrier_retry",
+        "player_defeated": "a2.c3.dlg.ouvrier_player_defeated",
+        "trainer_defeated": "a2.c3.dlg.ouvrier_trainer_defeated",
+        "after": "a2.c3.dlg.ouvrier_after"
+      }
+    },
+    {
+      "speaker": "a2.c3.pnj.randonneur",
+      "optional": true,
+      "dialogues": {
+        "before": "a2.c3.dlg.randonneur_before",
+        "declined": "a2.c3.dlg.randonneur_declined",
+        "retry": "a2.c3.dlg.randonneur_retry",
+        "player_defeated": "a2.c3.dlg.randonneur_player_defeated",
+        "trainer_defeated": "a2.c3.dlg.randonneur_trainer_defeated",
+        "after": "a2.c3.dlg.randonneur_after"
+      }
+    },
+    {
+      "speaker": "a2.c3.pnj.technicien",
+      "optional": true,
+      "dialogues": {
+        "before": "a2.c3.dlg.technicien_before",
+        "declined": "a2.c3.dlg.technicien_declined",
+        "retry": "a2.c3.dlg.technicien_retry",
+        "player_defeated": "a2.c3.dlg.technicien_player_defeated",
+        "trainer_defeated": "a2.c3.dlg.technicien_trainer_defeated",
+        "after": "a2.c3.dlg.technicien_after"
+      }
+    }
+  ],
+  "journal": {
+    "selection": "Par quête découverte, afficher la condition vraie de priorité la plus élevée ; aucun défaut pour une quête absente.",
+    "entries": [
+      {
+        "quest": "C3Q1",
+        "priority": 10,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c3.quest.C3Q1.active"
+            }
+          ]
+        },
+        "dialogue": "a2.c3.dlg.journal_C3Q1_0"
+      },
+      {
+        "quest": "C3Q1",
+        "priority": 20,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c3.quest.C3Q1.register_read"
+            }
+          ]
+        },
+        "dialogue": "a2.c3.dlg.journal_C3Q1_1"
+      },
+      {
+        "quest": "C3Q1",
+        "priority": 30,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c3.quest.C3Q1.names_checked"
+            }
+          ]
+        },
+        "dialogue": "a2.c3.dlg.journal_C3Q1_2"
+      },
+      {
+        "quest": "C3Q1",
+        "priority": 40,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c3.quest.C3Q1.done"
+            }
+          ]
+        },
+        "dialogue": "a2.c3.dlg.journal_C3Q1_3"
+      },
+      {
+        "quest": "C3Q2",
+        "priority": 10,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c3.quest.C3Q2.active"
+            }
+          ]
+        },
+        "dialogue": "a2.c3.dlg.journal_C3Q2_0"
+      },
+      {
+        "quest": "C3Q2",
+        "priority": 20,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c3.quest.C3Q2.file_matched"
+            }
+          ]
+        },
+        "dialogue": "a2.c3.dlg.journal_C3Q2_1"
+      },
+      {
+        "quest": "C3Q2",
+        "priority": 30,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c3.quest.C3Q2.unused_confirmed"
+            }
+          ]
+        },
+        "dialogue": "a2.c3.dlg.journal_C3Q2_2"
+      },
+      {
+        "quest": "C3Q2",
+        "priority": 40,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c3.quest.C3Q2.done"
+            }
+          ]
+        },
+        "dialogue": "a2.c3.dlg.journal_C3Q2_3"
+      },
+      {
+        "quest": "C3Q3",
+        "priority": 10,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c3.quest.C3Q3.active"
+            }
+          ]
+        },
+        "dialogue": "a2.c3.dlg.journal_C3Q3_0"
+      },
+      {
+        "quest": "C3Q3",
+        "priority": 20,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c3.quest.C3Q3.stable_points_read"
+            }
+          ]
+        },
+        "dialogue": "a2.c3.dlg.journal_C3Q3_1"
+      },
+      {
+        "quest": "C3Q3",
+        "priority": 30,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c3.quest.C3Q3.legend_written"
+            }
+          ]
+        },
+        "dialogue": "a2.c3.dlg.journal_C3Q3_2"
+      },
+      {
+        "quest": "C3Q3",
+        "priority": 40,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c3.quest.C3Q3.worker_review"
+            }
+          ]
+        },
+        "dialogue": "a2.c3.dlg.journal_C3Q3_3"
+      },
+      {
+        "quest": "C3Q3",
+        "priority": 50,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c3.quest.C3Q3.done"
+            }
+          ]
+        },
+        "dialogue": "a2.c3.dlg.journal_C3Q3_4"
+      },
+      {
+        "quest": "C3-M",
+        "priority": 10,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c3.done.briefing"
+            }
+          ]
+        },
+        "dialogue": "a2.c3.dlg.journal_m_0"
+      },
+      {
+        "quest": "C3-M",
+        "priority": 20,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c3.done.site_safe"
+            }
+          ]
+        },
+        "dialogue": "a2.c3.dlg.journal_m_1"
+      },
+      {
+        "quest": "C3-M",
+        "priority": 30,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c3.done.local_mode"
+            }
+          ]
+        },
+        "dialogue": "a2.c3.dlg.journal_m_2"
+      },
+      {
+        "quest": "C3-M",
+        "priority": 40,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c3.known.controlled_result"
+            }
+          ]
+        },
+        "dialogue": "a2.c3.dlg.journal_m_3"
+      },
+      {
+        "quest": "C3-M",
+        "priority": 50,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c3.done.public_review"
+            }
+          ]
+        },
+        "dialogue": "a2.c3.dlg.journal_m_4"
+      },
+      {
+        "quest": "C3-M",
+        "priority": 60,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c3.done.report"
+            }
+          ]
+        },
+        "dialogue": "a2.c3.dlg.journal_m_5"
+      },
+      {
+        "quest": "C3-M",
+        "priority": 20,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c3.known.delivery"
+            },
+            {
+              "flag": "a2.c3.known.limiter_plan"
+            },
+            {
+              "flag": "a2.c3.known.amendment"
+            }
+          ]
+        },
+        "dialogue": "a2.c3.dlg.journal_m_etat_archives"
+      },
+      {
+        "quest": "C3-M",
+        "priority": 30,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c3.known.support_plate"
+            },
+            {
+              "flag": "a2.c3.known.command_cable"
+            },
+            {
+              "flag": "a2.c3.known.local_scale"
+            },
+            {
+              "flag": "a2.c3.known.iris_field_sheet"
+            }
+          ]
+        },
+        "dialogue": "a2.c3.dlg.journal_m_etat_terrain"
+      },
+      {
+        "quest": "C3-M",
+        "priority": 35,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c3.known.delivery"
+            },
+            {
+              "flag": "a2.c3.known.limiter_plan"
+            },
+            {
+              "flag": "a2.c3.known.amendment"
+            },
+            {
+              "flag": "a2.c3.known.support_plate"
+            },
+            {
+              "flag": "a2.c3.known.command_cable"
+            },
+            {
+              "flag": "a2.c3.known.local_scale"
+            },
+            {
+              "flag": "a2.c3.known.iris_field_sheet"
+            }
+          ]
+        },
+        "dialogue": "a2.c3.dlg.journal_m_etat_deux"
+      }
+    ],
+    "history": []
+  },
+  "progression_contract": {
+    "main_dependencies": [
+      "done.briefing",
+      "known.delivery",
+      "known.limiter_plan",
+      "known.amendment",
+      "done.safety_checks.entry",
+      "done.safety_checks.load",
+      "done.safety_checks.exit",
+      "done.site_safe",
+      "known.support_plate",
+      "known.command_cable",
+      "known.local_scale",
+      "known.iris_field_sheet",
+      "done.local_mode",
+      "known.controlled_result",
+      "known.risk_note",
+      "done.public_review",
+      "done.suspension_local",
+      "done.report"
+    ],
+    "secondary_required": false,
+    "completion": "La maîtrise exige toutes les étapes principales et une victoire effective, puis une remise atomique avec le rapport. Les observations persistent après départ ou défaite.",
+    "integration": "Menus, vérifications et séquences sont des propositions éditoriales à intégrer et tester."
+  },
+  "integration_limits": [
+    "Conditions, effets, choix et journal non interprétés par ee_validate.",
+    "Liaisons, placement, sauvegarde, largeur en pixels et rendu en jeu à qualifier.",
+    "Les personnages et lieux proposés ne sont pas alloués."
+  ],
+  "logical_flags": [
+    "a2.c3.battle.ouvrier.won",
+    "a2.c3.battle.randonneur.won",
+    "a2.c3.battle.roxanne.won",
+    "a2.c3.battle.technicien.won",
+    "a2.c3.done.briefing",
+    "a2.c3.done.local_mode",
+    "a2.c3.done.public_review",
+    "a2.c3.done.report",
+    "a2.c3.done.safety_checks.entry",
+    "a2.c3.done.safety_checks.exit",
+    "a2.c3.done.safety_checks.load",
+    "a2.c3.done.site_safe",
+    "a2.c3.done.suspension_local",
+    "a2.c3.known.amendment",
+    "a2.c3.known.command_cable",
+    "a2.c3.known.controlled_result",
+    "a2.c3.known.delivery",
+    "a2.c3.known.iris_field_sheet",
+    "a2.c3.known.limiter_plan",
+    "a2.c3.known.local_scale",
+    "a2.c3.known.risk_note",
+    "a2.c3.known.support_plate",
+    "a2.c3.quest.C3Q1.active",
+    "a2.c3.quest.C3Q1.done",
+    "a2.c3.quest.C3Q1.names_checked",
+    "a2.c3.quest.C3Q1.register_read",
+    "a2.c3.quest.C3Q2.active",
+    "a2.c3.quest.C3Q2.done",
+    "a2.c3.quest.C3Q2.file_matched",
+    "a2.c3.quest.C3Q2.unused_confirmed",
+    "a2.c3.quest.C3Q3.active",
+    "a2.c3.quest.C3Q3.done",
+    "a2.c3.quest.C3Q3.legend_written",
+    "a2.c3.quest.C3Q3.stable_points_read",
+    "a2.c3.quest.C3Q3.worker_review",
+    "a2.m3"
+  ],
+  "logical_states": {},
+  "display_note": "Lignes de 30 caractères au plus par précaution ; largeur réelle non mesurée."
+}
