@@ -356,7 +356,12 @@ class Emitter:
             self.put('setobjectxy %s, %d, %d' % (n.localid(v['object']), v['x'], v['y']))
             self.put('setobjectxyperm %s, %d, %d' % (n.localid(v['object']), v['x'], v['y']))
         elif k == 'stop':
-            self.put('goto %s' % ctx['end'])
+            if v == 'vanilla':
+                if not ctx.get('vanilla'):
+                    raise QuestError("stop: 'vanilla' n'existe que dans un crochet d'objet vanilla")
+                self.put('goto %s' % ctx['vanilla'])
+            else:
+                self.put('goto %s' % ctx['end'])
         else:
             raise QuestError('action inconnue : %s' % k)
 
@@ -1587,7 +1592,7 @@ def shared_scripts(pack, names, ctx, charmap, encode_text_block, hooks):
             em.mark(t)
             em.put('goto %s_Run' % label)
             out.append('%s::\n%s\n' % (label, '\n'.join(em.lines)))
-            out.append(compile_script(names, label + '_Run', hk['script'], actx, 'npc'))
+            out.append(compile_script(names, label + '_Run', hk['script'], dict(actx, vanilla=hk['object']), 'npc'))
         visible = [o for o in ad.get('npcs', []) if 'visible_if' in o]
         if visible:
             part = names.obj_label('A%d' % i, 'visible')

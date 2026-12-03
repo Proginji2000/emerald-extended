@@ -196,6 +196,17 @@ class PassageV2(unittest.TestCase):
             data = ee_quest.adapt_vanilla_map_json(data, p['adapters'][3], 3, names)
         self.assertEqual(data['object_events'], [{'local_id': 'LOCALID_BIRCH', 'script': 'EeQ_Passage_A3_Seko'}])
 
+    def test_stop_vanilla_only_in_object_hook(self):
+        names = ee_quest.Names(load())
+        with self.assertRaises(ee_quest.QuestError):
+            ee_quest.compile_script(names, 'L', [{'stop': 'vanilla'}], {}, 'npc')
+        out = ee_quest.compile_script(names, 'L', [{'stop': 'vanilla'}], {'vanilla': 'V_Obj'}, 'npc')
+        self.assertIn('\tgoto V_Obj\n', out)
+
+    def test_lab_refusal_hands_back_to_vanilla(self):
+        no = [a for a in str(load()['adapters'][3]['object_hooks'][0]).split('seko_refus')[1:2]]
+        self.assertIn("'stop': 'vanilla'", no[0])
+
 
 if __name__ == '__main__':
     unittest.main()

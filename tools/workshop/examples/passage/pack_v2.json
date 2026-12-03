@@ -1452,6 +1452,9 @@
                 "no": [
                   {
                     "msg": "seko_refus"
+                  },
+                  {
+                    "stop": "vanilla"
                   }
                 ]
               }
