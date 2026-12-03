@@ -1,0 +1,4315 @@
+{
+  "schema": 1,
+  "id": "act2_ch02_dialogues",
+  "title_fr": "Ce que garde la côte",
+  "status": "proposition locale non intégrée",
+  "language": "fr",
+  "format_note": "Boîtes de deux lignes au maximum ; identifiants et états virtuels non alloués.",
+  "sources": [
+    "docs/act2/story/CHAPTERS_01_03.md",
+    "docs/act2/story/CAST.md",
+    "docs/act2/level/CHAPTERS_01_02.md",
+    "docs/act2/level/CHAPTERS_03_04.md",
+    "docs/act2/story/dialogues/ch01_dialogues.json"
+  ],
+  "registry": {
+    "flags": [],
+    "vars": [],
+    "trainers": [],
+    "texts": [
+      1302000,
+      1302001,
+      1302002,
+      1302003,
+      1302004,
+      1302005,
+      1302006,
+      1302007,
+      1302008,
+      1302009,
+      1302010,
+      1302011,
+      1302012,
+      1302013,
+      1302014,
+      1302015,
+      1302016,
+      1302017,
+      1302018,
+      1302019,
+      1302020,
+      1302021,
+      1302022,
+      1302023,
+      1302024,
+      1302025,
+      1302026,
+      1302027,
+      1302028,
+      1302029,
+      1302030,
+      1302031,
+      1302032,
+      1302033,
+      1302034,
+      1302035,
+      1302036,
+      1302037,
+      1302038,
+      1302039,
+      1302040,
+      1302041,
+      1302042,
+      1302043,
+      1302044,
+      1302045,
+      1302046,
+      1302047,
+      1302048,
+      1302049,
+      1302050,
+      1302051,
+      1302052,
+      1302053,
+      1302054,
+      1302055,
+      1302056,
+      1302057,
+      1302058,
+      1302059,
+      1302060,
+      1302061,
+      1302062,
+      1302063,
+      1302064,
+      1302065,
+      1302066,
+      1302067,
+      1302068,
+      1302069,
+      1302070,
+      1302071,
+      1302072,
+      1302073,
+      1302074,
+      1302075,
+      1302076,
+      1302077,
+      1302078,
+      1302079,
+      1302080,
+      1302081,
+      1302082,
+      1302083,
+      1302084,
+      1302085,
+      1302086,
+      1302087,
+      1302088,
+      1302089,
+      1302090,
+      1302091,
+      1302092,
+      1302093,
+      1302094,
+      1302095,
+      1302096,
+      1302097,
+      1302098,
+      1302099,
+      1302100,
+      1302101,
+      1302102,
+      1302103,
+      1302104,
+      1302105,
+      1302106,
+      1302107,
+      1302108,
+      1302109
+    ]
+  },
+  "registry_note": "Identifiants éditoriaux virtuels, non alloués dans le jeu.",
+  "maps": [
+    {
+      "id": "a2.c2.map.quai",
+      "group": 1004,
+      "num": 0,
+      "name_fr": "Myokara, quai",
+      "status": "repere_editorial_virtuel_non_alloue"
+    },
+    {
+      "id": "a2.c2.map.cap",
+      "group": 1004,
+      "num": 1,
+      "name_fr": "Cap fixe",
+      "status": "repere_editorial_virtuel_non_alloue"
+    },
+    {
+      "id": "a2.c2.map.halte",
+      "group": 1004,
+      "num": 2,
+      "name_fr": "Halte des Amarres",
+      "status": "repere_editorial_virtuel_non_alloue"
+    },
+    {
+      "id": "a2.c2.map.grotte",
+      "group": 1004,
+      "num": 3,
+      "name_fr": "Grotte Granite, terrasse proposée",
+      "status": "repere_editorial_virtuel_non_alloue"
+    },
+    {
+      "id": "a2.c2.map.arene",
+      "group": 1004,
+      "num": 4,
+      "name_fr": "Myokara, arène",
+      "status": "repere_editorial_virtuel_non_alloue"
+    },
+    {
+      "id": "a2.c2.map.chenaux",
+      "group": 1004,
+      "num": 5,
+      "name_fr": "Chenaux 105 à 109",
+      "status": "repere_editorial_virtuel_non_alloue"
+    },
+    {
+      "id": "a2.c2.map.anse",
+      "group": 1004,
+      "num": 6,
+      "name_fr": "Anse des Balises proposée",
+      "status": "repere_editorial_virtuel_non_alloue"
+    }
+  ],
+  "graph_note": "Graphe éditorial indicatif, aucune liaison réelle démontrée.",
+  "acts": {
+    "I": {
+      "start": "a2.c2.map.quai",
+      "safe": [
+        "a2.c2.map.quai"
+      ],
+      "goals": [
+        "a2.c2.map.quai"
+      ],
+      "connections": []
+    },
+    "II": {
+      "start": "a2.c2.map.quai",
+      "safe": [
+        "a2.c2.map.quai"
+      ],
+      "goals": [
+        "a2.c2.map.quai"
+      ],
+      "connections": [
+        {
+          "from": "a2.c2.map.quai",
+          "to": "a2.c2.map.cap"
+        },
+        {
+          "from": "a2.c2.map.cap",
+          "to": "a2.c2.map.quai"
+        },
+        {
+          "from": "a2.c2.map.quai",
+          "to": "a2.c2.map.halte"
+        },
+        {
+          "from": "a2.c2.map.halte",
+          "to": "a2.c2.map.quai"
+        },
+        {
+          "from": "a2.c2.map.quai",
+          "to": "a2.c2.map.grotte"
+        },
+        {
+          "from": "a2.c2.map.grotte",
+          "to": "a2.c2.map.quai"
+        },
+        {
+          "from": "a2.c2.map.quai",
+          "to": "a2.c2.map.arene"
+        },
+        {
+          "from": "a2.c2.map.arene",
+          "to": "a2.c2.map.quai"
+        },
+        {
+          "from": "a2.c2.map.quai",
+          "to": "a2.c2.map.chenaux"
+        },
+        {
+          "from": "a2.c2.map.chenaux",
+          "to": "a2.c2.map.quai"
+        },
+        {
+          "from": "a2.c2.map.quai",
+          "to": "a2.c2.map.anse"
+        },
+        {
+          "from": "a2.c2.map.anse",
+          "to": "a2.c2.map.quai"
+        }
+      ]
+    },
+    "III": {
+      "start": "a2.c2.map.quai",
+      "safe": [
+        "a2.c2.map.quai"
+      ],
+      "goals": [
+        "a2.c2.map.quai"
+      ],
+      "connections": []
+    }
+  },
+  "npcs": [
+    {
+      "id": "a2.c2.pnj.maelle",
+      "name_fr": "Maëlle",
+      "map": "a2.c2.map.quai",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c2.dlg.accueil",
+        "a2.c2.dlg.depart_cap",
+        "a2.c2.dlg.depart_halte",
+        "a2.c2.dlg.depart_tard",
+        "a2.c2.dlg.traversee",
+        "a2.c2.dlg.cap_align",
+        "a2.c2.dlg.balise_choix",
+        "a2.c2.dlg.balise_erreur",
+        "a2.c2.dlg.balise_plan",
+        "a2.c2.dlg.balise_revoir"
+      ]
+    },
+    {
+      "id": "a2.c2.pnj.bastien",
+      "name_fr": "Bastien",
+      "map": "a2.c2.map.arene",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c2.dlg.grotte_depart",
+        "a2.c2.dlg.depose",
+        "a2.c2.dlg.synthese",
+        "a2.c2.dlg.synthese_fin",
+        "a2.c2.dlg.bastien_before",
+        "a2.c2.dlg.bastien_declined",
+        "a2.c2.dlg.bastien_retry",
+        "a2.c2.dlg.bastien_player_defeated",
+        "a2.c2.dlg.bastien_trainer_defeated",
+        "a2.c2.dlg.bastien_after",
+        "a2.c2.dlg.remise"
+      ]
+    },
+    {
+      "id": "a2.c2.pnj.iris",
+      "name_fr": "Iris",
+      "map": "a2.c2.map.cap",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c2.dlg.registre_essai",
+        "a2.c2.dlg.mount_model",
+        "a2.c2.dlg.synthese_iris"
+      ]
+    },
+    {
+      "id": "a2.c2.pnj.rival",
+      "name_fr": "{RIVAL}",
+      "map": "a2.c2.map.halte",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c2.dlg.halte_align",
+        "a2.c2.dlg.synthese_rival"
+      ]
+    },
+    {
+      "id": "a2.c2.pnj.gardien",
+      "name_fr": "Gardien",
+      "map": "a2.c2.map.halte",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c2.dlg.retour",
+        "a2.c2.dlg.gardien_accueil",
+        "a2.c2.dlg.halte_registre",
+        "a2.c2.dlg.C2Q1_keeper",
+        "a2.c2.dlg.C2Q2_active",
+        "a2.c2.dlg.C2Q2_back_note",
+        "a2.c2.dlg.C2Q2_done"
+      ]
+    },
+    {
+      "id": "a2.c2.pnj.artisan",
+      "name_fr": "Artisan",
+      "map": "a2.c2.map.grotte",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c2.dlg.outlet_pattern",
+        "a2.c2.dlg.calque",
+        "a2.c2.dlg.C2Q3_active",
+        "a2.c2.dlg.C2Q3_cleared",
+        "a2.c2.dlg.C2Q3_done"
+      ]
+    },
+    {
+      "id": "a2.c2.pnj.notes",
+      "name_fr": "Notes de terrain",
+      "map": "a2.c2.map.cap",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c2.dlg.cap_base",
+        "a2.c2.dlg.balise_verifie",
+        "a2.c2.dlg.outlet_trace",
+        "a2.c2.dlg.C2Q2_old",
+        "a2.c2.dlg.C2Q2_new",
+        "a2.c2.dlg.C2Q3_crack1",
+        "a2.c2.dlg.C2Q3_crack2",
+        "a2.c2.dlg.C2Q3_conduit",
+        "a2.c2.dlg.chenal_nord",
+        "a2.c2.dlg.chenal_est",
+        "a2.c2.dlg.chenal_sud"
+      ]
+    },
+    {
+      "id": "a2.c2.pnj.carnet",
+      "name_fr": "PokéNav",
+      "map": "a2.c2.map.quai",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c2.dlg.journal_C2Q1_0",
+        "a2.c2.dlg.journal_C2Q1_1",
+        "a2.c2.dlg.journal_C2Q1_2",
+        "a2.c2.dlg.journal_C2Q1_3",
+        "a2.c2.dlg.journal_C2Q2_0",
+        "a2.c2.dlg.journal_C2Q2_1",
+        "a2.c2.dlg.journal_C2Q2_2",
+        "a2.c2.dlg.journal_C2Q2_3",
+        "a2.c2.dlg.journal_C2Q2_4",
+        "a2.c2.dlg.journal_C2Q3_0",
+        "a2.c2.dlg.journal_C2Q3_1",
+        "a2.c2.dlg.journal_C2Q3_2",
+        "a2.c2.dlg.journal_C2Q3_3",
+        "a2.c2.dlg.journal_C2Q3_4",
+        "a2.c2.dlg.journal_C2Q3_5",
+        "a2.c2.dlg.journal_m_0",
+        "a2.c2.dlg.journal_m_1",
+        "a2.c2.dlg.journal_m_2",
+        "a2.c2.dlg.journal_m_3",
+        "a2.c2.dlg.journal_m_4",
+        "a2.c2.dlg.journal_m_5",
+        "a2.c2.dlg.journal_m_6",
+        "a2.c2.dlg.journal_m_etat_cap",
+        "a2.c2.dlg.journal_m_etat_halte",
+        "a2.c2.dlg.journal_m_etat_deux",
+        "a2.c2.dlg.journal_m_etat_grotte"
+      ]
+    },
+    {
+      "id": "a2.c2.pnj.emile",
+      "name_fr": "Nageur Émile",
+      "map": "a2.c2.map.chenaux",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c2.dlg.emile_before",
+        "a2.c2.dlg.emile_declined",
+        "a2.c2.dlg.emile_retry",
+        "a2.c2.dlg.emile_player_defeated",
+        "a2.c2.dlg.emile_trainer_defeated",
+        "a2.c2.dlg.emile_after"
+      ]
+    },
+    {
+      "id": "a2.c2.pnj.elise_nageuse",
+      "name_fr": "Nageuse Élise",
+      "map": "a2.c2.map.chenaux",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c2.dlg.elise_nageuse_before",
+        "a2.c2.dlg.elise_nageuse_declined",
+        "a2.c2.dlg.elise_nageuse_retry",
+        "a2.c2.dlg.elise_nageuse_player_defeated",
+        "a2.c2.dlg.elise_nageuse_trainer_defeated",
+        "a2.c2.dlg.elise_nageuse_after"
+      ]
+    },
+    {
+      "id": "a2.c2.pnj.yann",
+      "name_fr": "Marin Yann",
+      "map": "a2.c2.map.chenaux",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c2.dlg.yann_before",
+        "a2.c2.dlg.yann_declined",
+        "a2.c2.dlg.yann_retry",
+        "a2.c2.dlg.yann_player_defeated",
+        "a2.c2.dlg.yann_trainer_defeated",
+        "a2.c2.dlg.yann_after"
+      ]
+    },
+    {
+      "id": "a2.c2.pnj.noe",
+      "name_fr": "Marin Noé",
+      "map": "a2.c2.map.anse",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c2.dlg.noe_before",
+        "a2.c2.dlg.noe_declined",
+        "a2.c2.dlg.noe_retry",
+        "a2.c2.dlg.noe_player_defeated",
+        "a2.c2.dlg.noe_trainer_defeated",
+        "a2.c2.dlg.noe_after"
+      ]
+    },
+    {
+      "id": "a2.c2.pnj.manutentionnaire",
+      "name_fr": "Manutentionnaire",
+      "map": "a2.c2.map.quai",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c2.dlg.C2Q1_active",
+        "a2.c2.dlg.C2Q1_done"
+      ]
+    },
+    {
+      "id": "a2.c2.pnj.reparatrice",
+      "name_fr": "Reparatrice",
+      "map": "a2.c2.map.quai",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c2.dlg.C2Q1_repairer"
+      ]
+    },
+    {
+      "id": "a2.c2.pnj.panneau",
+      "name_fr": "Panneau",
+      "map": "a2.c2.map.quai",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c2.dlg.panneau_quai",
+        "a2.c2.dlg.panneau_cap",
+        "a2.c2.dlg.panneau_grotte",
+        "a2.c2.dlg.anse_pupitre"
+      ]
+    },
+    {
+      "id": "a2.c2.pnj.fileuse",
+      "name_fr": "Fileuse",
+      "map": "a2.c2.map.quai",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c2.dlg.couleur1"
+      ]
+    },
+    {
+      "id": "a2.c2.pnj.enfant",
+      "name_fr": "Enfant",
+      "map": "a2.c2.map.quai",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c2.dlg.couleur2"
+      ]
+    },
+    {
+      "id": "a2.c2.pnj.pecheuse",
+      "name_fr": "Pecheuse",
+      "map": "a2.c2.map.halte",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c2.dlg.couleur3"
+      ]
+    },
+    {
+      "id": "a2.c2.pnj.visiteur",
+      "name_fr": "Visiteur",
+      "map": "a2.c2.map.grotte",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c2.dlg.couleur4"
+      ]
+    }
+  ],
+  "trainers": [],
+  "encounters": [],
+  "quests": [],
+  "dialogues": [
+    {
+      "id": "a2.c2.dlg.accueil",
+      "text_id": 1302000,
+      "speaker": "a2.c2.pnj.maelle",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "flag": "a2.m1"
+      },
+      "section": "C2.1 — Départ",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "{PLAYER}, Norman m'a envoyé",
+          "ton résumé. Deux balises se"
+        ],
+        [
+          "contredisent. Un bateau",
+          "pourrait passer trop près des"
+        ],
+        [
+          "rochers. Nous observerons",
+          "depuis la terre."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "choices": [
+        {
+          "label": "Le cap",
+          "target": "a2.c2.dlg.depart_cap"
+        },
+        {
+          "label": "La halte",
+          "target": "a2.c2.dlg.depart_halte"
+        },
+        {
+          "label": "Plus tard",
+          "target": "a2.c2.dlg.depart_tard"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.depart_cap",
+      "text_id": 1302001,
+      "speaker": "a2.c2.pnj.maelle",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "flag": "a2.m1"
+      },
+      "section": "C2.1 — Départ",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Commençons par le cap. La",
+          "halte restera accessible."
+        ]
+      ],
+      "entry_modes": [
+        "choix"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.done.briefing"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.depart_halte",
+      "text_id": 1302002,
+      "speaker": "a2.c2.pnj.maelle",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "flag": "a2.m1"
+      },
+      "section": "C2.1 — Départ",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Commençons par la halte. Le",
+          "cap restera accessible."
+        ]
+      ],
+      "entry_modes": [
+        "choix"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.done.briefing"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.depart_tard",
+      "text_id": 1302003,
+      "speaker": "a2.c2.pnj.maelle",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "flag": "a2.m1"
+      },
+      "section": "C2.1 — Départ",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Bien sûr. Je garderai le",
+          "dossier ici."
+        ]
+      ],
+      "entry_modes": [
+        "choix"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.traversee",
+      "text_id": 1302004,
+      "speaker": "a2.c2.pnj.maelle",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.done.briefing"
+          }
+        ]
+      },
+      "section": "C2.1 — Départ",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "La traversée locale est",
+          "gratuite et accompagnée. Le"
+        ],
+        [
+          "retour est proposé avant le",
+          "départ. Prêt à embarquer ?"
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.retour",
+      "text_id": 1302005,
+      "speaker": "a2.c2.pnj.gardien",
+      "map": "a2.c2.map.halte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.done.briefing"
+          }
+        ]
+      },
+      "section": "C2.1 — Départ",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "La navette peut te ramener au",
+          "quai dès maintenant. Il ne"
+        ],
+        [
+          "faut rien payer."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.cap_align",
+      "text_id": 1302006,
+      "speaker": "a2.c2.pnj.maelle",
+      "map": "a2.c2.map.cap",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.done.briefing"
+          }
+        ]
+      },
+      "section": "C2.2A — Cap",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Depuis ce rocher, la pointe",
+          "fendue, le sommet bas et la"
+        ],
+        [
+          "balise formaient une ligne.",
+          "Les deux roches sont toujours"
+        ],
+        [
+          "alignées."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.known.cap_alignment"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.cap_base",
+      "text_id": 1302007,
+      "speaker": "a2.c2.pnj.notes",
+      "map": "a2.c2.map.cap",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.done.briefing"
+          }
+        ]
+      },
+      "section": "C2.2A — Cap",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "La balise est décalée vers",
+          "l'intérieur. Sa base porte une"
+        ],
+        [
+          "trace fraîche. Vague ou",
+          "réglage ? La trace ne tranche"
+        ],
+        [
+          "pas."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.known.cap_base"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.registre_essai",
+      "text_id": 1302008,
+      "speaker": "a2.c2.pnj.iris",
+      "map": "a2.c2.map.cap",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.done.briefing"
+          }
+        ]
+      },
+      "section": "C2.2A — Cap",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Un essai a eu lieu le même",
+          "jour. Le registre ne note pas"
+        ],
+        [
+          "de déplacement de balise.",
+          "Cette absence est une"
+        ],
+        [
+          "question, pas une réponse."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.known.test_date"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.gardien_accueil",
+      "text_id": 1302009,
+      "speaker": "a2.c2.pnj.gardien",
+      "map": "a2.c2.map.halte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.done.briefing"
+          }
+        ]
+      },
+      "section": "C2.2B — Halte",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Les visiteurs hésitaient. Le",
+          "feu et la balise ne leur"
+        ],
+        [
+          "indiquaient plus la même côte.",
+          "J'ai retenu un bateau au quai."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.halte_registre",
+      "text_id": 1302010,
+      "speaker": "a2.c2.pnj.gardien",
+      "map": "a2.c2.map.halte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.done.briefing"
+          }
+        ]
+      },
+      "section": "C2.2B — Halte",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Le registre mentionne une",
+          "traction brève, puis le calme."
+        ],
+        [
+          "Son heure rejoint le dossier",
+          "de Clémenti. Copie la ligne ;"
+        ],
+        [
+          "le registre reste ici."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.known.halt_log"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.halte_align",
+      "text_id": 1302011,
+      "speaker": "a2.c2.pnj.rival",
+      "map": "a2.c2.map.halte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.done.briefing"
+          }
+        ]
+      },
+      "section": "C2.2B — Halte",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Voici le second alignement.",
+          "Même si les heures concordent,"
+        ],
+        [
+          "gardons les feuilles séparées.",
+          "Nous pourrons retrouver une"
+        ],
+        [
+          "erreur."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.known.halt_alignment"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.balise_choix",
+      "text_id": 1302012,
+      "speaker": "a2.c2.pnj.maelle",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.known.cap_alignment"
+          },
+          {
+            "flag": "a2.c2.known.cap_base"
+          },
+          {
+            "flag": "a2.c2.known.test_date"
+          },
+          {
+            "flag": "a2.c2.known.halt_log"
+          },
+          {
+            "flag": "a2.c2.known.halt_alignment"
+          }
+        ]
+      },
+      "section": "C2.3 — Balisage",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Comparons les deux vues.",
+          "Quelle position garde le"
+        ],
+        [
+          "chenal dégagé ? Et quel point",
+          "vérifier au retour ?"
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "choices": [
+        {
+          "label": "Alignement des deux vues",
+          "target": "a2.c2.dlg.balise_plan"
+        },
+        {
+          "label": "Position côté cap seulement",
+          "target": "a2.c2.dlg.balise_erreur"
+        },
+        {
+          "label": "Vérifier encore",
+          "target": "a2.c2.dlg.balise_revoir"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.balise_erreur",
+      "text_id": 1302013,
+      "speaker": "a2.c2.pnj.maelle",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.known.cap_alignment"
+          },
+          {
+            "flag": "a2.c2.known.cap_base"
+          },
+          {
+            "flag": "a2.c2.known.test_date"
+          },
+          {
+            "flag": "a2.c2.known.halt_log"
+          },
+          {
+            "flag": "a2.c2.known.halt_alignment"
+          }
+        ]
+      },
+      "section": "C2.3 — Balisage",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Depuis le cap, cela paraît",
+          "juste. Depuis la halte, la"
+        ],
+        [
+          "balise masque encore le",
+          "passage. Comparons les deux"
+        ],
+        [
+          "vues."
+        ]
+      ],
+      "entry_modes": [
+        "choix"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.balise_plan",
+      "text_id": 1302014,
+      "speaker": "a2.c2.pnj.maelle",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.known.cap_alignment"
+          },
+          {
+            "flag": "a2.c2.known.cap_base"
+          },
+          {
+            "flag": "a2.c2.known.test_date"
+          },
+          {
+            "flag": "a2.c2.known.halt_log"
+          },
+          {
+            "flag": "a2.c2.known.halt_alignment"
+          }
+        ]
+      },
+      "section": "C2.3 — Balisage",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Les deux alignements fixes",
+          "concordent et le chenal reste"
+        ],
+        [
+          "libre. Mon équipe va déplacer",
+          "la balise. Vérifie ensuite"
+        ],
+        [
+          "depuis le quai."
+        ]
+      ],
+      "entry_modes": [
+        "choix"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.done.buoy_plan"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.balise_verifie",
+      "text_id": 1302015,
+      "speaker": "a2.c2.pnj.notes",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.done.buoy_plan"
+          }
+        ]
+      },
+      "section": "C2.3 — Balisage",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "La balise suit les deux vues.",
+          "Un bateau effectue le trajet"
+        ],
+        [
+          "de contrôle et revient. La",
+          "route est lisible ; la cause"
+        ],
+        [
+          "reste inconnue."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.done.buoy_verified"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.grotte_depart",
+      "text_id": 1302016,
+      "speaker": "a2.c2.pnj.bastien",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.done.buoy_verified"
+          }
+        ]
+      },
+      "section": "C2.4 — Grotte",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Un artisan m'a montré une",
+          "pierre près d'un appareil"
+        ],
+        [
+          "neuf. Allons la lire avant de",
+          "déplacer quoi que ce soit."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.outlet_pattern",
+      "text_id": 1302017,
+      "speaker": "a2.c2.pnj.artisan",
+      "map": "a2.c2.map.grotte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.done.buoy_verified"
+          }
+        ]
+      },
+      "section": "C2.4 — Grotte",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Les signes se répètent autour",
+          "des ouvertures. Ce dessin"
+        ],
+        [
+          "indique une issue à conserver.",
+          "Je ne sais pas traduire tout"
+        ],
+        [
+          "le texte."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.known.outlet_pattern"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.mount_model",
+      "text_id": 1302018,
+      "speaker": "a2.c2.pnj.iris",
+      "map": "a2.c2.map.grotte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.done.buoy_verified"
+          }
+        ]
+      },
+      "section": "C2.4 — Grotte",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Cette bride récente porte une",
+          "référence. Elle correspond au"
+        ],
+        [
+          "modèle noté au passage. Pour",
+          "les signes anciens, gardons"
+        ],
+        [
+          "nos doutes."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.known.mount_model"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.outlet_trace",
+      "text_id": 1302019,
+      "speaker": "a2.c2.pnj.notes",
+      "map": "a2.c2.map.grotte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.done.buoy_verified"
+          }
+        ]
+      },
+      "section": "C2.4 — Grotte",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "La bride réduit l'ouverture.",
+          "Une trace fraîche suit son"
+        ],
+        [
+          "bord, puis rejoint une autre",
+          "rigole."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.known.outlet_trace"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.calque",
+      "text_id": 1302020,
+      "speaker": "a2.c2.pnj.artisan",
+      "map": "a2.c2.map.grotte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.known.outlet_pattern"
+          },
+          {
+            "flag": "a2.c2.known.mount_model"
+          },
+          {
+            "flag": "a2.c2.known.outlet_trace"
+          }
+        ]
+      },
+      "section": "C2.4 — Grotte",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Copions les signes lisibles",
+          "sans toucher la pierre. Je"
+        ],
+        [
+          "laisserai les parties",
+          "incertaines à leur place dans"
+        ],
+        [
+          "le dessin."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.done.rubbing"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.depose",
+      "text_id": 1302021,
+      "speaker": "a2.c2.pnj.bastien",
+      "map": "a2.c2.map.grotte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.done.buoy_verified"
+          }
+        ]
+      },
+      "section": "C2.4 — Grotte",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Je demanderai une dépose",
+          "contrôlée à l'équipe"
+        ],
+        [
+          "habilitée. Ne retirons rien",
+          "nous-mêmes. Tu peux revenir au"
+        ],
+        [
+          "quai."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.synthese",
+      "text_id": 1302022,
+      "speaker": "a2.c2.pnj.bastien",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.done.buoy_verified"
+          },
+          {
+            "flag": "a2.c2.known.outlet_pattern"
+          },
+          {
+            "flag": "a2.c2.known.mount_model"
+          },
+          {
+            "flag": "a2.c2.known.outlet_trace"
+          },
+          {
+            "flag": "a2.c2.done.rubbing"
+          }
+        ]
+      },
+      "section": "C2.5 — Dossier",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Résumons la route corrigée, la",
+          "fixation et les signes."
+        ],
+        [
+          "Présente-les dans l'ordre que",
+          "tu veux ; nous garderons les"
+        ],
+        [
+          "trois pièces."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.synthese_rival",
+      "text_id": 1302023,
+      "speaker": "a2.c2.pnj.rival",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.done.rubbing"
+          }
+        ]
+      },
+      "section": "C2.5 — Dossier",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Les heures rapprochent les",
+          "incidents. Les pièces"
+        ],
+        [
+          "rapprochent les installations.",
+          "Il manque encore leur"
+        ],
+        [
+          "fonction."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.synthese_iris",
+      "text_id": 1302024,
+      "speaker": "a2.c2.pnj.iris",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.done.rubbing"
+          }
+        ]
+      },
+      "section": "C2.5 — Dossier",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Horizon parle de suivi. Ici la",
+          "pose a changé le passage de"
+        ],
+        [
+          "l'eau. J'envoie une demande de",
+          "vérification."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.synthese_fin",
+      "text_id": 1302025,
+      "speaker": "a2.c2.pnj.bastien",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.done.buoy_verified"
+          },
+          {
+            "flag": "a2.c2.known.outlet_pattern"
+          },
+          {
+            "flag": "a2.c2.known.mount_model"
+          },
+          {
+            "flag": "a2.c2.known.outlet_trace"
+          },
+          {
+            "flag": "a2.c2.done.rubbing"
+          }
+        ]
+      },
+      "section": "C2.5 — Dossier",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Envoyons les mêmes relevés à",
+          "Devon. Pierre pourra nous"
+        ],
+        [
+          "aider à lire les pièces. Viens",
+          "ensuite montrer ton appui au"
+        ],
+        [
+          "combat."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.done.synthesis"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.bastien_before",
+      "text_id": 1302026,
+      "speaker": "a2.c2.pnj.bastien",
+      "map": "a2.c2.map.arene",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.done.synthesis"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "before",
+      "boxes": [
+        [
+          "Cherche ton appui. Puis garde",
+          "la liberté de le changer."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.bastien_declined",
+      "text_id": 1302027,
+      "speaker": "a2.c2.pnj.bastien",
+      "map": "a2.c2.map.arene",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.done.synthesis"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "declined",
+      "boxes": [
+        [
+          "Entendu. Reviens quand tu",
+          "seras prêt."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.bastien_retry",
+      "text_id": 1302028,
+      "speaker": "a2.c2.pnj.bastien",
+      "map": "a2.c2.map.arene",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.done.synthesis"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "retry",
+      "boxes": [
+        [
+          "Une nouvelle tentative ? Tes",
+          "observations sont toujours là."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.bastien_player_defeated",
+      "text_id": 1302029,
+      "speaker": "a2.c2.pnj.bastien",
+      "map": "a2.c2.map.arene",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.done.synthesis"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "player_defeated",
+      "boxes": [
+        [
+          "Repose ton équipe. Tu peux",
+          "revenir sans perdre tes notes."
+        ]
+      ],
+      "entry_modes": [
+        "resultat_combat"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.bastien_trainer_defeated",
+      "text_id": 1302030,
+      "speaker": "a2.c2.pnj.bastien",
+      "map": "a2.c2.map.arene",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.done.synthesis"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "trainer_defeated",
+      "boxes": [
+        [
+          "Tu as tenu sans t'enfermer.",
+          "Le dossier est prêt."
+        ]
+      ],
+      "entry_modes": [
+        "resultat_combat"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.battle.bastien.won"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.bastien_after",
+      "text_id": 1302031,
+      "speaker": "a2.c2.pnj.bastien",
+      "map": "a2.c2.map.arene",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.battle.bastien.won"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "after",
+      "boxes": [
+        [
+          "Je garde ce combat en mémoire.",
+          "Bonne route !"
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.remise",
+      "text_id": 1302032,
+      "speaker": "a2.c2.pnj.bastien",
+      "map": "a2.c2.map.arene",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.done.briefing"
+          },
+          {
+            "flag": "a2.c2.known.cap_alignment"
+          },
+          {
+            "flag": "a2.c2.known.cap_base"
+          },
+          {
+            "flag": "a2.c2.known.test_date"
+          },
+          {
+            "flag": "a2.c2.known.halt_log"
+          },
+          {
+            "flag": "a2.c2.known.halt_alignment"
+          },
+          {
+            "flag": "a2.c2.done.buoy_plan"
+          },
+          {
+            "flag": "a2.c2.done.buoy_verified"
+          },
+          {
+            "flag": "a2.c2.known.outlet_pattern"
+          },
+          {
+            "flag": "a2.c2.known.mount_model"
+          },
+          {
+            "flag": "a2.c2.known.outlet_trace"
+          },
+          {
+            "flag": "a2.c2.done.rubbing"
+          },
+          {
+            "flag": "a2.c2.done.synthesis"
+          },
+          {
+            "flag": "a2.c2.battle.bastien.won"
+          }
+        ]
+      },
+      "section": "C2.6 — Appui",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Tu as tenu sans t'enfermer.",
+          "Voici la maîtrise Appui. Le"
+        ],
+        [
+          "dossier est prêt pour",
+          "Mérouville. N'emporte pas la"
+        ],
+        [
+          "pierre : emporte nos notes."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.done.report"
+        },
+        {
+          "set_flag": "a2.m2"
+        }
+      ],
+      "atomic_group": "M2 et rapport, après victoire effective"
+    },
+    {
+      "id": "a2.c2.dlg.emile_before",
+      "text_id": 1302033,
+      "speaker": "a2.c2.pnj.emile",
+      "map": "a2.c2.map.chenaux",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "before",
+      "boxes": [
+        [
+          "Nageur Émile : Prêt pour un",
+          "combat ? Prends le temps de"
+        ],
+        [
+          "choisir."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.emile_declined",
+      "text_id": 1302034,
+      "speaker": "a2.c2.pnj.emile",
+      "map": "a2.c2.map.chenaux",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "declined",
+      "boxes": [
+        [
+          "Entendu. Reviens quand tu",
+          "seras prêt."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.emile_retry",
+      "text_id": 1302035,
+      "speaker": "a2.c2.pnj.emile",
+      "map": "a2.c2.map.chenaux",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "retry",
+      "boxes": [
+        [
+          "Une nouvelle tentative ? Tes",
+          "observations sont toujours là."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.emile_player_defeated",
+      "text_id": 1302036,
+      "speaker": "a2.c2.pnj.emile",
+      "map": "a2.c2.map.chenaux",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "player_defeated",
+      "boxes": [
+        [
+          "Repose ton équipe. Tu peux",
+          "revenir sans perdre tes notes."
+        ]
+      ],
+      "entry_modes": [
+        "resultat_combat"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.emile_trainer_defeated",
+      "text_id": 1302037,
+      "speaker": "a2.c2.pnj.emile",
+      "map": "a2.c2.map.chenaux",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "trainer_defeated",
+      "boxes": [
+        [
+          "Tu as bien lu le terrain.",
+          "Merci pour ce combat."
+        ]
+      ],
+      "entry_modes": [
+        "resultat_combat"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.battle.emile.won"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.emile_after",
+      "text_id": 1302038,
+      "speaker": "a2.c2.pnj.emile",
+      "map": "a2.c2.map.chenaux",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.battle.emile.won"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "after",
+      "boxes": [
+        [
+          "Je garde ce combat en mémoire.",
+          "Bonne route !"
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.elise_nageuse_before",
+      "text_id": 1302039,
+      "speaker": "a2.c2.pnj.elise_nageuse",
+      "map": "a2.c2.map.chenaux",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "before",
+      "boxes": [
+        [
+          "Nageuse Élise : Prêt pour un",
+          "combat ? Prends le temps de"
+        ],
+        [
+          "choisir."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.elise_nageuse_declined",
+      "text_id": 1302040,
+      "speaker": "a2.c2.pnj.elise_nageuse",
+      "map": "a2.c2.map.chenaux",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "declined",
+      "boxes": [
+        [
+          "Entendu. Reviens quand tu",
+          "seras prêt."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.elise_nageuse_retry",
+      "text_id": 1302041,
+      "speaker": "a2.c2.pnj.elise_nageuse",
+      "map": "a2.c2.map.chenaux",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "retry",
+      "boxes": [
+        [
+          "Une nouvelle tentative ? Tes",
+          "observations sont toujours là."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.elise_nageuse_player_defeated",
+      "text_id": 1302042,
+      "speaker": "a2.c2.pnj.elise_nageuse",
+      "map": "a2.c2.map.chenaux",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "player_defeated",
+      "boxes": [
+        [
+          "Repose ton équipe. Tu peux",
+          "revenir sans perdre tes notes."
+        ]
+      ],
+      "entry_modes": [
+        "resultat_combat"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.elise_nageuse_trainer_defeated",
+      "text_id": 1302043,
+      "speaker": "a2.c2.pnj.elise_nageuse",
+      "map": "a2.c2.map.chenaux",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "trainer_defeated",
+      "boxes": [
+        [
+          "Tu as bien lu le terrain.",
+          "Merci pour ce combat."
+        ]
+      ],
+      "entry_modes": [
+        "resultat_combat"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.battle.elise_nageuse.won"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.elise_nageuse_after",
+      "text_id": 1302044,
+      "speaker": "a2.c2.pnj.elise_nageuse",
+      "map": "a2.c2.map.chenaux",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.battle.elise_nageuse.won"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "after",
+      "boxes": [
+        [
+          "Je garde ce combat en mémoire.",
+          "Bonne route !"
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.yann_before",
+      "text_id": 1302045,
+      "speaker": "a2.c2.pnj.yann",
+      "map": "a2.c2.map.chenaux",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "before",
+      "boxes": [
+        [
+          "Marin Yann : Prêt pour un",
+          "combat ? Prends le temps de"
+        ],
+        [
+          "choisir."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.yann_declined",
+      "text_id": 1302046,
+      "speaker": "a2.c2.pnj.yann",
+      "map": "a2.c2.map.chenaux",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "declined",
+      "boxes": [
+        [
+          "Entendu. Reviens quand tu",
+          "seras prêt."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.yann_retry",
+      "text_id": 1302047,
+      "speaker": "a2.c2.pnj.yann",
+      "map": "a2.c2.map.chenaux",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "retry",
+      "boxes": [
+        [
+          "Une nouvelle tentative ? Tes",
+          "observations sont toujours là."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.yann_player_defeated",
+      "text_id": 1302048,
+      "speaker": "a2.c2.pnj.yann",
+      "map": "a2.c2.map.chenaux",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "player_defeated",
+      "boxes": [
+        [
+          "Repose ton équipe. Tu peux",
+          "revenir sans perdre tes notes."
+        ]
+      ],
+      "entry_modes": [
+        "resultat_combat"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.yann_trainer_defeated",
+      "text_id": 1302049,
+      "speaker": "a2.c2.pnj.yann",
+      "map": "a2.c2.map.chenaux",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "trainer_defeated",
+      "boxes": [
+        [
+          "Tu as bien lu le terrain.",
+          "Merci pour ce combat."
+        ]
+      ],
+      "entry_modes": [
+        "resultat_combat"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.battle.yann.won"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.yann_after",
+      "text_id": 1302050,
+      "speaker": "a2.c2.pnj.yann",
+      "map": "a2.c2.map.chenaux",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.battle.yann.won"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "after",
+      "boxes": [
+        [
+          "Je garde ce combat en mémoire.",
+          "Bonne route !"
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.noe_before",
+      "text_id": 1302051,
+      "speaker": "a2.c2.pnj.noe",
+      "map": "a2.c2.map.anse",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "before",
+      "boxes": [
+        [
+          "Marin Noé : Prêt pour un",
+          "combat ? Prends le temps de"
+        ],
+        [
+          "choisir."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.noe_declined",
+      "text_id": 1302052,
+      "speaker": "a2.c2.pnj.noe",
+      "map": "a2.c2.map.anse",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "declined",
+      "boxes": [
+        [
+          "Entendu. Reviens quand tu",
+          "seras prêt."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.noe_retry",
+      "text_id": 1302053,
+      "speaker": "a2.c2.pnj.noe",
+      "map": "a2.c2.map.anse",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "retry",
+      "boxes": [
+        [
+          "Une nouvelle tentative ? Tes",
+          "observations sont toujours là."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.noe_player_defeated",
+      "text_id": 1302054,
+      "speaker": "a2.c2.pnj.noe",
+      "map": "a2.c2.map.anse",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "player_defeated",
+      "boxes": [
+        [
+          "Repose ton équipe. Tu peux",
+          "revenir sans perdre tes notes."
+        ]
+      ],
+      "entry_modes": [
+        "resultat_combat"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.noe_trainer_defeated",
+      "text_id": 1302055,
+      "speaker": "a2.c2.pnj.noe",
+      "map": "a2.c2.map.anse",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "trainer_defeated",
+      "boxes": [
+        [
+          "Tu as bien lu le terrain.",
+          "Merci pour ce combat."
+        ]
+      ],
+      "entry_modes": [
+        "resultat_combat"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.battle.noe.won"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.noe_after",
+      "text_id": 1302056,
+      "speaker": "a2.c2.pnj.noe",
+      "map": "a2.c2.map.anse",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.battle.noe.won"
+          }
+        ]
+      },
+      "section": "Combats",
+      "phase": "after",
+      "boxes": [
+        [
+          "Je garde ce combat en mémoire.",
+          "Bonne route !"
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.C2Q1_active",
+      "text_id": 1302057,
+      "speaker": "a2.c2.pnj.manutentionnaire",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          }
+        ]
+      },
+      "section": "C2Q1 — Deux sacs, deux quais",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Deux sacs identiques, deux",
+          "propriétaires. Demande à"
+        ],
+        [
+          "chacun ce qu'il attend avant",
+          "de replacer les étiquettes."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.quest.C2Q1.active"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.journal_C2Q1_0",
+      "text_id": 1302058,
+      "speaker": "a2.c2.pnj.carnet",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.quest.C2Q1.active"
+          }
+        ]
+      },
+      "section": "Carnet C2Q1",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "En cours : Le mien contient",
+          "des outils de couture."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.C2Q1_repairer",
+      "text_id": 1302059,
+      "speaker": "a2.c2.pnj.reparatrice",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.quest.C2Q1.active"
+          }
+        ]
+      },
+      "section": "C2Q1 — Deux sacs, deux quais",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Le mien contient des outils de",
+          "couture. Je travaille ici, à"
+        ],
+        [
+          "Myokara."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.quest.C2Q1.repairer"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.journal_C2Q1_1",
+      "text_id": 1302060,
+      "speaker": "a2.c2.pnj.carnet",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.quest.C2Q1.repairer"
+          }
+        ]
+      },
+      "section": "Carnet C2Q1",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "En cours : J'attends du petit",
+          "matériel d'amarrage pour la"
+        ],
+        [
+          "halte."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.C2Q1_keeper",
+      "text_id": 1302061,
+      "speaker": "a2.c2.pnj.gardien",
+      "map": "a2.c2.map.halte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.quest.C2Q1.repairer"
+          }
+        ]
+      },
+      "section": "C2Q1 — Deux sacs, deux quais",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "J'attends du petit matériel",
+          "d'amarrage pour la halte."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.quest.C2Q1.keeper"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.journal_C2Q1_2",
+      "text_id": 1302062,
+      "speaker": "a2.c2.pnj.carnet",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.quest.C2Q1.keeper"
+          }
+        ]
+      },
+      "section": "Carnet C2Q1",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "À rendre : Couture pour la",
+          "réparatrice, amarrage pour la"
+        ],
+        [
+          "halte."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.C2Q1_done",
+      "text_id": 1302063,
+      "speaker": "a2.c2.pnj.manutentionnaire",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.quest.C2Q1.keeper"
+          }
+        ]
+      },
+      "section": "C2Q1 — Deux sacs, deux quais",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Couture pour la réparatrice,",
+          "amarrage pour la halte. Voilà"
+        ],
+        [
+          "deux envois identifiés. Merci",
+          "!"
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.quest.C2Q1.done"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.journal_C2Q1_3",
+      "text_id": 1302064,
+      "speaker": "a2.c2.pnj.carnet",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.quest.C2Q1.done"
+          }
+        ]
+      },
+      "section": "Carnet C2Q1",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "Terminé : La demande est",
+          "close."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.C2Q2_active",
+      "text_id": 1302065,
+      "speaker": "a2.c2.pnj.gardien",
+      "map": "a2.c2.map.halte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.known.halt_log"
+          }
+        ]
+      },
+      "section": "C2Q2 — Le carnet de marée",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Cette page ancienne est vide",
+          "après un changement de poste."
+        ],
+        [
+          "Peux-tu comparer les deux",
+          "bornes ?"
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.quest.C2Q2.active"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.journal_C2Q2_0",
+      "text_id": 1302066,
+      "speaker": "a2.c2.pnj.carnet",
+      "map": "a2.c2.map.halte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.quest.C2Q2.active"
+          }
+        ]
+      },
+      "section": "Carnet C2Q2",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "En cours : L'ancienne borne",
+          "porte une marque de hauteur."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.C2Q2_old",
+      "text_id": 1302067,
+      "speaker": "a2.c2.pnj.notes",
+      "map": "a2.c2.map.halte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.quest.C2Q2.active"
+          }
+        ]
+      },
+      "section": "C2Q2 — Le carnet de marée",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "L'ancienne borne porte une",
+          "marque de hauteur."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.quest.C2Q2.old"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.journal_C2Q2_1",
+      "text_id": 1302068,
+      "speaker": "a2.c2.pnj.carnet",
+      "map": "a2.c2.map.halte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.quest.C2Q2.old"
+          }
+        ]
+      },
+      "section": "Carnet C2Q2",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "En cours : La nouvelle borne",
+          "est à une autre hauteur."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.C2Q2_new",
+      "text_id": 1302069,
+      "speaker": "a2.c2.pnj.notes",
+      "map": "a2.c2.map.halte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.quest.C2Q2.old"
+          }
+        ]
+      },
+      "section": "C2Q2 — Le carnet de marée",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "La nouvelle borne est à une",
+          "autre hauteur. Les chiffres ne"
+        ],
+        [
+          "se comparent pas directement."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.quest.C2Q2.new"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.journal_C2Q2_2",
+      "text_id": 1302070,
+      "speaker": "a2.c2.pnj.carnet",
+      "map": "a2.c2.map.halte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.quest.C2Q2.new"
+          }
+        ]
+      },
+      "section": "Carnet C2Q2",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "En cours : Au dos, mon père",
+          "explique son changement de"
+        ],
+        [
+          "point."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.C2Q2_back_note",
+      "text_id": 1302071,
+      "speaker": "a2.c2.pnj.gardien",
+      "map": "a2.c2.map.halte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.quest.C2Q2.new"
+          }
+        ]
+      },
+      "section": "C2Q2 — Le carnet de marée",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Au dos, mon père explique son",
+          "changement de point. Il a"
+        ],
+        [
+          "laissé la page vide",
+          "volontairement."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.quest.C2Q2.back_note"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.journal_C2Q2_3",
+      "text_id": 1302072,
+      "speaker": "a2.c2.pnj.carnet",
+      "map": "a2.c2.map.halte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.quest.C2Q2.back_note"
+          }
+        ]
+      },
+      "section": "Carnet C2Q2",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "À rendre : Il a refusé de",
+          "faire semblant que deux"
+        ],
+        [
+          "mesures étaient la même."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.C2Q2_done",
+      "text_id": 1302073,
+      "speaker": "a2.c2.pnj.gardien",
+      "map": "a2.c2.map.halte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.quest.C2Q2.back_note"
+          }
+        ]
+      },
+      "section": "C2Q2 — Le carnet de marée",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Il a refusé de faire semblant",
+          "que deux mesures étaient la"
+        ],
+        [
+          "même. Merci d'avoir vérifié."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.quest.C2Q2.done"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.journal_C2Q2_4",
+      "text_id": 1302074,
+      "speaker": "a2.c2.pnj.carnet",
+      "map": "a2.c2.map.halte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.quest.C2Q2.done"
+          }
+        ]
+      },
+      "section": "Carnet C2Q2",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "Terminé : La demande est",
+          "close."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.C2Q3_active",
+      "text_id": 1302075,
+      "speaker": "a2.c2.pnj.artisan",
+      "map": "a2.c2.map.grotte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.done.buoy_verified"
+          }
+        ]
+      },
+      "section": "C2Q3 — La pierre qui chante",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Cette cavité résonnait",
+          "autrement. Même sans le son,"
+        ],
+        [
+          "une vibration se voit sur ce",
+          "fil. Cherchons sans détacher"
+        ],
+        [
+          "la pierre."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.quest.C2Q3.active"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.journal_C2Q3_0",
+      "text_id": 1302076,
+      "speaker": "a2.c2.pnj.carnet",
+      "map": "a2.c2.map.grotte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.quest.C2Q3.active"
+          }
+        ]
+      },
+      "section": "Carnet C2Q3",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "En cours : La première fissure",
+          "rejoint la cavité."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.C2Q3_crack1",
+      "text_id": 1302077,
+      "speaker": "a2.c2.pnj.notes",
+      "map": "a2.c2.map.grotte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.quest.C2Q3.active"
+          }
+        ]
+      },
+      "section": "C2Q3 — La pierre qui chante",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "La première fissure rejoint la",
+          "cavité."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.quest.C2Q3.crack1"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.journal_C2Q3_1",
+      "text_id": 1302078,
+      "speaker": "a2.c2.pnj.carnet",
+      "map": "a2.c2.map.grotte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.quest.C2Q3.crack1"
+          }
+        ]
+      },
+      "section": "Carnet C2Q3",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "En cours : La seconde fissure",
+          "laisse passer un filet d'air."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.C2Q3_crack2",
+      "text_id": 1302079,
+      "speaker": "a2.c2.pnj.notes",
+      "map": "a2.c2.map.grotte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.quest.C2Q3.crack1"
+          }
+        ]
+      },
+      "section": "C2Q3 — La pierre qui chante",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "La seconde fissure laisse",
+          "passer un filet d'air."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.quest.C2Q3.crack2"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.journal_C2Q3_2",
+      "text_id": 1302080,
+      "speaker": "a2.c2.pnj.carnet",
+      "map": "a2.c2.map.grotte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.quest.C2Q3.crack2"
+          }
+        ]
+      },
+      "section": "Carnet C2Q3",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "En cours : Une touffe encombre",
+          "un conduit moderne voisin."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.C2Q3_conduit",
+      "text_id": 1302081,
+      "speaker": "a2.c2.pnj.notes",
+      "map": "a2.c2.map.grotte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.quest.C2Q3.crack2"
+          }
+        ]
+      },
+      "section": "C2Q3 — La pierre qui chante",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Une touffe encombre un conduit",
+          "moderne voisin."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.quest.C2Q3.conduit"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.journal_C2Q3_3",
+      "text_id": 1302082,
+      "speaker": "a2.c2.pnj.carnet",
+      "map": "a2.c2.map.grotte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.quest.C2Q3.conduit"
+          }
+        ]
+      },
+      "section": "Carnet C2Q3",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "En cours : Je dégage le",
+          "conduit, puis j'actionne le"
+        ],
+        [
+          "soufflet."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.C2Q3_cleared",
+      "text_id": 1302083,
+      "speaker": "a2.c2.pnj.artisan",
+      "map": "a2.c2.map.grotte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.quest.C2Q3.conduit"
+          }
+        ]
+      },
+      "section": "C2Q3 — La pierre qui chante",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Je dégage le conduit, puis",
+          "j'actionne le soufflet. Tu"
+        ],
+        [
+          "peux lire le résultat sur le",
+          "fil."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.quest.C2Q3.cleared"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.journal_C2Q3_4",
+      "text_id": 1302084,
+      "speaker": "a2.c2.pnj.carnet",
+      "map": "a2.c2.map.grotte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.quest.C2Q3.cleared"
+          }
+        ]
+      },
+      "section": "Carnet C2Q3",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "À rendre : Le fil vibre à",
+          "nouveau."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.C2Q3_done",
+      "text_id": 1302085,
+      "speaker": "a2.c2.pnj.artisan",
+      "map": "a2.c2.map.grotte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.m1"
+          },
+          {
+            "flag": "a2.c2.quest.C2Q3.cleared"
+          }
+        ]
+      },
+      "section": "C2Q3 — La pierre qui chante",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Le fil vibre à nouveau. Nous",
+          "avons rendu de la place au"
+        ],
+        [
+          "chant. Voici un dessin pour",
+          "ton carnet."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ],
+      "effects_proposed": [
+        {
+          "set_flag": "a2.c2.quest.C2Q3.done"
+        }
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.journal_C2Q3_5",
+      "text_id": 1302086,
+      "speaker": "a2.c2.pnj.carnet",
+      "map": "a2.c2.map.grotte",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.quest.C2Q3.done"
+          }
+        ]
+      },
+      "section": "Carnet C2Q3",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "Terminé : La demande est",
+          "close."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.panneau_quai",
+      "text_id": 1302087,
+      "speaker": "a2.c2.pnj.panneau",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "flag": "a2.m1"
+      },
+      "section": "Panneaux et vie locale",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Navette locale : retour au",
+          "quai proposé avant chaque"
+        ],
+        [
+          "départ."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.panneau_cap",
+      "text_id": 1302088,
+      "speaker": "a2.c2.pnj.panneau",
+      "map": "a2.c2.map.cap",
+      "condition": {
+        "flag": "a2.m1"
+      },
+      "section": "Panneaux et vie locale",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Repères fixes : pointe fendue",
+          "et sommet bas. Observer depuis"
+        ],
+        [
+          "la terre."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.panneau_grotte",
+      "text_id": 1302089,
+      "speaker": "a2.c2.pnj.panneau",
+      "map": "a2.c2.map.grotte",
+      "condition": {
+        "flag": "a2.m1"
+      },
+      "section": "Panneaux et vie locale",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Galerie de visite : conserver",
+          "les pierres et laisser libre"
+        ],
+        [
+          "la sortie."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.chenal_nord",
+      "text_id": 1302090,
+      "speaker": "a2.c2.pnj.notes",
+      "map": "a2.c2.map.chenaux",
+      "condition": {
+        "flag": "a2.m1"
+      },
+      "section": "Panneaux et vie locale",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Relevé 105 et 106 : flèche",
+          "nord."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.chenal_est",
+      "text_id": 1302091,
+      "speaker": "a2.c2.pnj.notes",
+      "map": "a2.c2.map.chenaux",
+      "condition": {
+        "flag": "a2.m1"
+      },
+      "section": "Panneaux et vie locale",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Relevé 107 et 108 : flèche",
+          "est."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.chenal_sud",
+      "text_id": 1302092,
+      "speaker": "a2.c2.pnj.notes",
+      "map": "a2.c2.map.chenaux",
+      "condition": {
+        "flag": "a2.m1"
+      },
+      "section": "Panneaux et vie locale",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Relevé 109 : flèche sud."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.anse_pupitre",
+      "text_id": 1302093,
+      "speaker": "a2.c2.pnj.panneau",
+      "map": "a2.c2.map.anse",
+      "condition": {
+        "flag": "a2.m1"
+      },
+      "section": "Panneaux et vie locale",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Ordre des chenaux : 105 et",
+          "106, puis 107 et 108, puis"
+        ],
+        [
+          "109. Les directions restent",
+          "modifiables."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.couleur1",
+      "text_id": 1302094,
+      "speaker": "a2.c2.pnj.fileuse",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "flag": "a2.m1"
+      },
+      "section": "Panneaux et vie locale",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Le sel raidit les cordes. Je",
+          "les rince pendant que les"
+        ],
+        [
+          "bateaux dorment."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.couleur2",
+      "text_id": 1302095,
+      "speaker": "a2.c2.pnj.enfant",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "flag": "a2.m1"
+      },
+      "section": "Panneaux et vie locale",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Je compte les voiles depuis le",
+          "banc. Une mouette ne compte"
+        ],
+        [
+          "pas comme un bateau !"
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.couleur3",
+      "text_id": 1302096,
+      "speaker": "a2.c2.pnj.pecheuse",
+      "map": "a2.c2.map.halte",
+      "condition": {
+        "flag": "a2.m1"
+      },
+      "section": "Panneaux et vie locale",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Mon repas refroidit, mais la",
+          "mer ne lit pas les horaires."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.couleur4",
+      "text_id": 1302097,
+      "speaker": "a2.c2.pnj.visiteur",
+      "map": "a2.c2.map.grotte",
+      "condition": {
+        "flag": "a2.m1"
+      },
+      "section": "Panneaux et vie locale",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Une pierre peut raconter sa",
+          "forme sans qu'on lui invente"
+        ],
+        [
+          "une voix."
+        ]
+      ],
+      "entry_modes": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.journal_m_0",
+      "text_id": 1302098,
+      "speaker": "a2.c2.pnj.carnet",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.done.briefing"
+          }
+        ]
+      },
+      "section": "Carnet principal",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "Comparer les repères du cap et",
+          "de la halte."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.journal_m_1",
+      "text_id": 1302099,
+      "speaker": "a2.c2.pnj.carnet",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.known.cap_alignment"
+          }
+        ]
+      },
+      "section": "Carnet principal",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "Compléter les deux relevés.",
+          "Une position seule ne suffit"
+        ],
+        [
+          "pas."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.journal_m_2",
+      "text_id": 1302100,
+      "speaker": "a2.c2.pnj.carnet",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.done.buoy_plan"
+          }
+        ]
+      },
+      "section": "Carnet principal",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "Vérifier la balise depuis le",
+          "quai après la pose."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.journal_m_3",
+      "text_id": 1302101,
+      "speaker": "a2.c2.pnj.carnet",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.done.buoy_verified"
+          }
+        ]
+      },
+      "section": "Carnet principal",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "Rejoindre Bastien pour",
+          "examiner la pierre et la"
+        ],
+        [
+          "fixation."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.journal_m_4",
+      "text_id": 1302102,
+      "speaker": "a2.c2.pnj.carnet",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.done.rubbing"
+          }
+        ]
+      },
+      "section": "Carnet principal",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "Présenter le dossier côtier à",
+          "Bastien."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.journal_m_5",
+      "text_id": 1302103,
+      "speaker": "a2.c2.pnj.carnet",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.done.synthesis"
+          }
+        ]
+      },
+      "section": "Carnet principal",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "Relever l'épreuve de maîtrise",
+          "de Bastien."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.journal_m_6",
+      "text_id": 1302104,
+      "speaker": "a2.c2.pnj.carnet",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.done.report"
+          }
+        ]
+      },
+      "section": "Carnet principal",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "Dossier terminé. Le porter à",
+          "Mérouville."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.balise_revoir",
+      "text_id": 1302105,
+      "speaker": "a2.c2.pnj.maelle",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.known.cap_alignment"
+          },
+          {
+            "flag": "a2.c2.known.cap_base"
+          },
+          {
+            "flag": "a2.c2.known.test_date"
+          },
+          {
+            "flag": "a2.c2.known.halt_log"
+          },
+          {
+            "flag": "a2.c2.known.halt_alignment"
+          }
+        ]
+      },
+      "section": "C2.3 — Balisage",
+      "phase": "interaction",
+      "boxes": [
+        [
+          "Relis les deux vues. Le chenal",
+          "doit rester dégagé au retour."
+        ]
+      ],
+      "entry_modes": [
+        "choix"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.journal_m_etat_cap",
+      "text_id": 1302106,
+      "speaker": "a2.c2.pnj.carnet",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.known.cap_alignment"
+          },
+          {
+            "flag": "a2.c2.known.cap_base"
+          },
+          {
+            "flag": "a2.c2.known.test_date"
+          }
+        ]
+      },
+      "section": "Carnet principal",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "Le cap est relevé. Termine le",
+          "relevé de la halte."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.journal_m_etat_halte",
+      "text_id": 1302107,
+      "speaker": "a2.c2.pnj.carnet",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.known.halt_log"
+          },
+          {
+            "flag": "a2.c2.known.halt_alignment"
+          }
+        ]
+      },
+      "section": "Carnet principal",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "La halte est relevée. Termine",
+          "le relevé du cap."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.journal_m_etat_deux",
+      "text_id": 1302108,
+      "speaker": "a2.c2.pnj.carnet",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.known.cap_alignment"
+          },
+          {
+            "flag": "a2.c2.known.cap_base"
+          },
+          {
+            "flag": "a2.c2.known.test_date"
+          },
+          {
+            "flag": "a2.c2.known.halt_log"
+          },
+          {
+            "flag": "a2.c2.known.halt_alignment"
+          }
+        ]
+      },
+      "section": "Carnet principal",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "Deux vues réunies. Propose un",
+          "balisage à Maëlle."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.journal_m_etat_grotte",
+      "text_id": 1302109,
+      "speaker": "a2.c2.pnj.carnet",
+      "map": "a2.c2.map.quai",
+      "condition": {
+        "all": [
+          {
+            "flag": "a2.c2.known.outlet_pattern"
+          },
+          {
+            "flag": "a2.c2.known.mount_model"
+          },
+          {
+            "flag": "a2.c2.known.outlet_trace"
+          }
+        ]
+      },
+      "section": "Carnet principal",
+      "phase": "carnet",
+      "boxes": [
+        [
+          "Copie les signes, puis",
+          "présente le dossier."
+        ]
+      ],
+      "entry_modes": [
+        "carnet"
+      ]
+    }
+  ],
+  "condition_contract": {
+    "operators": {
+      "flag": "booléen vrai",
+      "not_flag": "booléen faux",
+      "all": "toutes les conditions",
+      "any": "au moins une condition",
+      "not": "négation"
+    },
+    "defaults": "Flag absent : faux. Les effets sont proposés à la clôture du dialogue, idempotents.",
+    "events": "Un résultat de combat exige le signal effectif correspondant ; les conditions seules ne déclenchent rien.",
+    "priority": "Progression et quête avant couleur locale ; une suite interne ne se présente pas comme interaction.",
+    "scope": "Aucun script, allocation native, carte ou récompense ne résulte de ce catalogue."
+  },
+  "battle_catalog": [
+    {
+      "speaker": "a2.c2.pnj.bastien",
+      "optional": false,
+      "dialogues": {
+        "before": "a2.c2.dlg.bastien_before",
+        "declined": "a2.c2.dlg.bastien_declined",
+        "retry": "a2.c2.dlg.bastien_retry",
+        "player_defeated": "a2.c2.dlg.bastien_player_defeated",
+        "trainer_defeated": "a2.c2.dlg.bastien_trainer_defeated",
+        "after": "a2.c2.dlg.bastien_after"
+      }
+    },
+    {
+      "speaker": "a2.c2.pnj.emile",
+      "optional": true,
+      "dialogues": {
+        "before": "a2.c2.dlg.emile_before",
+        "declined": "a2.c2.dlg.emile_declined",
+        "retry": "a2.c2.dlg.emile_retry",
+        "player_defeated": "a2.c2.dlg.emile_player_defeated",
+        "trainer_defeated": "a2.c2.dlg.emile_trainer_defeated",
+        "after": "a2.c2.dlg.emile_after"
+      }
+    },
+    {
+      "speaker": "a2.c2.pnj.elise_nageuse",
+      "optional": true,
+      "dialogues": {
+        "before": "a2.c2.dlg.elise_nageuse_before",
+        "declined": "a2.c2.dlg.elise_nageuse_declined",
+        "retry": "a2.c2.dlg.elise_nageuse_retry",
+        "player_defeated": "a2.c2.dlg.elise_nageuse_player_defeated",
+        "trainer_defeated": "a2.c2.dlg.elise_nageuse_trainer_defeated",
+        "after": "a2.c2.dlg.elise_nageuse_after"
+      }
+    },
+    {
+      "speaker": "a2.c2.pnj.yann",
+      "optional": true,
+      "dialogues": {
+        "before": "a2.c2.dlg.yann_before",
+        "declined": "a2.c2.dlg.yann_declined",
+        "retry": "a2.c2.dlg.yann_retry",
+        "player_defeated": "a2.c2.dlg.yann_player_defeated",
+        "trainer_defeated": "a2.c2.dlg.yann_trainer_defeated",
+        "after": "a2.c2.dlg.yann_after"
+      }
+    },
+    {
+      "speaker": "a2.c2.pnj.noe",
+      "optional": true,
+      "dialogues": {
+        "before": "a2.c2.dlg.noe_before",
+        "declined": "a2.c2.dlg.noe_declined",
+        "retry": "a2.c2.dlg.noe_retry",
+        "player_defeated": "a2.c2.dlg.noe_player_defeated",
+        "trainer_defeated": "a2.c2.dlg.noe_trainer_defeated",
+        "after": "a2.c2.dlg.noe_after"
+      }
+    }
+  ],
+  "journal": {
+    "selection": "Par quête découverte, afficher la condition vraie de priorité la plus élevée ; aucun défaut pour une quête absente.",
+    "entries": [
+      {
+        "quest": "C2Q1",
+        "priority": 10,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c2.quest.C2Q1.active"
+            }
+          ]
+        },
+        "dialogue": "a2.c2.dlg.journal_C2Q1_0"
+      },
+      {
+        "quest": "C2Q1",
+        "priority": 20,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c2.quest.C2Q1.repairer"
+            }
+          ]
+        },
+        "dialogue": "a2.c2.dlg.journal_C2Q1_1"
+      },
+      {
+        "quest": "C2Q1",
+        "priority": 30,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c2.quest.C2Q1.keeper"
+            }
+          ]
+        },
+        "dialogue": "a2.c2.dlg.journal_C2Q1_2"
+      },
+      {
+        "quest": "C2Q1",
+        "priority": 40,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c2.quest.C2Q1.done"
+            }
+          ]
+        },
+        "dialogue": "a2.c2.dlg.journal_C2Q1_3"
+      },
+      {
+        "quest": "C2Q2",
+        "priority": 10,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c2.quest.C2Q2.active"
+            }
+          ]
+        },
+        "dialogue": "a2.c2.dlg.journal_C2Q2_0"
+      },
+      {
+        "quest": "C2Q2",
+        "priority": 20,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c2.quest.C2Q2.old"
+            }
+          ]
+        },
+        "dialogue": "a2.c2.dlg.journal_C2Q2_1"
+      },
+      {
+        "quest": "C2Q2",
+        "priority": 30,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c2.quest.C2Q2.new"
+            }
+          ]
+        },
+        "dialogue": "a2.c2.dlg.journal_C2Q2_2"
+      },
+      {
+        "quest": "C2Q2",
+        "priority": 40,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c2.quest.C2Q2.back_note"
+            }
+          ]
+        },
+        "dialogue": "a2.c2.dlg.journal_C2Q2_3"
+      },
+      {
+        "quest": "C2Q2",
+        "priority": 50,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c2.quest.C2Q2.done"
+            }
+          ]
+        },
+        "dialogue": "a2.c2.dlg.journal_C2Q2_4"
+      },
+      {
+        "quest": "C2Q3",
+        "priority": 10,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c2.quest.C2Q3.active"
+            }
+          ]
+        },
+        "dialogue": "a2.c2.dlg.journal_C2Q3_0"
+      },
+      {
+        "quest": "C2Q3",
+        "priority": 20,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c2.quest.C2Q3.crack1"
+            }
+          ]
+        },
+        "dialogue": "a2.c2.dlg.journal_C2Q3_1"
+      },
+      {
+        "quest": "C2Q3",
+        "priority": 30,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c2.quest.C2Q3.crack2"
+            }
+          ]
+        },
+        "dialogue": "a2.c2.dlg.journal_C2Q3_2"
+      },
+      {
+        "quest": "C2Q3",
+        "priority": 40,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c2.quest.C2Q3.conduit"
+            }
+          ]
+        },
+        "dialogue": "a2.c2.dlg.journal_C2Q3_3"
+      },
+      {
+        "quest": "C2Q3",
+        "priority": 50,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c2.quest.C2Q3.cleared"
+            }
+          ]
+        },
+        "dialogue": "a2.c2.dlg.journal_C2Q3_4"
+      },
+      {
+        "quest": "C2Q3",
+        "priority": 60,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c2.quest.C2Q3.done"
+            }
+          ]
+        },
+        "dialogue": "a2.c2.dlg.journal_C2Q3_5"
+      },
+      {
+        "quest": "C2-M",
+        "priority": 10,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c2.done.briefing"
+            }
+          ]
+        },
+        "dialogue": "a2.c2.dlg.journal_m_0"
+      },
+      {
+        "quest": "C2-M",
+        "priority": 20,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c2.known.cap_alignment"
+            }
+          ]
+        },
+        "dialogue": "a2.c2.dlg.journal_m_1"
+      },
+      {
+        "quest": "C2-M",
+        "priority": 30,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c2.done.buoy_plan"
+            }
+          ]
+        },
+        "dialogue": "a2.c2.dlg.journal_m_2"
+      },
+      {
+        "quest": "C2-M",
+        "priority": 40,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c2.done.buoy_verified"
+            }
+          ]
+        },
+        "dialogue": "a2.c2.dlg.journal_m_3"
+      },
+      {
+        "quest": "C2-M",
+        "priority": 50,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c2.done.rubbing"
+            }
+          ]
+        },
+        "dialogue": "a2.c2.dlg.journal_m_4"
+      },
+      {
+        "quest": "C2-M",
+        "priority": 60,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c2.done.synthesis"
+            }
+          ]
+        },
+        "dialogue": "a2.c2.dlg.journal_m_5"
+      },
+      {
+        "quest": "C2-M",
+        "priority": 70,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c2.done.report"
+            }
+          ]
+        },
+        "dialogue": "a2.c2.dlg.journal_m_6"
+      },
+      {
+        "quest": "C2-M",
+        "priority": 20,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c2.known.cap_alignment"
+            },
+            {
+              "flag": "a2.c2.known.cap_base"
+            },
+            {
+              "flag": "a2.c2.known.test_date"
+            }
+          ]
+        },
+        "dialogue": "a2.c2.dlg.journal_m_etat_cap"
+      },
+      {
+        "quest": "C2-M",
+        "priority": 20,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c2.known.halt_log"
+            },
+            {
+              "flag": "a2.c2.known.halt_alignment"
+            }
+          ]
+        },
+        "dialogue": "a2.c2.dlg.journal_m_etat_halte"
+      },
+      {
+        "quest": "C2-M",
+        "priority": 30,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c2.known.cap_alignment"
+            },
+            {
+              "flag": "a2.c2.known.cap_base"
+            },
+            {
+              "flag": "a2.c2.known.test_date"
+            },
+            {
+              "flag": "a2.c2.known.halt_log"
+            },
+            {
+              "flag": "a2.c2.known.halt_alignment"
+            }
+          ]
+        },
+        "dialogue": "a2.c2.dlg.journal_m_etat_deux"
+      },
+      {
+        "quest": "C2-M",
+        "priority": 55,
+        "condition": {
+          "all": [
+            {
+              "flag": "a2.c2.known.outlet_pattern"
+            },
+            {
+              "flag": "a2.c2.known.mount_model"
+            },
+            {
+              "flag": "a2.c2.known.outlet_trace"
+            }
+          ]
+        },
+        "dialogue": "a2.c2.dlg.journal_m_etat_grotte"
+      }
+    ],
+    "history": []
+  },
+  "progression_contract": {
+    "main_dependencies": [
+      "done.briefing",
+      "known.cap_alignment",
+      "known.cap_base",
+      "known.test_date",
+      "known.halt_log",
+      "known.halt_alignment",
+      "done.buoy_plan",
+      "done.buoy_verified",
+      "known.outlet_pattern",
+      "known.mount_model",
+      "known.outlet_trace",
+      "done.rubbing",
+      "done.synthesis",
+      "done.report"
+    ],
+    "secondary_required": false,
+    "completion": "La maîtrise exige toutes les étapes principales et une victoire effective, puis une remise atomique avec le rapport. Les observations persistent après départ ou défaite.",
+    "integration": "Menus, vérifications et séquences sont des propositions éditoriales à intégrer et tester."
+  },
+  "integration_limits": [
+    "Conditions, effets, choix et journal non interprétés par ee_validate.",
+    "Liaisons, placement, sauvegarde, largeur en pixels et rendu en jeu à qualifier.",
+    "Les personnages et lieux proposés ne sont pas alloués."
+  ],
+  "logical_flags": [
+    "a2.c2.battle.bastien.won",
+    "a2.c2.battle.elise_nageuse.won",
+    "a2.c2.battle.emile.won",
+    "a2.c2.battle.noe.won",
+    "a2.c2.battle.yann.won",
+    "a2.c2.done.briefing",
+    "a2.c2.done.buoy_plan",
+    "a2.c2.done.buoy_verified",
+    "a2.c2.done.report",
+    "a2.c2.done.rubbing",
+    "a2.c2.done.synthesis",
+    "a2.c2.known.cap_alignment",
+    "a2.c2.known.cap_base",
+    "a2.c2.known.halt_alignment",
+    "a2.c2.known.halt_log",
+    "a2.c2.known.mount_model",
+    "a2.c2.known.outlet_pattern",
+    "a2.c2.known.outlet_trace",
+    "a2.c2.known.test_date",
+    "a2.c2.quest.C2Q1.active",
+    "a2.c2.quest.C2Q1.done",
+    "a2.c2.quest.C2Q1.keeper",
+    "a2.c2.quest.C2Q1.repairer",
+    "a2.c2.quest.C2Q2.active",
+    "a2.c2.quest.C2Q2.back_note",
+    "a2.c2.quest.C2Q2.done",
+    "a2.c2.quest.C2Q2.new",
+    "a2.c2.quest.C2Q2.old",
+    "a2.c2.quest.C2Q3.active",
+    "a2.c2.quest.C2Q3.cleared",
+    "a2.c2.quest.C2Q3.conduit",
+    "a2.c2.quest.C2Q3.crack1",
+    "a2.c2.quest.C2Q3.crack2",
+    "a2.c2.quest.C2Q3.done",
+    "a2.m2"
+  ],
+  "logical_states": {},
+  "display_note": "Lignes de 30 caractères au plus par précaution ; largeur réelle non mesurée."
+}
