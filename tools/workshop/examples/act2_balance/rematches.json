@@ -1,0 +1,1019 @@
+{
+  "schema": "act2-balance/1",
+  "data": [
+    {
+      "kind": "route",
+      "phase": 1,
+      "id": "route_1",
+      "party": [
+        {
+          "species": 264,
+          "level": {
+            "tier": "gym1",
+            "position": 0
+          },
+          "moves": [
+            "Headbutt",
+            "Sand Attack"
+          ],
+          "item": "ORAN_BERRY",
+          "types": [
+            "normal"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "PICKUP"
+        },
+        {
+          "species": 277,
+          "level": {
+            "tier": "gym1",
+            "position": 1
+          },
+          "moves": [
+            "Wing Attack"
+          ],
+          "item": "SITRUS_BERRY",
+          "types": [
+            "normal",
+            "flying"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "GUTS"
+        },
+        {
+          "species": 286,
+          "level": {
+            "tier": "gym1",
+            "position": 2
+          },
+          "moves": [
+            "Mach Punch"
+          ],
+          "item": "PECHA_BERRY",
+          "types": [
+            "grass",
+            "fighting"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "EFFECT_SPORE"
+        }
+      ]
+    },
+    {
+      "kind": "route",
+      "phase": 2,
+      "id": "route_2",
+      "party": [
+        {
+          "species": 279,
+          "level": {
+            "tier": "gym2",
+            "position": 0
+          },
+          "moves": [
+            "Wing Attack",
+            "Protect"
+          ],
+          "item": "ORAN_BERRY",
+          "types": [
+            "water",
+            "flying"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "KEEN_EYE"
+        },
+        {
+          "species": 130,
+          "level": {
+            "tier": "gym2",
+            "position": 1
+          },
+          "moves": [
+            "Bite"
+          ],
+          "item": "SITRUS_BERRY",
+          "types": [
+            "water",
+            "flying"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "INTIMIDATE"
+        },
+        {
+          "species": 226,
+          "level": {
+            "tier": "gym2",
+            "position": 2
+          },
+          "moves": [
+            "Wing Attack"
+          ],
+          "item": "PECHA_BERRY",
+          "types": [
+            "water",
+            "flying"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "SWIFT_SWIM"
+        }
+      ]
+    },
+    {
+      "kind": "route",
+      "phase": 3,
+      "id": "route_3",
+      "party": [
+        {
+          "species": 76,
+          "level": {
+            "tier": "gym3",
+            "position": 0
+          },
+          "moves": [
+            "Rock Throw",
+            "Magnitude"
+          ],
+          "item": "ORAN_BERRY",
+          "types": [
+            "rock",
+            "ground"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "ROCK_HEAD"
+        },
+        {
+          "species": 82,
+          "level": {
+            "tier": "gym3",
+            "position": 1
+          },
+          "moves": [
+            "Thunderbolt"
+          ],
+          "item": "SITRUS_BERRY",
+          "types": [
+            "electric",
+            "steel"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "MAGNET_PULL"
+        },
+        {
+          "species": 306,
+          "level": {
+            "tier": "gym3",
+            "position": 2
+          },
+          "moves": [
+            "Metal Claw"
+          ],
+          "item": "PECHA_BERRY",
+          "types": [
+            "steel",
+            "rock"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "STURDY"
+        }
+      ]
+    },
+    {
+      "kind": "route",
+      "phase": 4,
+      "id": "route_4",
+      "party": [
+        {
+          "species": 324,
+          "level": {
+            "tier": "gym4",
+            "position": 0
+          },
+          "moves": [
+            "Flamethrower",
+            "Smokescreen"
+          ],
+          "item": "ORAN_BERRY",
+          "types": [
+            "fire"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "WHITE_SMOKE"
+        },
+        {
+          "species": 78,
+          "level": {
+            "tier": "gym4",
+            "position": 1
+          },
+          "moves": [
+            "Stomp"
+          ],
+          "item": "SITRUS_BERRY",
+          "types": [
+            "fire"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "RUN_AWAY"
+        },
+        {
+          "species": 219,
+          "level": {
+            "tier": "gym4",
+            "position": 2
+          },
+          "moves": [
+            "Flamethrower"
+          ],
+          "item": "PECHA_BERRY",
+          "types": [
+            "fire",
+            "rock"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "MAGMA_ARMOR"
+        }
+      ]
+    },
+    {
+      "kind": "route",
+      "phase": 5,
+      "id": "route_5",
+      "party": [
+        {
+          "species": 310,
+          "level": {
+            "tier": "gym5",
+            "position": 0
+          },
+          "moves": [
+            "Spark",
+            "Thunder Wave"
+          ],
+          "item": "ORAN_BERRY",
+          "types": [
+            "electric"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "STATIC"
+        },
+        {
+          "species": 181,
+          "level": {
+            "tier": "gym5",
+            "position": 1
+          },
+          "moves": [
+            "Thunder Punch"
+          ],
+          "item": "SITRUS_BERRY",
+          "types": [
+            "electric"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "STATIC"
+        },
+        {
+          "species": 101,
+          "level": {
+            "tier": "gym5",
+            "position": 2
+          },
+          "moves": [
+            "Sonic Boom"
+          ],
+          "item": "PECHA_BERRY",
+          "types": [
+            "electric"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "SOUNDPROOF"
+        }
+      ]
+    },
+    {
+      "kind": "route",
+      "phase": 6,
+      "id": "route_6",
+      "party": [
+        {
+          "species": 357,
+          "level": {
+            "tier": "gym6",
+            "position": 0
+          },
+          "moves": [
+            "Razor Leaf",
+            "Sweet Scent"
+          ],
+          "item": "ORAN_BERRY",
+          "types": [
+            "grass",
+            "flying"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "CHLOROPHYLL"
+        },
+        {
+          "species": 334,
+          "level": {
+            "tier": "gym6",
+            "position": 1
+          },
+          "moves": [
+            "Dragon Breath"
+          ],
+          "item": "SITRUS_BERRY",
+          "types": [
+            "dragon",
+            "flying"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "NATURAL_CURE"
+        },
+        {
+          "species": 277,
+          "level": {
+            "tier": "gym6",
+            "position": 2
+          },
+          "moves": [
+            "Wing Attack"
+          ],
+          "item": "PECHA_BERRY",
+          "types": [
+            "normal",
+            "flying"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "GUTS"
+        }
+      ]
+    },
+    {
+      "kind": "route",
+      "phase": 7,
+      "id": "route_7",
+      "party": [
+        {
+          "species": 337,
+          "level": {
+            "tier": "gym7",
+            "position": 0
+          },
+          "moves": [
+            "Confusion",
+            "Hypnosis"
+          ],
+          "item": "ORAN_BERRY",
+          "types": [
+            "rock",
+            "psychic"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "LEVITATE"
+        },
+        {
+          "species": 338,
+          "level": {
+            "tier": "gym7",
+            "position": 1
+          },
+          "moves": [
+            "Confusion"
+          ],
+          "item": "SITRUS_BERRY",
+          "types": [
+            "rock",
+            "psychic"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "LEVITATE"
+        },
+        {
+          "species": 344,
+          "level": {
+            "tier": "gym7",
+            "position": 2
+          },
+          "moves": [
+            "Psybeam"
+          ],
+          "item": "PECHA_BERRY",
+          "types": [
+            "ground",
+            "psychic"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "LEVITATE"
+        }
+      ]
+    },
+    {
+      "kind": "route",
+      "phase": 8,
+      "id": "route_8",
+      "party": [
+        {
+          "species": 340,
+          "level": {
+            "tier": "gym8",
+            "position": 0
+          },
+          "moves": [
+            "Water Gun",
+            "Mud Slap"
+          ],
+          "item": "ORAN_BERRY",
+          "types": [
+            "water",
+            "ground"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "OBLIVIOUS"
+        },
+        {
+          "species": 272,
+          "level": {
+            "tier": "gym8",
+            "position": 1
+          },
+          "moves": [
+            "Absorb"
+          ],
+          "item": "SITRUS_BERRY",
+          "types": [
+            "water",
+            "grass"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "SWIFT_SWIM"
+        },
+        {
+          "species": 350,
+          "level": {
+            "tier": "gym8",
+            "position": 2
+          },
+          "moves": [
+            "Water Gun"
+          ],
+          "item": "PECHA_BERRY",
+          "types": [
+            "water"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "MARVEL_SCALE"
+        }
+      ]
+    },
+    {
+      "kind": "Timmy",
+      "phase": 2,
+      "note": "Progression récurrente proposée.",
+      "id": "Timmy2",
+      "party": [
+        {
+          "species": 282,
+          "level": {
+            "tier": "gym2",
+            "position": 0
+          },
+          "moves": [
+            "Confusion",
+            "Double Team"
+          ],
+          "item": "ORAN_BERRY",
+          "types": [
+            "psychic"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "SYNCHRONIZE"
+        },
+        {
+          "species": 315,
+          "level": {
+            "tier": "gym2",
+            "position": 0
+          },
+          "moves": [
+            "Absorb"
+          ],
+          "item": "SITRUS_BERRY",
+          "types": [
+            "grass",
+            "poison"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "NATURAL_CURE"
+        },
+        {
+          "species": 334,
+          "level": {
+            "tier": "gym2",
+            "position": 1
+          },
+          "moves": [
+            "Dragon Breath"
+          ],
+          "item": "PECHA_BERRY",
+          "types": [
+            "dragon",
+            "flying"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "NATURAL_CURE"
+        },
+        {
+          "species": 306,
+          "level": {
+            "tier": "gym2",
+            "position": 2
+          },
+          "moves": [
+            "Metal Claw"
+          ],
+          "item": "CHERI_BERRY",
+          "types": [
+            "steel",
+            "rock"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "STURDY"
+        }
+      ]
+    },
+    {
+      "kind": "Timmy",
+      "phase": 5,
+      "note": "Progression récurrente proposée.",
+      "id": "Timmy5",
+      "party": [
+        {
+          "species": 282,
+          "level": {
+            "tier": "gym5",
+            "position": 0
+          },
+          "moves": [
+            "Confusion",
+            "Calm Mind"
+          ],
+          "item": "ORAN_BERRY",
+          "types": [
+            "psychic"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "SYNCHRONIZE"
+        },
+        {
+          "species": 315,
+          "level": {
+            "tier": "gym5",
+            "position": 0
+          },
+          "moves": [
+            "Absorb"
+          ],
+          "item": "SITRUS_BERRY",
+          "types": [
+            "grass",
+            "poison"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "NATURAL_CURE"
+        },
+        {
+          "species": 334,
+          "level": {
+            "tier": "gym5",
+            "position": 1
+          },
+          "moves": [
+            "Dragon Breath"
+          ],
+          "item": "PECHA_BERRY",
+          "types": [
+            "dragon",
+            "flying"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "NATURAL_CURE"
+        },
+        {
+          "species": 306,
+          "level": {
+            "tier": "gym5",
+            "position": 2
+          },
+          "moves": [
+            "Metal Claw"
+          ],
+          "item": "CHERI_BERRY",
+          "types": [
+            "steel",
+            "rock"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "STURDY"
+        }
+      ]
+    },
+    {
+      "kind": "Timmy",
+      "phase": 8,
+      "note": "Progression récurrente proposée.",
+      "id": "Timmy8",
+      "party": [
+        {
+          "species": 282,
+          "level": {
+            "tier": "gym8",
+            "position": 0
+          },
+          "moves": [
+            "Confusion",
+            "Future Sight"
+          ],
+          "item": "ORAN_BERRY",
+          "types": [
+            "psychic"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "SYNCHRONIZE"
+        },
+        {
+          "species": 315,
+          "level": {
+            "tier": "gym8",
+            "position": 0
+          },
+          "moves": [
+            "Absorb"
+          ],
+          "item": "SITRUS_BERRY",
+          "types": [
+            "grass",
+            "poison"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "NATURAL_CURE"
+        },
+        {
+          "species": 334,
+          "level": {
+            "tier": "gym8",
+            "position": 1
+          },
+          "moves": [
+            "Dragon Breath"
+          ],
+          "item": "PECHA_BERRY",
+          "types": [
+            "dragon",
+            "flying"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "NATURAL_CURE"
+        },
+        {
+          "species": 306,
+          "level": {
+            "tier": "gym8",
+            "position": 2
+          },
+          "moves": [
+            "Metal Claw"
+          ],
+          "item": "CHERI_BERRY",
+          "types": [
+            "steel",
+            "rock"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "STURDY"
+        }
+      ]
+    },
+    {
+      "kind": "rival",
+      "phase": 2,
+      "note": "Rival : équipe provisoire, adapter les starters au choix initial.",
+      "id": "rival2",
+      "party": [
+        {
+          "species": 254,
+          "level": {
+            "tier": "gym2",
+            "position": 0
+          },
+          "moves": [
+            "Absorb",
+            "Pursuit"
+          ],
+          "item": "ORAN_BERRY",
+          "types": [
+            "grass"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "OVERGROW"
+        },
+        {
+          "species": 257,
+          "level": {
+            "tier": "gym2",
+            "position": 0
+          },
+          "moves": [
+            "Double Kick"
+          ],
+          "item": "SITRUS_BERRY",
+          "types": [
+            "fire",
+            "fighting"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "BLAZE"
+        },
+        {
+          "species": 260,
+          "level": {
+            "tier": "gym2",
+            "position": 1
+          },
+          "moves": [
+            "Water Gun"
+          ],
+          "item": "PECHA_BERRY",
+          "types": [
+            "water",
+            "ground"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "TORRENT"
+        },
+        {
+          "species": 310,
+          "level": {
+            "tier": "gym2",
+            "position": 2
+          },
+          "moves": [
+            "Spark"
+          ],
+          "item": "CHERI_BERRY",
+          "types": [
+            "electric"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "STATIC"
+        }
+      ]
+    },
+    {
+      "kind": "rival",
+      "phase": 5,
+      "note": "Rival : équipe provisoire, adapter les starters au choix initial.",
+      "id": "rival5",
+      "party": [
+        {
+          "species": 254,
+          "level": {
+            "tier": "gym5",
+            "position": 0
+          },
+          "moves": [
+            "Absorb",
+            "Leaf Blade"
+          ],
+          "item": "ORAN_BERRY",
+          "types": [
+            "grass"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "OVERGROW"
+        },
+        {
+          "species": 257,
+          "level": {
+            "tier": "gym5",
+            "position": 0
+          },
+          "moves": [
+            "Double Kick"
+          ],
+          "item": "SITRUS_BERRY",
+          "types": [
+            "fire",
+            "fighting"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "BLAZE"
+        },
+        {
+          "species": 260,
+          "level": {
+            "tier": "gym5",
+            "position": 1
+          },
+          "moves": [
+            "Water Gun"
+          ],
+          "item": "PECHA_BERRY",
+          "types": [
+            "water",
+            "ground"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "TORRENT"
+        },
+        {
+          "species": 310,
+          "level": {
+            "tier": "gym5",
+            "position": 2
+          },
+          "moves": [
+            "Spark"
+          ],
+          "item": "CHERI_BERRY",
+          "types": [
+            "electric"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "STATIC"
+        }
+      ]
+    },
+    {
+      "kind": "rival",
+      "phase": 8,
+      "note": "Rival : équipe provisoire, adapter les starters au choix initial.",
+      "id": "rival8",
+      "party": [
+        {
+          "species": 254,
+          "level": {
+            "tier": "gym8",
+            "position": 0
+          },
+          "moves": [
+            "Absorb",
+            "Detect"
+          ],
+          "item": "ORAN_BERRY",
+          "types": [
+            "grass"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "OVERGROW"
+        },
+        {
+          "species": 257,
+          "level": {
+            "tier": "gym8",
+            "position": 0
+          },
+          "moves": [
+            "Double Kick"
+          ],
+          "item": "SITRUS_BERRY",
+          "types": [
+            "fire",
+            "fighting"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "BLAZE"
+        },
+        {
+          "species": 260,
+          "level": {
+            "tier": "gym8",
+            "position": 1
+          },
+          "moves": [
+            "Water Gun"
+          ],
+          "item": "PECHA_BERRY",
+          "types": [
+            "water",
+            "ground"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "TORRENT"
+        },
+        {
+          "species": 310,
+          "level": {
+            "tier": "gym8",
+            "position": 2
+          },
+          "moves": [
+            "Spark"
+          ],
+          "item": "CHERI_BERRY",
+          "types": [
+            "electric"
+          ],
+          "iv": 15,
+          "ev": 0,
+          "nature": "HARDY",
+          "ability": "STATIC"
+        }
+      ]
+    }
+  ]
+}
