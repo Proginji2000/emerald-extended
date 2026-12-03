@@ -30,3 +30,7 @@ Exemples de références à vérifier : routes 119/120 (forêt), 114/115 (montag
 5. Faire relire par un agent distinct du concepteur, puis qualifier le rendu et le parcours sur AYN Thor. Une compilation réussie ne suffit pas à valider la qualité du level design.
 
 **Acceptation :** la nouvelle zone est reconnaissable comme appartenant à Hoenn, possède une fonction narrative ou ludique identifiable, respecte les conventions mesurées des zones comparables et s'intègre sans rupture au monde d'origine. La cohérence esthétique et le plaisir de jeu nécessitent une validation visuelle et humaine ; aucun seuil arbitraire de densité n'est imposé avant analyse du référentiel.
+
+## Directive créative permanente
+
+La [directive créative permanente](act2/CREATIVE_DIRECTIVE.md) prévaut sur les propositions créatives de cette charte en cas de divergence. Elle impose une identité et une composition propres à chaque lieu, des raccords et volumes sans éléments tronqués, et des aperçus 2D, voxel si applicable et des raccords sensibles pour chaque carte significative, avec références vanilla. La validité technique ne suffit pas à l'acceptation artistique ; appliquer sa grille et sa checklist en plus des contrôles ci-dessus.

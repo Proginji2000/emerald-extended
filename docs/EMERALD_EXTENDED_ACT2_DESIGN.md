@@ -66,3 +66,7 @@ Les documents ASSET_PIPELINE.md et FRENCH.md montrent des données générées s
 
 ## 10. Historique
 V0.2 reste dans l'historique Git (commit 214a17d83a5a7e3cc272613e8267174aaa0a9c65). V0.3 intègre les choix exprimés pendant l'échange vocal ; aucun chiffre de cartes, personnage inédit, équipe, itinéraire ni calendrier de livraison n'est définitif.
+
+## 11. Directive créative permanente
+
+La [directive créative permanente](act2/CREATIVE_DIRECTIVE.md) exprime la décision du propriétaire et prévaut sur les propositions créatives de cette bible et des documents antérieurs en cas de divergence. Elle s'applique à l'ensemble d'Emerald Extended : l'IA est un moyen, pas une identité ; la quantité ne mesure jamais la réussite. Sa grille et ses checklists encadrent la conception et la revue. Les contraintes de compatibilité et de légalité restent obligatoires.
