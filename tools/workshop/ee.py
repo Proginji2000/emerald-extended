@@ -162,6 +162,17 @@ def verify_build(tree, applied, pak, out):
     return 'PASS : build\n' + '\n'.join(lines)
 
 
+def _pick_map(pack, a):
+    if 'map' in pack:
+        return pack['map']
+    if getattr(a, 'map', None):
+        hit = [x for x in pack['maps'] if x['name'] == a.map]
+        if not hit:
+            raise ee_pack.PackError('carte %s absente du pack' % a.map)
+        return hit[0]
+    return pack['maps'][0]
+
+
 def cmd_render_2d(a):
     pack = ee_pack.load(a.pack)
     tree = Path(a.tree).resolve()
@@ -172,7 +183,7 @@ def cmd_render_2d(a):
     except ImportError as exc:
         say('FAIL : PIL ou voxel_art indisponible (%s) ; lancer avec le Python du venv du projet' % exc)
         return 1
-    m = pack['map'] if 'map' in pack else pack['maps'][0]
+    m = _pick_map(pack, a)
     blocks = ee_tree.read_u16_file(tree / 'data/layouts' / m['name'] / 'map.bin')
     w, h = m['width'], m['height']
     pair = voxel_art.Pair(m['primary'], m['secondary'])
@@ -206,7 +217,7 @@ def cmd_render_voxel(a):
     tree = Path(a.tree).resolve()
     port = tree / '3ds_port'
     py = venv_python(a)
-    m = pack['map']
+    m = _pick_map(pack, a)
     out = Path(a.out).resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
     exe = port / 'build' / 'voxel_mesh_dump.exe'
@@ -267,6 +278,7 @@ def build_parser():
         s.add_argument('--out', required=True)
         s.add_argument('--scale', type=int, default=2 if name == 'render-2d' else 3)
         s.add_argument('--python')
+        s.add_argument('--map', help='ee-pack/2 : nom de la carte (défaut : la première)')
         if name == 'render-voxel':
             s.add_argument('--at')
             s.add_argument('--rebuild', action='store_true')

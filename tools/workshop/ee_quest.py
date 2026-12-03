@@ -670,8 +670,10 @@ def _check_actions(acts, names, pack, rep, where, m, kind, ctx, consts, depth=0,
         elif k == 'reward':
             if v.get('guard') not in names.flags:
                 rep.err('%s : reward %s : guard doit être un flag du pack' % (where, v.get('id')))
-            if not v.get('item') and not v.get('money'):
-                rep.err('%s : reward %s : item ou money requis' % (where, v.get('id')))
+            if not v.get('item') and not v.get('money') and not v.get('annotation'):
+                rep.err('%s : reward %s : item, money ou annotation requis' % (where, v.get('id')))
+            if v.get('annotation') and v['annotation'] not in [e['dialogue'] for e in pack.get('journal', {}).get('entries', [])]:
+                rep.err('%s : reward %s : annotation = dialogue d\'une entrée du journal attendu' % (where, v.get('id')))
             if v.get('item') and consts is not None and v['item'] not in consts:
                 rep.err('%s : objet inconnu %s' % (where, v['item']))
             if v.get('money') is not None and (type(v['money']) is not int or not 0 < v['money'] <= 999999):
@@ -1601,7 +1603,8 @@ def shared_scripts(pack, names, ctx, charmap, encode_text_block, hooks):
 
 
 def object_event(names, o, label, trainer=False):
-    return {'local_id': names.localid(o['id']), 'graphics_id': o['gfx'], 'x': o['x'], 'y': o['y'], 'elevation': 3,
+    return {'local_id': names.localid(o['id']), 'graphics_id': o['gfx'], 'x': o['x'], 'y': o['y'],
+            'elevation': o.get('elevation', 3),
             'movement_type': o.get('movement', 'MOVEMENT_TYPE_FACE_DOWN'), 'movement_range_x': 0, 'movement_range_y': 0,
             'trainer_type': 'TRAINER_TYPE_NORMAL' if trainer else 'TRAINER_TYPE_NONE',
             'trainer_sight_or_berry_tree_id': str(o.get('sight', 0)), 'script': label,
@@ -1669,7 +1672,8 @@ def gate_scripts(names, gates):
     return '\n'.join(out) + '\n'
 
 
-HOOK_RE = r'^\tmap_script MAP_SCRIPT_ON_TRANSITION, (\w+)(?:\s*@ ee:hook (\w+) orig=(\w+))?\s*$'
+# [ \t] only: `\s` would swallow the newline and glue the next header line (seen with two hooks)
+HOOK_RE = r'^\tmap_script MAP_SCRIPT_ON_TRANSITION, (\w+)(?:[ \t]*@ ee:hook (\w+) orig=(\w+))?[ \t]*$'
 
 
 def hook_on_transition(text, header, label, pack_id, kind='ON_TRANSITION'):

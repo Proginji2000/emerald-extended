@@ -1,12 +1,12 @@
 # « Un passage à rétablir » — analyse de level design et plan de cartes
 
-Date : 2 décembre 2026. Statut : **PARTIAL**. Plan de cartes fixé sur l'arbre FR réel ; route R produite en `ee-pack/1`, validée, appliquée et rendue sur une copie d'arbre de travail. La compilation `ee build` échoue sur un problème d'édition de liens étranger au pack (voir Vérification). Rien n'est lancé en jeu ni testé sur console : parcours, rythme et plaisir de jeu **NOT MEASURED**.
+Date : 2 décembre 2026, mis à jour le 3 décembre 2026. Statut : **PARTIAL**. Plan de cartes fixé sur l'arbre FR réel. **Le chapitre est porté en `ee-pack/2` (`pack_v2.json`) : R, D, annexe et adaptateurs validés, appliqués, compilés en pak ; voir section 8.** Les sections 1 à 7 décrivent la passe `ee-pack/1` ; leurs écarts sont repris en section 8. Rien n'est lancé en jeu ni testé sur console : parcours, rythme et plaisir de jeu **NOT MEASURED**.
 
 Références : [PILOT_CHAPTER_SPEC.md](../architecture/PILOT_CHAPTER_SPEC.md), [ACT_STATES_AND_WORLD_GRAPH.md](../architecture/ACT_STATES_AND_WORLD_GRAPH.md), [charte](../EMERALD_EXTENDED_LEVEL_DESIGN.md), [CHAPTER_PASSAGE.md](CHAPTER_PASSAGE.md). Les chemins `data/…`, `include/…` et `src/…` cités désignent l'arbre de décompilation FR (copie de travail, Aube appliquée), pas ce dépôt.
 
 ## 1. Graphe réel autour de Clémenti-Ville
 
-Noms : Clémenti-Ville = `OldaleTown`, Bourg-en-Vol = `LittlerootTown`, laboratoire de Seko = `LittlerootTown_ProfessorBirchsLab`.
+Noms : **correction du 3 décembre** : `OldaleTown` = ROSYÈRES et Clémenti-Ville = `PetalburgCity` (`src/data/region_map/region_map_entries.h:10,16`) ; ce document écrivait « Clémenti » pour Oldale. Bourg-en-Vol = `LittlerootTown`, laboratoire de Seko = `LittlerootTown_ProfessorBirchsLab`.
 
 | Carte | Taille | Connexions (fichier:ligne) | Warps utiles |
 | --- | --- | --- | --- |
@@ -248,3 +248,50 @@ Aucune tuile ni nouveau bâtiment. Seko (objet vanilla) reçoit une branche de d
 - `python3 -I -m unittest discover -s tools/workshop/tests` : 107 tests OK.
 
 Non fait : exécution en jeu, sauvegarde/reprise, console, relecture par un agent distinct (exigée par la charte avant qualification).
+
+## 8. Portage `ee-pack/2` (3 décembre 2026)
+
+### Palette Cave relevée (secondaire `gTileset_Cave`, attributs lus dans `metatile_attributes.bin`)
+
+| Rôle | Metatile | Collision / élévation (usage vanilla mesuré) | Comportement |
+| --- | --- | --- | --- |
+| Sol bas | 513 | 0 / 3 | `MB_CAVE` |
+| Plateau haut | 529 | 0 / 4 (814 cases vanilla) ; 1 / 0 = roche | `MB_CAVE` |
+| Escalier entre niveaux | 516 | 0 / 0 (ShoalCave_LowTideInnerRoom (6,6), VictoryRoad_1F (0,19..21)) | `MB_NORMAL` |
+| Pont (passerelle) | 699 / 700 / 701, 707 / 708 / 709 | 0 / 4 aux bouts, 0 / 15 au milieu (VictoryRoad_1F y 17–18) | `MB_CAVE` |
+| Falaise sous plateau | 536 / 537 / 538 / 540 | 1 / 0 | — |
+| Échelle (warp) | 575 | 0 / 3 | `MB_LADDER` |
+| Sortie flèche sud (warp) | 572 | 0 / 0 | `MB_SOUTH_ARROW_WARP` |
+| Eau de grotte | 368 (General) | posée 1 / 1 : ni Surf ni pêche | `MB_OCEAN_WATER` |
+
+`GraniteCave_B1F` ne contient **ni passerelle ni escalier** : seulement sol 513, roche 528–547, sol fissuré 559 et échelles 573–575 ; les niveaux de grotte d'Emerald passent par 516 (élév. 0) et les ponts 699–709 (Route Victoire). Le relevé « NOT MEASURED » de la section 4 est clos par ces mesures.
+
+### Ouvrage D réalisé (24 × 14)
+
+```
+y 0  WWWWWWWWWWWWWWWWWWWWWWWW      W roche, F falaise, . sol (3), : plateau (4)
+y 1  WWWWbWWWW~~~~~~WWWcWWWWW      < = > [ - ] passerelle (4 / 15 / 4)
+y 2  W::::::::<=T==>::::::::W      S escalier (0), ~ eau, M sortie, l trappe
+y 3  W::::::::[----]::::::::W      b c repères B C (lus depuis y 2), T HUGO (élév. 4)
+y 4  WFSFFFFFF~~~~~~FFFABCSFW      A B C commandes (lues depuis y 5)
+y 5…12  W........~~~~~~........W   salle ouest | canal | salle est ; trappe l (22,10)
+y 13 WWWMWWWWWWWWWWWWWWWWWWWW      M (3,13) ↔ bouche de R (14,8)
+```
+
+Validation (`ee validate --tree --strict`, modèle d'élévation) : avant drainage 174 cases atteintes, toutes avec retour ; la salle est n'est atteignable que par escaliers et passerelle (test négatif : passerelle coupée → salle est inaccessible) ; après drainage 187 cases (passage bas y 11–12 + trappe en échelle). Annexe : 38 cases, deux sorties. Route R : verrou fermé, aucune entrée publique ; ouvert, 287 cases.
+
+### Écarts au plan des sections 4–5
+
+- La passerelle **traverse** le canal (pont de la Route Victoire) au lieu de le longer ; elle relie les deux salles comme dans la spec et reste indépendante de l'eau.
+- Annexe : la sortie de décharge mène à la bouche de D (14,8), pas à (2,10) : un warp d'arrivée seule sur l'herbe exigerait une primitive de plus.
+- Accès C : garde par tuiles (haie dans R + miroir dans la grille de Rosyères), pas par filtrage moteur de la connexion ; R reste chargée comme voisine avant la Ligue (P-01 strict non tenu, aucune case accessible).
+- Seko : branche ajoutée par crochet d'objet (repli sur le script vanilla), pas par patch de dialogue.
+
+### Vérification exécutée (copie `~/ee-work/tree-lot`, `android_port` cohérent `dbc3432f`)
+
+- `ee validate pack_v2.json --tree --strict` : code 0, avant et après `apply` (2 avertissements : ligne vanilla 250 px, patch 0091 absent avant apply).
+- `ee apply --patches` ×2 : PASS, empreinte des fichiers modifiés identique (idempotent) ; dresseurs natifs 856–858 ; niveaux 203/204/205 dans `trainer_parties.h`.
+- `ee_ids.py verify` : PASS (109 flags, 20 vars libres).
+- Vanilla intact : layouts Rosyères, Route 101, laboratoire ; cartes Routes 101–103 et Aube identiques à l'arbre source ; Rosyères ne change que par la connexion, l'objet Odile et deux lignes d'en-tête ; Route 101 garde `MAP_EE_AUBE left 6`.
+- `ee build` : PASS, pak vérifié (blockdata des 3 cartes + Aube, 42 textes du pack présents, aucun absent).
+- `render-2d` / `render-voxel` des 3 cartes : PNG hors dépôt (`~/ee-work/out-lot/`). Voxel : rendu plat, sans hauteur de passerelle (relief **NOT MEASURED**).

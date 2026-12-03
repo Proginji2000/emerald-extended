@@ -440,6 +440,27 @@ def apply_v2(pack, tree, patches=None):
             sc.write_text(new, encoding='utf-8')
             hooks[ad['map']] = {'label': label, 'orig': orig}
             touched.append(str(sc.relative_to(tree)))
+    # gated connections: the neighbour's ON_LOAD opens the mirrored gate cells (ee_quest.gate_mirror)
+    gates = []
+    for mi, m in enumerate(pack['maps']):
+        for gi, att in enumerate([a for a in m.get('attach', []) if a.get('gated')]):
+            path, nmap = ee_tree.map_json(tree, att['map'])
+            nw, nh, _ = ee_tree.layout_blocks(tree, nmap['layout'])
+            rule = [r for r in m['tile_rules'] if r.get('if') == m['access']['open_if']][0]
+            cells, problem = ee_quest.gate_mirror(m, att, nw, nh, rule)
+            if problem or not cells:
+                raise ApplyError(problem or 'connexion gardée sans tuile miroir')
+            sc = path.parent / 'scripts.inc'
+            label = names.obj_label('G%d' % mi, 'gate%d' % gi)
+            new, orig = ee_quest.hook_on_transition(sc.read_text(encoding='utf-8'), nmap['name'] + '_MapScripts',
+                                                    label, pack['id'], kind='ON_LOAD')
+            sc.write_text(new, encoding='utf-8')
+            gates.append({'label': label, 'part': label + 'Part', 'orig': orig, 'cond': m['access']['open_if'],
+                          'cells': [(x, y, m['legend'][ch]['metatile'], m['legend'][ch]['collision'])
+                                    for x, y, ch in cells]})
+            hooks[att['map'] + ':ON_LOAD'] = {'label': label, 'orig': orig}
+            touched.append(str(sc.relative_to(tree)))
+            adapter_dirs.append(path.parent)
     # maps
     groups = jload(tree / 'data/maps/map_groups.json')
     layouts = jload(tree / 'data/layouts/layouts.json')
@@ -469,6 +490,8 @@ def apply_v2(pack, tree, patches=None):
         sc = ee_quest.map_scripts(pack, m, names, ctx, consts)
         if idx == 0:
             sc += '\n' + ee_quest.shared_scripts(pack, names, ctx, cm, encode_text_block, hooks)
+            if gates:
+                sc += '\n' + ee_quest.gate_scripts(names, gates)
         (mdir / 'scripts.inc').write_text(sc, encoding='utf-8')
         includes += '\t.include "data/maps/%s/scripts.inc"\n' % name
         g = groups.setdefault(m['group'], [])
