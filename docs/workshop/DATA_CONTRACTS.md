@@ -71,3 +71,29 @@ Avertissements (sans échec) : `dialogue.unused`, `registry.unused_flag`.
 - Explorer les états de progression et les transitions, y compris consommables, capacités, événements, défaite et reprise ; vérifier l'accessibilité et l'échappement depuis chaque état atteignable et chaque sauvegarde autorisée.
 - Comparer les builds et ABI, reconstruire recette/CRC, vérifier 2D, voxel, audio, tests de non-régression et captures ; audit humain puis qualification sur Thor et 3DS.
 - Appliquer la matrice sauvegarde/export/légalité de `docs/EMERALD_EXTENDED_COMPATIBILITY.md` ; la solution sidecar reste une hypothèse à qualifier. Ces contrôles futurs sont **NOT MEASURED** ici.
+
+### Passage scripté gardé (`ee-pack/2`)
+
+Un `coord_event` peut déclarer `passage` à la place de `script` :
+
+```json
+{
+  "id": "entree_mission", "x": 19, "y": 8,
+  "trigger": {"var": "invite", "value": 1},
+  "if": {"flag": "FLAG_SYS_GAME_CLEAR"},
+  "passage": {
+    "open_if": {"all": [
+      {"flag": "FLAG_SYS_GAME_CLEAR"},
+      {"any": [{"flag": "FLAG_BADGE01_GET"}, {"flag": "jalon"}]}
+    ]},
+    "to": {"map": "EeMission", "x": 1, "y": 8},
+    "refusal": "acces_refuse"
+  }
+}
+```
+
+`jalon` est un flag déclaré dans `state.flags` ; `acces_refuse` est une clé de `dialogues`. Le générateur produit un `if` avec un warp si la condition est vraie et le dialogue sinon. Un événement sur carte vanilla exige aussi une condition `if` qui impose `FLAG_SYS_GAME_CLEAR` : il est inactif avant la Ligue. Les badges `FLAG_BADGE01_GET` à `FLAG_BADGE08_GET` sont lisibles seulement. Les constantes natives doivent être vérifiées sur l'arbre cible. Une connexion `attach` reste permanente : utilisez des warps scriptés pour une entrée gardée.
+
+Pour `access.via = "warp"`, la condition complète des chemins d'entrée est comparée à `open_if` par énumération booléenne, dans la limite de douze flags. Les conditions utilisant des variables ou masques dans cette preuve sont refusées. Une action qui peut modifier l'état invalide les hypothèses précédentes du chemin ; le contrôle est conservateur.
+
+**Limites :** ce contrôle ne prouve pas qu'un flag de garde peut être acquis dans une zone atteignable, ni qu'un changement de garde laisse une sortie accessible. Les cartes vanilla, la sauvegarde et les déplacements entre cartes ne sont pas simulés. Les contrôles existants par scénario de tuiles et le contrôle de l'énigme à masque ne remplacent pas cette preuve. La présence d'un passage dans un pack n'établit pas à elle seule sa jouabilité ou son intégration sur l'arbre cible.

@@ -52,7 +52,7 @@ DIFFICULTY_PATCH = '0091-ee-relative-trainer-levels.patch'
 # vanilla progression untouched. FLAG_SYS_GAME_CLEAR is set by special GameClear
 # (data/scripts/hall_of_fame.inc), VAR_LITTLEROOT_HOUSES_STATE_MAY reaches 4 after
 # the post-League S.S. Ticket / Lati TV scene (data/scripts/players_house.inc:478).
-VANILLA_READABLE = {'FLAG_SYS_GAME_CLEAR', 'FLAG_IS_CHAMPION', 'FLAG_RECEIVED_SS_TICKET', 'FLAG_SYS_TV_LATIAS_LATIOS',
+VANILLA_READABLE = {*(f'FLAG_BADGE{i:02d}_GET' for i in range(1, 9)), 'FLAG_SYS_GAME_CLEAR', 'FLAG_IS_CHAMPION', 'FLAG_RECEIVED_SS_TICKET', 'FLAG_SYS_TV_LATIAS_LATIOS',
                     'VAR_LITTLEROOT_HOUSES_STATE_MAY', 'VAR_LITTLEROOT_HOUSES_STATE_BRENDAN', 'VAR_RESULT',
                     # read by the lab hook so the post-game Johto-starter scenes of Birch keep priority
                     # (data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc, EventScript_Birch)
@@ -608,6 +608,14 @@ def _check_cond(cond, names, rep, where, consts):
             if isinstance(f, str) and f in VANILLA_READABLE and f not in consts and f != 'VAR_RESULT':
                 rep.err('%s : %s absent de l\'arbre' % (where, f))
     (k, v), = cond.items()
+    if k in ('all', 'any'):
+        if not isinstance(v, list) or not v:
+            rep.err('%s : %s exige une liste non vide' % (where, k))
+            return
+        for child in v:
+            _check_cond(child, names, rep, where, consts)
+    elif k == 'not':
+        _check_cond(v, names, rep, where, consts)
     if k == 'var':
         if type(v.get('value')) is not int or v.get('op', 'eq') not in OPS:
             rep.err('%s : var {name, op eq/ne/lt/ge/gt/le, value entier}' % where)
@@ -1079,13 +1087,19 @@ def warp_paths(acts, scripts, conds=(), seen=()):
         elif k == 'if':
             yield from warp_paths(v.get('then', []), scripts, conds + (v['cond'],), seen)
             yield from warp_paths(v.get('else', []), scripts, conds + ({'not': v['cond']},), seen)
+            # Either branch may change state before later actions.
+            conds = ()
         elif k == 'call':
             if v not in seen:
                 yield from warp_paths(scripts.get(v, []), scripts, conds, seen + (v,))
+            conds = ()
+        elif k in ('set', 'clear', 'toggle', 'setvar', 'addvar', 'step', 'difficulty_freeze'):
+            conds = ()
         elif isinstance(v, dict):
             for sub in ('then', 'else', 'yes', 'no', 'after', 'already', 'fail'):
                 if isinstance(v.get(sub), list):
                     yield from warp_paths(v[sub], scripts, conds, seen)
+            conds = ()
 
 
 def _cond_flags(cond, out=None):
@@ -1103,8 +1117,9 @@ def _check_warp_access(pack, m, access, rep, where):
     """Access by scripted warp only: no map connection anywhere in the pack, and every warp of an
     adapter script into a pack map sits under a condition that requires each flag of open_if
     (FLAG_SYS_GAME_CLEAR among them). Before the League no script can therefore enter the pack."""
-    need = _cond_flags(access.get('open_if', {}))
-    if 'FLAG_SYS_GAME_CLEAR' not in need:
+    guard = access.get('open_if', {})
+    need = _cond_flags(guard)
+    if not _requires_flag(guard, 'FLAG_SYS_GAME_CLEAR'):
         return  # reported by the open_if check
     if any(mm.get('attach') for mm in pack['maps']):
         rep.err('%s : access via=warp : une carte du pack a une connexion (attach)' % where)
@@ -1120,9 +1135,9 @@ def _check_warp_access(pack, m, access, rep, where):
             for target, conds in warp_paths(acts, scripts):
                 if target not in ids:
                     continue
-                if not any(all(_requires_flag(c, f) for f in need) for c in conds):
+                if not _flag_implies(conds, guard):
                     rep.err('%s : access via=warp : %s (%s) entre dans %s sans exiger %s' % (
-                        where, label, ad['map'], target, ' + '.join(need)))
+                        where, label, ad['map'], target, str(guard)))
                 elif target in (m['name'], m['id']):
                     entries += 1
     if not entries:
@@ -1132,8 +1147,36 @@ def _check_warp_access(pack, m, access, rep, where):
             where, entries, ' + '.join(need)))
 
 
+def _flag_implies(conditions, guard):
+    """Prove implication for bounded flag-only conditions; unsupported forms fail closed."""
+    def refs(c):
+        if not isinstance(c, dict) or len(c) != 1:
+            raise ValueError()
+        k, v = next(iter(c.items()))
+        if k in ('flag', 'not_flag') and isinstance(v, str):
+            return {v}
+        if k in ('all', 'any') and isinstance(v, list) and v:
+            return set().union(*(refs(x) for x in v))
+        if k == 'not':
+            return refs(v)
+        raise ValueError()
+    try:
+        flags = sorted(set().union(refs(guard), *(refs(c) for c in conditions)))
+        if len(flags) > 12:
+            return False
+        for bits in itertools.product((False, True), repeat=len(flags)):
+            state = State(flags=dict(zip(flags, bits)))
+            if all(eval_cond(c, state, None) for c in conditions) and not eval_cond(guard, state, None):
+                return False
+        return True
+    except (ValueError, KeyError, TypeError):
+        return False
+
+
 def _requires_flag(cond, flag):
     """True when cond can only hold with `flag` set (conjunctive form)."""
+    if not isinstance(cond, dict) or len(cond) != 1:
+        return False
     (k, v), = cond.items()
     if k == 'flag':
         return v == flag
@@ -1307,6 +1350,20 @@ def _validate(pack, tree, table, rep):
     if pack.get('schema') != SCHEMA:
         err('schema : %s attendu' % SCHEMA)
         return
+    for owner in pack.get('maps', []) + pack.get('adapters', []):
+        for event in owner.get('coord_events', []):
+            if 'passage' in event:
+                passage = event['passage']
+                if event.get('lock', True) is not True:
+                    err('passage %s : lock doit être actif pour le dialogue de refus' % event.get('id'))
+                if not isinstance(passage, dict) or not all(k in passage for k in ('open_if', 'to', 'refusal')):
+                    err('passage %s : open_if, to et refusal requis' % event.get('id'))
+                    return
+                if 'script' in event and event['script'] != _passage_actions(passage):
+                    err('passage %s : script et passage incompatibles' % event.get('id'))
+                _check_cond(passage['open_if'], Names(pack), rep, 'passage ' + str(event.get('id')), None)
+                if owner in pack.get('adapters', []) and not _requires_flag(event.get('if', {}), 'FLAG_SYS_GAME_CLEAR'):
+                    err('passage %s : adaptateur vanilla exige if FLAG_SYS_GAME_CLEAR pour préserver l’acte I' % event.get('id'))
     expand(pack)
     if not ee_pack.ID_RE.match(str(pack.get('id', ''))):
         err('id : a-z0-9_, 2 à 24 caractères')
@@ -1502,8 +1559,19 @@ def difficulty_patch_present(tree):
 # generation
 
 
+def _passage_actions(p):
+    return [{'if': {'cond': p['open_if'], 'then': [{'warp': p['to']}],
+                    'else': [{'msg': p['refusal']}]}}]
+
+
 def expand(pack):
     """Derived content: the journal becomes the named script `journal` (idempotent)."""
+    for owner in pack.get('maps', []) + pack.get('adapters', []):
+        for event in owner.get('coord_events', []):
+            if 'passage' in event:
+                p = event['passage']
+                if isinstance(p, dict) and all(k in p for k in ('open_if', 'to', 'refusal')):
+                    event.setdefault('script', _passage_actions(p))
     j = pack.get('journal')
     if j and 'journal' not in pack.setdefault('scripts', {}):
         acts = [{'if': {'cond': e['if'], 'then': [{'msg': e['dialogue']}, {'stop': True}]}} for e in j.get('entries', [])]
