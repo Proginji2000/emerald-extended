@@ -1,0 +1,257 @@
+{
+  "schema": 1,
+  "id": "a2.c2.exemplars.fr",
+  "title_fr": "Anse — voix proposées",
+  "status": "PROPOSITION_NON_INTEGREE",
+  "language": "fr",
+  "format_note": "Manifeste synthétique ; carte et IDs virtuels ; conditions en prose non évaluées.",
+  "registry": {
+    "flags": [],
+    "vars": [],
+    "trainers": [],
+    "texts": [
+      1309000,
+      1309001,
+      1309002,
+      1309003,
+      1309004,
+      1309005,
+      1309006,
+      1309007,
+      1309008
+    ]
+  },
+  "maps": [
+    {
+      "id": "a2.c2.exemple",
+      "group": 1099,
+      "num": 0,
+      "name_fr": "Anse : repère éditorial virtuel"
+    }
+  ],
+  "acts": {
+    "I": {
+      "start": "a2.c2.exemple",
+      "safe": [
+        "a2.c2.exemple"
+      ],
+      "goals": [
+        "a2.c2.exemple"
+      ],
+      "connections": []
+    },
+    "II": {
+      "start": "a2.c2.exemple",
+      "safe": [
+        "a2.c2.exemple"
+      ],
+      "goals": [
+        "a2.c2.exemple"
+      ],
+      "connections": []
+    },
+    "III": {
+      "start": "a2.c2.exemple",
+      "safe": [
+        "a2.c2.exemple"
+      ],
+      "goals": [
+        "a2.c2.exemple"
+      ],
+      "connections": []
+    }
+  },
+  "npcs": [
+    {
+      "id": "a2.c2.pnj.maelle",
+      "name_fr": "Maëlle",
+      "map": "a2.c2.exemple",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c2.dlg.maelle_cap",
+        "a2.c2.dlg.maelle_reprise"
+      ]
+    },
+    {
+      "id": "a2.c2.pnj.iris",
+      "name_fr": "Iris",
+      "map": "a2.c2.exemple",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c2.dlg.iris_fiche",
+        "a2.c2.dlg.iris_bride"
+      ]
+    },
+    {
+      "id": "a2.c2.pnj.gardien",
+      "name_fr": "Gardien des Amarres",
+      "map": "a2.c2.exemple",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c2.dlg.gardien_registre",
+        "a2.c2.dlg.gardien_vue"
+      ]
+    },
+    {
+      "id": "a2.c2.pnj.artisan",
+      "name_fr": "Artisan de Myokara",
+      "map": "a2.c2.exemple",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c2.dlg.artisan_pierre"
+      ]
+    },
+    {
+      "id": "a2.c2.pnj.bastien",
+      "name_fr": "Bastien",
+      "map": "a2.c2.exemple",
+      "kind": "pnj",
+      "dialogues": [
+        "a2.c2.dlg.bastien_quai",
+        "a2.c2.dlg.bastien_retour"
+      ]
+    }
+  ],
+  "trainers": [],
+  "encounters": [],
+  "quests": [],
+  "dialogues": [
+    {
+      "id": "a2.c2.dlg.maelle_cap",
+      "text_id": 1309000,
+      "speaker": "a2.c2.pnj.maelle",
+      "map": "a2.c2.exemple",
+      "condition_note": "Après briefing, avant lecture du cap",
+      "boxes": [
+        [
+          "La pointe fendue, puis le sommet.",
+          "Avant, la balise suivait la ligne."
+        ],
+        [
+          "Aujourd’hui, elle est de travers.",
+          "Le caillou, lui, n’a pas de moteur."
+        ]
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.maelle_reprise",
+      "text_id": 1309001,
+      "speaker": "a2.c2.pnj.maelle",
+      "map": "a2.c2.exemple",
+      "condition_note": "Après les deux relevés, avant pose",
+      "boxes": [
+        [
+          "Montre-moi les deux vues.",
+          "Une seule peut nous tromper."
+        ]
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.iris_fiche",
+      "text_id": 1309002,
+      "speaker": "a2.c2.pnj.iris",
+      "map": "a2.c2.exemple",
+      "condition_note": "Après briefing, inspection de la fiche",
+      "boxes": [
+        [
+          "Un essai a eu lieu ce jour-là.",
+          "La fiche ne parle pas de balise."
+        ],
+        [
+          "Une case vide ne raconte pas",
+          "qui a touché quoi."
+        ]
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.iris_bride",
+      "text_id": 1309003,
+      "speaker": "a2.c2.pnj.iris",
+      "map": "a2.c2.exemple",
+      "condition_note": "Après inspection de la bride",
+      "boxes": [
+        [
+          "Je reconnais ce modèle.",
+          "Pas la raison de son placement."
+        ]
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.gardien_registre",
+      "text_id": 1309004,
+      "speaker": "a2.c2.pnj.gardien",
+      "map": "a2.c2.exemple",
+      "condition_note": "Après briefing, lecture du registre",
+      "boxes": [
+        [
+          "J’ai souligné cette heure.",
+          "Le bateau est resté au quai."
+        ],
+        [
+          "Le marin m’en a voulu dix minutes.",
+          "Il m’a remercié le lendemain."
+        ]
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.gardien_vue",
+      "text_id": 1309005,
+      "speaker": "a2.c2.pnj.gardien",
+      "map": "a2.c2.exemple",
+      "condition_note": "Après briefing, à la halte",
+      "boxes": [
+        [
+          "De mon côté, A se cache.",
+          "B et C restent visibles."
+        ]
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.artisan_pierre",
+      "text_id": 1309006,
+      "speaker": "a2.c2.pnj.artisan",
+      "map": "a2.c2.exemple",
+      "condition_note": "Après inspection de la pierre",
+      "boxes": [
+        [
+          "Ce signe revient près des sorties.",
+          "Le reste ? Je n’en sais rien."
+        ],
+        [
+          "Une pierre n’est pas plus bavarde",
+          "parce qu’on la regarde longtemps."
+        ]
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.bastien_quai",
+      "text_id": 1309007,
+      "speaker": "a2.c2.pnj.bastien",
+      "map": "a2.c2.exemple",
+      "condition_note": "Avant la visite de la grotte",
+      "boxes": [
+        [
+          "Une balise bien placée, c’est bien.",
+          "Une sortie libre aussi."
+        ],
+        [
+          "Allons voir la pierre.",
+          "On la laisse où elle est."
+        ]
+      ]
+    },
+    {
+      "id": "a2.c2.dlg.bastien_retour",
+      "text_id": 1309008,
+      "speaker": "a2.c2.pnj.bastien",
+      "map": "a2.c2.exemple",
+      "condition_note": "Après défaite à l’arène",
+      "boxes": [
+        [
+          "Reprends ton souffle.",
+          "La côte ne va pas s’envoler."
+        ]
+      ]
+    }
+  ]
+}
