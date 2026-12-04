@@ -59,6 +59,35 @@ Le programme utilise le constructeur officiel avec `LANGS=fr` et
 et le bootstrap peuvent nécessiter des composants déjà préparés ; les échecs
 doivent être analysés comme tels, sans annoncer une compilation réussie.
 
+## Isolation des builds (obligatoire pour tout témoin ou toute bissection)
+
+Incident du 2026-12-04 : un « témoin » obtenu par copie (`cp -a`) d'un dossier
+déjà compilé portait encore les scripts de l'expérience précédente. Les
+fichiers de dépendances `build/release-*/3ds_port/build/root/**/*.d` contiennent
+des chemins **absolus** ; après copie, `make` surveille l'ancien dossier et ne
+reconstruit pas `event_scripts.o` ni le pack de scripts. Règles :
+
+1. Un build de référence ou d'expérience part d'un **clone neuf** du dépôt
+   (`git clone`, jamais `cp -a` d'un dossier compilé) et d'un arbre
+   `build/release-<langue>` **amorcé à neuf** (`tools/bootstrap.py`). Aucun
+   objet, `.d`, `stamps/` ni `build/android-*` d'un autre dossier n'est réutilisé.
+2. Un dossier par expérience ; ne jamais restaurer un fichier source à la main
+   dans un arbre déjà compilé : refaire le build dans un dossier neuf.
+3. Avant toute installation, contrôler : (a) aucun `.d` ne cite un chemin hors
+   du dossier courant (`grep -rl "$HOME/ee-exp" build/*/3ds_port/build --include=*.d`
+   ne doit citer que le dossier courant) ; (b) les identifiants de dresseurs
+   attendus dans `3ds_port/romfs/scripts/scripts.bin` ; (c) les équipes dans
+   `src/data/trainer_parties.h` / `trainers.h` ; (d) les empreintes de
+   `assets/lang/<code>/engine/scripts/scripts.rel` et de
+   `lib/arm64-v8a/libemerald_<code>.so` de l'APK ; (e) la cohérence entre le pack
+   source (sha256) et l'`applied.json` de l'arbre. Mesuré le 2026-12-04 :
+   `scripts.rel` est identique entre un build croisé et un build non croisé
+   (il ne prouve rien) ; ce sont `assets/lang/<code>/builder/recipe.json` et
+   `literals.bin` (et `romfs/scripts/scripts.bin` côté arbre) qui changent avec
+   les identifiants de dresseurs. Deux APK censés différer par leurs scripts et
+   dont `recipe.json`/`literals.bin` sont identiques sont suspects : refuser.
+4. Noter ces empreintes dans le journal d'expérience avant l'installation.
+
 ## Qualification avant toute installation
 
 Sur la machine de compilation, inspecter le fichier réel et l'identité de l'APK :
