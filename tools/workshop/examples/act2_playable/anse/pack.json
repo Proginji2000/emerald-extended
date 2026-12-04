@@ -8,7 +8,7 @@
       "cap_base": "flag:0x0111"
     },
     "vars": {
-      "inspections": "var:0x0102"
+      "balise_position": "var:0x0102"
     }
   },
   "maps": [
@@ -30,13 +30,13 @@
       "allow_escaping": false,
       "allow_running": true,
       "show_map_name": false,
-      "width": 20,
-      "height": 14,
+      "width": 24,
+      "height": 22,
       "border": [
-        468,
-        469,
-        476,
-        477
+        368,
+        368,
+        368,
+        368
       ],
       "legend": {
         "s": {
@@ -49,13 +49,13 @@
           "name": "herbe",
           "metatile": 1,
           "collision": 0,
-          "elevation": 3
+          "elevation": 4
         },
         "f": {
           "name": "fleurs",
           "metatile": 4,
           "collision": 0,
-          "elevation": 3
+          "elevation": 4
         },
         "A": {
           "name": "arbre haut gauche",
@@ -140,10 +140,10 @@
           "elevation": 0
         },
         "S": {
-          "name": "repère",
+          "name": "balise en bois déplaçable",
           "metatile": 3,
           "collision": 1,
-          "elevation": 0
+          "elevation": 3
         },
         "e": {
           "name": "bord marin",
@@ -156,23 +156,229 @@
           "metatile": 368,
           "collision": 1,
           "elevation": 1
+        },
+        "v": {
+          "name": "paroi entre sable et herbe",
+          "metatile": 136,
+          "collision": 1,
+          "elevation": 0
+        },
+        "E": {
+          "name": "arbre : bord extérieur gauche",
+          "metatile": 470,
+          "collision": 1,
+          "elevation": 0,
+          "tree": true
+        },
+        "F": {
+          "name": "arbre : bord extérieur droit",
+          "metatile": 471,
+          "collision": 1,
+          "elevation": 0,
+          "tree": true
+        },
+        "G": {
+          "name": "arbre : pied sur herbe gauche",
+          "metatile": 484,
+          "collision": 1,
+          "elevation": 0,
+          "tree": true
+        },
+        "H": {
+          "name": "arbre : pied sur herbe droit",
+          "metatile": 485,
+          "collision": 1,
+          "elevation": 0,
+          "tree": true
+        },
+        "I": {
+          "name": "arbre : coin inférieur gauche",
+          "metatile": 486,
+          "collision": 1,
+          "elevation": 0,
+          "tree": true
+        },
+        "J": {
+          "name": "arbre : coin inférieur droit",
+          "metatile": 487,
+          "collision": 1,
+          "elevation": 0,
+          "tree": true
+        },
+        "K": {
+          "name": "angle supérieur de la paroi sable/herbe",
+          "metatile": 137,
+          "collision": 1,
+          "elevation": 0
+        },
+        "k": {
+          "name": "angle inférieur de la paroi sable/herbe",
+          "metatile": 144,
+          "collision": 1,
+          "elevation": 0
+        },
+        "t": {
+          "name": "pente vers le palier : moitié gauche",
+          "metatile": 175,
+          "collision": 0,
+          "elevation": 0
+        },
+        "T": {
+          "name": "pente vers le palier : moitié droite",
+          "metatile": 207,
+          "collision": 0,
+          "elevation": 0
+        },
+        "g": {
+          "name": "touffe haute du palier",
+          "metatile": 13,
+          "collision": 0,
+          "elevation": 4
+        },
+        "(": {
+          "name": "rocher marin haut gauche",
+          "metatile": 336,
+          "collision": 1,
+          "elevation": 0
+        },
+        ")": {
+          "name": "rocher marin haut droit",
+          "metatile": 337,
+          "collision": 1,
+          "elevation": 0
+        },
+        "[": {
+          "name": "rocher marin bas gauche",
+          "metatile": 344,
+          "collision": 1,
+          "elevation": 0
+        },
+        "]": {
+          "name": "rocher marin bas droit",
+          "metatile": 345,
+          "collision": 1,
+          "elevation": 0
+        },
+        "q": {
+          "name": "raccord rentrant sable/mer",
+          "metatile": 325,
+          "collision": 1,
+          "elevation": 1
+        },
+        "w": {
+          "name": "raccord sortant sable/mer",
+          "metatile": 299,
+          "collision": 1,
+          "elevation": 1
+        },
+        "P": {
+          "name": "pointe : rocher terrestre sur sable",
+          "metatile": 226,
+          "collision": 1,
+          "elevation": 0
+        },
+        "o": {
+          "name": "amas de rochers sur sable",
+          "metatile": 226,
+          "collision": 1,
+          "elevation": 0
+        },
+        ".": {
+          "name": "herbe de la dune basse",
+          "metatile": 1,
+          "collision": 0,
+          "elevation": 3
+        },
+        ",": {
+          "name": "touffes de la dune basse",
+          "metatile": 13,
+          "collision": 0,
+          "elevation": 3
+        },
+        "n": {
+          "name": "bord herbeux du sable sec",
+          "metatile": 281,
+          "collision": 0,
+          "elevation": 3
+        },
+        "{": {
+          "name": "rivage : angle nord-ouest",
+          "metatile": 283,
+          "collision": 1,
+          "elevation": 1
+        },
+        "^": {
+          "name": "rivage : frange nord",
+          "metatile": 284,
+          "collision": 1,
+          "elevation": 1
+        },
+        "}": {
+          "name": "rivage : angle nord-est",
+          "metatile": 285,
+          "collision": 1,
+          "elevation": 1
+        },
+        "<": {
+          "name": "rivage : frange ouest",
+          "metatile": 291,
+          "collision": 1,
+          "elevation": 1
+        },
+        ">": {
+          "name": "rivage : frange est",
+          "metatile": 293,
+          "collision": 1,
+          "elevation": 1
+        },
+        "j": {
+          "name": "rivage : angle sud-est",
+          "metatile": 301,
+          "collision": 1,
+          "elevation": 1
+        },
+        "%": {
+          "name": "rivage : angle rentrant nord-ouest",
+          "metatile": 317,
+          "collision": 1,
+          "elevation": 1
+        },
+        "&": {
+          "name": "rivage : angle rentrant nord-est",
+          "metatile": 318,
+          "collision": 1,
+          "elevation": 1
+        },
+        "Q": {
+          "name": "rivage : angle rentrant sud-est",
+          "metatile": 326,
+          "collision": 1,
+          "elevation": 1
         }
       },
       "rows": [
-        "LRRRRRRRRRRRRRRRRRRU",
-        "lrrrrrrrrrrrrrrrrrru",
-        "bccccccccccccccccccd",
-        "ssssSssssSssssssssss",
-        "ssssssssssssssssssss",
-        "ssssssssssssssssssss",
-        "ssssssABsABsssssssss",
-        "ssssssCDsCDsssSsssss",
-        "ssssssssssssssssssss",
-        "sssSssssssssssssssss",
-        "ssssssssssssssssssss",
-        "eeeeeeeeeeeeeeeeeeee",
-        "~~~~~~~~~~~~~~~~~~~~",
-        "~~~~~~~~~~~~~~~~~~~~"
+        "LRU.,,...,,...vghEBAFhhh",
+        "lru.......,,..vhgIHCDhEF",
+        "bcdnnnnnnnnnnnvgfhhEFhIJ",
+        "qsssssoossssssvhgfhIJhhh",
+        "wqssssossssssskKhhfhhhhh",
+        "~wqssssssssssssvhhgghEFh",
+        "~~<ssssssPsLRUsvhgghfCDh",
+        "~{%sssssssslrusvhhhhhEFh",
+        "{%sssssSsssbcdsvhfhhhIJh",
+        "<sssssssssssssskKhhhhhhh",
+        "wqssssssssssssssvEBAFhfh",
+        "~wqsssssssssssssvIHGJhgg",
+        "~~wqssssssssssssvhhhhhgh",
+        "~~~<sssssssssssskbtTbbbb",
+        "()~<ssssssssssssssssssss",
+        "[]~wqssoosQeqsssssssssss",
+        "~~~~wqssos>~weqsssssQeqs",
+        "()()~weqQej~~~<sssQej~we",
+        "[][]~~~wj~~~~~weqs>~~~~~",
+        "~~~~~~~~~~~~~~~~wej~~~~~",
+        "~~~~~~~~~~~~~~~~~~~~~~~~",
+        "~~~~~~~~~~~~~~~~~~~~~~~~"
       ],
       "access": {
         "open_if": {
@@ -188,81 +394,79 @@
         {
           "id": "iris",
           "gfx": "OBJ_EVENT_GFX_WOMAN_2",
-          "x": 11,
-          "y": 5,
-          "movement": "MOVEMENT_TYPE_FACE_DOWN",
-          "dialogue": "iris"
-        },
-        {
-          "id": "maelle",
-          "gfx": "OBJ_EVENT_GFX_WOMAN_2",
-          "x": 16,
-          "y": 6,
-          "movement": "MOVEMENT_TYPE_FACE_DOWN",
-          "dialogue": "maelle"
-        }
-      ],
-      "signs": [
-        {
-          "id": "alignement",
           "x": 4,
-          "y": 3,
+          "y": 4,
+          "movement": "MOVEMENT_TYPE_FACE_DOWN",
           "script": [
             {
               "if": {
                 "cond": {
-                  "not_flag": "cap_alignment"
+                  "flag": "cap_base"
                 },
                 "then": [
                   {
-                    "set": "cap_alignment"
-                  },
+                    "msg": "iris_apres"
+                  }
+                ],
+                "else": [
                   {
-                    "addvar": [
-                      "inspections",
-                      1
-                    ]
+                    "msg": "iris"
                   }
                 ]
               }
-            },
-            {
-              "msg": "alignement"
             }
           ]
         },
         {
-          "id": "base",
-          "x": 14,
+          "id": "maelle",
+          "gfx": "OBJ_EVENT_GFX_WOMAN_2",
+          "x": 8,
+          "y": 9,
+          "movement": "MOVEMENT_TYPE_FACE_DOWN",
+          "script": [
+            {
+              "msg": "maelle"
+            },
+            {
+              "call": "decaler_balise"
+            },
+            {
+              "refresh_tiles": true
+            }
+          ]
+        },
+        {
+          "id": "goelise",
+          "gfx": "OBJ_EVENT_GFX_WINGULL",
+          "x": 6,
           "y": 7,
+          "movement": "MOVEMENT_TYPE_FACE_RIGHT",
           "script": [
             {
               "if": {
                 "cond": {
-                  "not_flag": "cap_base"
+                  "flag": "cap_base"
                 },
                 "then": [
                   {
-                    "set": "cap_base"
-                  },
+                    "msg": "goelise_apres"
+                  }
+                ],
+                "else": [
                   {
-                    "addvar": [
-                      "inspections",
-                      1
-                    ]
+                    "msg": "goelise"
                   }
                 ]
               }
-            },
-            {
-              "msg": "base"
             }
           ]
         },
         {
           "id": "retour",
+          "gfx": "OBJ_EVENT_GFX_FISHERMAN",
           "x": 3,
           "y": 9,
+          "movement": "MOVEMENT_TYPE_FACE_DOWN",
           "script": [
             {
               "ask": {
@@ -286,7 +490,325 @@
           ]
         }
       ],
-      "warps": []
+      "signs": [
+        {
+          "id": "balise_0",
+          "x": 7,
+          "y": 8,
+          "script": [
+            {
+              "if": {
+                "cond": {
+                  "var": {
+                    "name": "balise_position",
+                    "op": "eq",
+                    "value": 0
+                  }
+                },
+                "then": [
+                  {
+                    "if": {
+                      "cond": {
+                        "flag": "cap_base"
+                      },
+                      "then": [
+                        {
+                          "msg": "balise_calee"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "msg": "balise_libre"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "balise_1",
+          "x": 7,
+          "y": 7,
+          "script": [
+            {
+              "if": {
+                "cond": {
+                  "var": {
+                    "name": "balise_position",
+                    "op": "eq",
+                    "value": 1
+                  }
+                },
+                "then": [
+                  {
+                    "if": {
+                      "cond": {
+                        "flag": "cap_base"
+                      },
+                      "then": [
+                        {
+                          "msg": "balise_calee"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "msg": "balise_libre"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "balise_2",
+          "x": 7,
+          "y": 6,
+          "script": [
+            {
+              "if": {
+                "cond": {
+                  "var": {
+                    "name": "balise_position",
+                    "op": "eq",
+                    "value": 2
+                  }
+                },
+                "then": [
+                  {
+                    "if": {
+                      "cond": {
+                        "flag": "cap_base"
+                      },
+                      "then": [
+                        {
+                          "msg": "balise_calee"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "msg": "balise_libre"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "warps": [],
+      "coord_events": [
+        {
+          "id": "alignement",
+          "x": 5,
+          "y": 6,
+          "if": {
+            "not_flag": "cap_base"
+          },
+          "script": [
+            {
+              "if": {
+                "cond": {
+                  "var": {
+                    "name": "balise_position",
+                    "op": "eq",
+                    "value": 2
+                  }
+                },
+                "then": [
+                  {
+                    "msg": "alignement_reussi"
+                  },
+                  {
+                    "set": "cap_alignment"
+                  },
+                  {
+                    "set": "cap_base"
+                  }
+                ],
+                "else": [
+                  {
+                    "if": {
+                      "cond": {
+                        "not_flag": "cap_alignment"
+                      },
+                      "then": [
+                        {
+                          "msg": "alignement"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "msg": "decale"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "set": "cap_alignment"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "alignement_proche",
+          "x": 6,
+          "y": 6,
+          "if": {
+            "not_flag": "cap_base"
+          },
+          "script": [
+            {
+              "if": {
+                "cond": {
+                  "var": {
+                    "name": "balise_position",
+                    "op": "eq",
+                    "value": 2
+                  }
+                },
+                "then": [
+                  {
+                    "msg": "alignement_reussi"
+                  },
+                  {
+                    "set": "cap_alignment"
+                  },
+                  {
+                    "set": "cap_base"
+                  }
+                ],
+                "else": [
+                  {
+                    "if": {
+                      "cond": {
+                        "not_flag": "cap_alignment"
+                      },
+                      "then": [
+                        {
+                          "msg": "alignement"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "msg": "decale"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "set": "cap_alignment"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "tile_rules": [
+        {
+          "if": {
+            "var": {
+              "name": "balise_position",
+              "op": "eq",
+              "value": 0
+            }
+          },
+          "set": [
+            [
+              7,
+              8,
+              "s"
+            ],
+            [
+              7,
+              7,
+              "s"
+            ],
+            [
+              7,
+              6,
+              "s"
+            ],
+            [
+              7,
+              8,
+              "S"
+            ]
+          ]
+        },
+        {
+          "if": {
+            "var": {
+              "name": "balise_position",
+              "op": "eq",
+              "value": 1
+            }
+          },
+          "set": [
+            [
+              7,
+              8,
+              "s"
+            ],
+            [
+              7,
+              7,
+              "s"
+            ],
+            [
+              7,
+              6,
+              "s"
+            ],
+            [
+              7,
+              7,
+              "S"
+            ]
+          ]
+        },
+        {
+          "if": {
+            "var": {
+              "name": "balise_position",
+              "op": "eq",
+              "value": 2
+            }
+          },
+          "set": [
+            [
+              7,
+              8,
+              "s"
+            ],
+            [
+              7,
+              7,
+              "s"
+            ],
+            [
+              7,
+              6,
+              "s"
+            ],
+            [
+              7,
+              6,
+              "S"
+            ]
+          ]
+        }
+      ]
     }
   ],
   "adapters": [
@@ -341,56 +863,189 @@
   "dialogues": {
     "iris": [
       [
-        "Je note la date du relevé.",
-        "Le vent a pu changer depuis."
+        "Maëlle parie sur le vent.",
+        "Le vent a bon dos, non ?"
       ],
       [
-        "Je sais où était la balise,",
-        "pas qui l'a déplacée."
+        "La balise saluait le cap.",
+        "Là, elle boude un peu."
       ]
     ],
     "maelle": [
       [
-        "Deux repères fixes, une balise",
-        "mobile : comparons les trois."
+        "Elle glisse, cette balise !",
+        "GOÉLISE adore nous aider."
       ],
       [
-        "Le terrain parle ; à nous",
-        "de ne pas lui prêter des mots."
+        "Moi, je lui dois un chapeau.",
+        "Pas besoin de lui dire."
       ]
     ],
     "alignement": [
       [
-        "La pointe et le sommet bas",
-        "semblent alignés depuis ici."
-      ]
-    ],
-    "base": [
+        "La pointe et le petit sommet",
+        "dessinent une même ligne."
+      ],
       [
-        "Une trace fraîche marque",
-        "le pied de la balise."
+        "GOÉLISE penche aussi la tête.",
+        "Il attend quelque chose."
       ]
     ],
     "retour": [
       [
-        "Repartir pour MYOKARA ?"
+        "Le vent tourne. On rentre",
+        "à MYOKARA ?"
       ]
     ],
     "traverser": [
       [
-        "Une traversée vers l'ANSE ?",
-        "C'est gratuit !"
+        "Cap sur l’ANSE ?",
+        "Je prends les vagues en charge."
       ]
     ],
     "reste": [
       [
-        "Prends ton temps."
+        "À ton rythme !",
+        "La mer ne s’enfuit pas."
       ]
     ],
     "avant": [
       [
-        "La mer est calme aujourd'hui."
+        "La mer est calme aujourd’hui.",
+        "Mon estomac aussi, pour une fois."
       ]
+    ],
+    "goelise": [
+      [
+        "GOÉLISE vous fait place à côté.",
+        "Il fixe les deux rochers."
+      ],
+      [
+        "Puis il bombe le torse :",
+        "le vent lui doit une revanche."
+      ]
+    ],
+    "iris_apres": [
+      [
+        "Ah ! Elle a retrouvé le cap.",
+        "Mon chapeau, toujours pas."
+      ],
+      [
+        "Le vent ? Maëlle ? GOÉLISE ?",
+        "Je garde mes soupçons."
+      ]
+    ],
+    "decale": [
+      [
+        "GOÉLISE penche encore la tête.",
+        "Il n'a pas l'air convaincu."
+      ]
+    ],
+    "alignement_reussi": [
+      [
+        "Balise, pointe, petit sommet :",
+        "les trois sont sur une ligne."
+      ],
+      [
+        "GOÉLISE se redresse, ravi.",
+        "Maëlle lâche enfin la balise."
+      ]
+    ],
+    "balise_calee": [
+      [
+        "La balise est bien calée.",
+        "GOÉLISE monte la garde."
+      ]
+    ],
+    "pousser": [
+      [
+        "Glisser la balise vers le haut ?",
+        "Tout en haut, retour en bas."
+      ]
+    ],
+    "effort": [
+      [
+        "Maëlle tire. GOÉLISE pousse.",
+        "La balise couine pour trois."
+      ]
+    ],
+    "pause": [
+      [
+        "Maëlle reprend son souffle.",
+        "GOÉLISE fait semblant aussi."
+      ]
+    ],
+    "goelise_apres": [
+      [
+        "GOÉLISE applaudit d'une aile.",
+        "L'autre tient son équilibre."
+      ]
+    ],
+    "balise_libre": [
+      [
+        "La balise branle un peu.",
+        "Maëlle vous fait signe."
+      ]
+    ]
+  },
+  "scripts": {
+    "decaler_balise": [
+      {
+        "if": {
+          "cond": {
+            "flag": "cap_base"
+          },
+          "then": [
+            {
+              "msg": "balise_calee"
+            }
+          ],
+          "else": [
+            {
+              "ask": {
+                "dialogue": "pousser",
+                "yes": [
+                  {
+                    "if": {
+                      "cond": {
+                        "var": {
+                          "name": "balise_position",
+                          "op": "eq",
+                          "value": 2
+                        }
+                      },
+                      "then": [
+                        {
+                          "setvar": [
+                            "balise_position",
+                            0
+                          ]
+                        }
+                      ],
+                      "else": [
+                        {
+                          "addvar": [
+                            "balise_position",
+                            1
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "msg": "effort"
+                  }
+                ],
+                "no": [
+                  {
+                    "msg": "pause"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
     ]
   }
 }
