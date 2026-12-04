@@ -88,6 +88,23 @@ reconstruit pas `event_scripts.o` ni le pack de scripts. Règles :
    dont `recipe.json`/`literals.bin` sont identiques sont suspects : refuser.
 4. Noter ces empreintes dans le journal d'expérience avant l'installation.
 
+## Compilation propre et reconstruction reproductible : deux niveaux distincts
+
+- **Compilation propre** (qualifiée le 2026-12-04, `~/ee-exp/clean`) : clone neuf du dépôt,
+  arbre `build/release-fr` copié de l'arbre de développement, **toutes** les sorties de
+  compilation supprimées, build complet. Prouve l'absence d'objets ou de `.d` hérités.
+- **Reconstruction reproductible depuis les sources versionnées** : NON qualifiée. Une
+  tentative `tools/bootstrap.py` + `ee apply` sur un clone neuf a échoué le 2026-12-04 :
+  1. le patch `0091-ee-relative-trainer-levels.patch` n'est pas dans `patches/pokeemerald/`
+     du dépôt (il vit dans `ee-work/fix-ship` et `lot-ship`) ; `ee apply` l'exige pour les
+     niveaux relatifs. Copié dans `patches/` avant le bootstrap, le bootstrap échoue ensuite ;
+  2. `tools/localize_french.py` (appelé par le bootstrap) a échoué (`CalledProcessError`) sur
+     l'arbre portant 0091 ; cause non analysée ;
+  3. `tools/gen_recipe.py` modifié et `tools/ee_exemptions.py` non suivi existent seulement
+     dans l'arbre de développement et doivent être recopiés à la main.
+  À corriger (versionner ces trois éléments, analyser l'échec de `localize_french`) quand le
+  prochain build de production l'exigera, sans campagne générale.
+
 ## Qualification avant toute installation
 
 Sur la machine de compilation, inspecter le fichier réel et l'identité de l'APK :
