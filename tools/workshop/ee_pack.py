@@ -273,6 +273,40 @@ def manifest_for_graph(pack, registry_ids):
     return {'schema': 1, 'registry': reg, 'maps': maps, 'acts': acts}
 
 
+def check_trainer_options(mon, rep, where, tree=None):
+    """Reject options that would otherwise be silently dropped by generation."""
+    if 'iv' in mon and (type(mon['iv']) is not int or not 0 <= mon['iv'] <= 31):
+        rep.err('%s : iv doit être un entier uniforme de 0 à 31' % where)
+    if 'held_item' in mon:
+        item = mon['held_item']
+        if not isinstance(item, str) or not re.fullmatch(r'ITEM_[A-Z0-9_]+', item):
+            rep.err('%s : held_item doit être une constante ITEM_*' % where)
+        elif not tree:
+            rep.err('%s : held_item exige --tree pour vérifier la constante' % where)
+        elif not (Path(tree) / 'include/constants/items.h').is_file():
+            rep.err('%s : fichier include/constants/items.h introuvable' % where)
+        elif item not in ee_tree.defined_names(tree, 'include/constants/items.h'):
+            rep.err('%s : objet inconnu %s' % (where, item))
+    if 'moves' in mon:
+        moves = mon['moves']
+        if not isinstance(moves, list) or not 1 <= len(moves) <= 4:
+            rep.err('%s : moves doit contenir 1 à 4 attaques' % where)
+        else:
+            known = set(json.loads((HERE / 'data/moves_gen3.json').read_text(encoding='utf-8'))['moves'])
+            for move in moves:
+                if not isinstance(move, str) or move not in known:
+                    rep.err('%s : attaque inconnue %r' % (where, move))
+    for key in ('ability', 'nature'):
+        if key in mon:
+            rep.err('%s : %s non pris en charge ; génération refusée' % (where, key))
+
+
+def check_party_moves(t, rep):
+    party = t['party']
+    if any('moves' in mon for mon in party) and any('moves' not in mon for mon in party):
+        rep.err('trainer %s : moves doit être déclaré pour chaque Pokémon de l’équipe' % t['id'])
+
+
 def validate(pack, tree=None, registry_ids=None):
     if isinstance(pack, dict) and pack.get('schema') == 'ee-pack/2':
         import ee_quest  # noqa: E402  (ee-pack/2 lives in its own module; ee-pack/1 below is unchanged)
@@ -387,9 +421,11 @@ def _validate(pack, tree, registry_ids, rep):
         if consts is not None and name not in consts and not _in_other_headers(tree, name):
             err('%s inconnu dans l\'arbre : %s' % (what, name))
     for t in pack['trainers']:
+        check_party_moves(t, rep)
         if not 1 <= len(t['party']) <= 6:
             err('trainer %s : 1 à 6 Pokémon' % t['id'])
         for mon in t['party']:
+            check_trainer_options(mon, rep, 'trainer %s' % t['id'], tree)
             _check_int(rep, mon.get('level'), 1, 100, 'trainer %s niveau' % t['id'])
             need(mon['species'], 'espèce')
         need(t['class'], 'classe')

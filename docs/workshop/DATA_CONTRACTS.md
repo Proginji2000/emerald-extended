@@ -97,3 +97,21 @@ Un `coord_event` peut déclarer `passage` à la place de `script` :
 Pour `access.via = "warp"`, la condition complète des chemins d'entrée est comparée à `open_if` par énumération booléenne, dans la limite de douze flags. Les conditions utilisant des variables ou masques dans cette preuve sont refusées. Une action qui peut modifier l'état invalide les hypothèses précédentes du chemin ; le contrôle est conservateur.
 
 **Limites :** ce contrôle ne prouve pas qu'un flag de garde peut être acquis dans une zone atteignable, ni qu'un changement de garde laisse une sortie accessible. Les cartes vanilla, la sauvegarde et les déplacements entre cartes ne sont pas simulés. Les contrôles existants par scénario de tuiles et le contrôle de l'énigme à masque ne remplacent pas cette preuve. La présence d'un passage dans un pack n'établit pas à elle seule sa jouabilité ou son intégration sur l'arbre cible.
+
+### Équipes de dresseurs de l'atelier
+
+Dans un Pokémon d'une `party`, `"iv": 17` fixe le même IV pour les six
+statistiques (entier de 0 à 31). Sans ce champ, la sortie reste à zéro. Le
+champ natif étant sur 255, le générateur utilise `ceil(iv * 255 / 31)` ; le
+moteur reconvertit par `champ * 31 / 255`.
+
+`"held_item": "ITEM_ORAN_BERRY"` choisit un objet tenu. La validation exige
+`--tree` et une constante présente dans `include/constants/items.h`. Si un
+membre porte un objet, les autres membres sans objet reçoivent `ITEM_NONE`.
+
+`moves` contient une à quatre constantes d'attaque `MOVE_*` reconnues par
+`tools/workshop/data/moves_gen3.json`. Si un membre déclare `moves`, tous les
+membres de l'équipe doivent le déclarer : le format natif choisit les attaques
+personnalisées pour toute l'équipe. Les champs `ability` et `nature` restent
+refusés. Voir [TRAINER_TEAMS.md](TRAINER_TEAMS.md) pour les limites et le
+comportement du moteur.

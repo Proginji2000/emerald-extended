@@ -805,10 +805,12 @@ def flat_dialogues(pack):
     return out
 
 
-def check_trainer(t, rep, need, relative_ok):
+def check_trainer(t, rep, need, relative_ok, tree=None):
+    ee_pack.check_party_moves(t, rep)
     if not 1 <= len(t['party']) <= 6:
         rep.err('trainer %s : 1 à 6 Pokémon' % t['id'])
     for mon in t['party']:
+        ee_pack.check_trainer_options(mon, rep, 'trainer %s' % t['id'], tree)
         lvl = mon.get('level')
         if isinstance(lvl, dict):
             if not relative_ok:
@@ -1409,7 +1411,7 @@ def _validate(pack, tree, table, rep):
     for m in maps:
         check_map(pack, m, names, tree, rep, consts, all_maps)
         for t in m.get('trainers', []):
-            check_trainer(t, rep, need, 'difficulty' in pack)
+            check_trainer(t, rep, need, 'difficulty' in pack, tree)
             if not 1 <= t.get('sight', 0) <= 8:
                 err('trainer %s : sight 1..8' % t['id'])
         for o in m.get('npcs', []):
@@ -1425,7 +1427,7 @@ def _validate(pack, tree, table, rep):
             if not any(m['legend'][c].get('grass') for r in m['rows'] for c in r):
                 err('%s : encounters.land sans hautes herbes' % m['name'])
     for t in pack.get('battle_trainers', []):
-        check_trainer(t, rep, need, 'difficulty' in pack)
+        check_trainer(t, rep, need, 'difficulty' in pack, tree)
     for t in ctx['trainers'].values():
         for f in ('intro', 'defeat', 'post'):
             if f in t and t[f] not in pack['dialogues']:
