@@ -1,10 +1,10 @@
 // Profils de sauvegarde SYNTHÉTIQUES pour le paquet Emerald Dev uniquement (aucune donnée du joueur).
 // Usage : profile_gen <profil: qualif|normal|limites> <sauvegarde de base brute 131072 o> <sortie>
-// Seul le profil « qualif » (qualification fonctionnelle : équipe forte, ressources) est implémenté.
 // Chaque Pokémon est produit par PKHeX à partir d'une rencontre Émeraude puis accepté seulement s'il est Valid.
 using PKHeX.Core;
 
 if (args.Length < 3) { Console.Error.WriteLine("usage: profile_gen <profil> <base.sav> <sortie.sav>"); return 2; }
+if (args[0] is "normal" or "limites") return SyntheticProfiles.Run(args);
 var profile = args[0];
 var data = File.ReadAllBytes(args[1]);
 if (data.Length != 131072) { Console.Error.WriteLine("base: 131072 octets attendus"); return 2; }
