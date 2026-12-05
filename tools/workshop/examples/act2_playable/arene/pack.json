@@ -1,0 +1,1354 @@
+{
+  "schema": "ee-pack/2",
+  "id": "act2_arene",
+  "title_fr": "Bastien : tenir et céder",
+  "description": "Deux cartes concrètes. Épreuve de parcours rocheux, deux duels facultatifs, Bastien et maîtrise séparée du badge vanilla. Raccord au chapitre et matérialisation des sets à intégrer ; légalité non démontrée.",
+  "state": {
+    "flags": {
+      "obs_north": "flag:0x0130",
+      "obs_side": "flag:0x0131",
+      "selected_q": "flag:0x0132",
+      "trial_complete": "flag:0x0133",
+      "noe_won": "flag:0x0134",
+      "salome_won": "flag:0x0135",
+      "bastien_won": "flag:0x0136",
+      "mastery_reward": "flag:0x0137"
+    },
+    "vars": {
+      "step": "var:0x0106",
+      "difficulty_ref": "var:0x0004"
+    }
+  },
+  "difficulty": {
+    "var": "difficulty_ref"
+  },
+  "masks": {
+    "choice": [
+      "selected_q"
+    ]
+  },
+  "maps": [
+    {
+      "name": "EeAreneAccueil",
+      "id": "MAP_EE_ARENE_ACCUEIL",
+      "layout_id": "LAYOUT_EE_ARENE_ACCUEIL",
+      "group": "gMapGroup_Extended",
+      "num": 0,
+      "primary": "gTileset_General",
+      "secondary": "gTileset_Petalburg",
+      "music": "MUS_ROUTE101",
+      "weather": "WEATHER_SUNNY",
+      "map_type": "MAP_TYPE_ROUTE",
+      "region_map_section": "MAPSEC_DEWFORD_TOWN",
+      "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+      "requires_flash": false,
+      "allow_cycling": false,
+      "allow_escaping": false,
+      "allow_running": true,
+      "show_map_name": true,
+      "width": 17,
+      "height": 13,
+      "border": [
+        124,
+        124,
+        124,
+        124
+      ],
+      "legend": {
+        ".": {
+          "name": "herbe du parvis",
+          "metatile": 1,
+          "collision": 0,
+          "elevation": 3,
+          "primitive": "sol_exterieur"
+        },
+        "#": {
+          "name": "parement rocheux",
+          "metatile": 124,
+          "collision": 1,
+          "elevation": 0,
+          "primitive": "paroi_exterieure"
+        },
+        "H": {
+          "name": "haut de la bouche",
+          "metatile": 159,
+          "collision": 1,
+          "elevation": 0,
+          "primitive": "entree_grotte"
+        },
+        "D": {
+          "name": "entrée de grotte",
+          "metatile": 167,
+          "collision": 0,
+          "elevation": 3,
+          "primitive": "entree_grotte"
+        },
+        "S": {
+          "name": "panneau du club",
+          "metatile": 3,
+          "collision": 1,
+          "elevation": 0,
+          "primitive": "panneau"
+        }
+      },
+      "rows": [
+        "#################",
+        "#...............#",
+        "#.......H.......#",
+        "#.......D.......#",
+        "#...............#",
+        "#...............#",
+        "#...............#",
+        "#...............#",
+        "#...S...........#",
+        "#...............#",
+        "#...............#",
+        "#...............#",
+        "#################"
+      ],
+      "npcs": [
+        {
+          "id": "archiviste",
+          "gfx": "OBJ_EVENT_GFX_BOY_1",
+          "x": 11,
+          "y": 8,
+          "script": [
+            {
+              "call": "journal"
+            }
+          ]
+        }
+      ],
+      "signs": [
+        {
+          "id": "club",
+          "x": 4,
+          "y": 8,
+          "dialogue": "club"
+        }
+      ],
+      "warps": [
+        {
+          "id": "enter_arena",
+          "x": 8,
+          "y": 3,
+          "to": {
+            "map": "EeAreneAppui",
+            "warp": "exit_arena"
+          }
+        }
+      ]
+    },
+    {
+      "name": "EeAreneAppui",
+      "id": "MAP_EE_ARENE_APPUI",
+      "layout_id": "LAYOUT_EE_ARENE_APPUI",
+      "group": "gMapGroup_Extended",
+      "num": 1,
+      "primary": "gTileset_General",
+      "secondary": "gTileset_Cave",
+      "music": "MUS_PETALBURG_WOODS",
+      "weather": "WEATHER_NONE",
+      "map_type": "MAP_TYPE_UNDERGROUND",
+      "region_map_section": "MAPSEC_DEWFORD_TOWN",
+      "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+      "requires_flash": false,
+      "allow_cycling": false,
+      "allow_escaping": false,
+      "allow_running": true,
+      "show_map_name": true,
+      "width": 31,
+      "height": 27,
+      "border": [
+        537,
+        537,
+        537,
+        537
+      ],
+      "legend": {
+        ".": {
+          "name": "plateau de grotte",
+          "metatile": 529,
+          "collision": 0,
+          "elevation": 4,
+          "primitive": "plateau"
+        },
+        "#": {
+          "name": "paroi de grotte",
+          "metatile": 537,
+          "collision": 1,
+          "elevation": 0,
+          "primitive": "roche_cave"
+        },
+        "G": {
+          "name": "seuil rocheux fermé",
+          "metatile": 537,
+          "collision": 1,
+          "elevation": 0,
+          "primitive": "roche_cave"
+        },
+        "E": {
+          "name": "sortie sud",
+          "metatile": 572,
+          "collision": 0,
+          "elevation": 0,
+          "primitive": "sortie_sud"
+        }
+      },
+      "rows": [
+        "###############################",
+        "#.............................#",
+        "#.............................#",
+        "#.............................#",
+        "#.............................#",
+        "#.............................#",
+        "#.............................#",
+        "#.............................#",
+        "#.............................#",
+        "###############G###############",
+        "#.............................#",
+        "#..............#..............#",
+        "#.............................#",
+        "#..####.####.......####.####..#",
+        "#..####.####.......####.####..#",
+        "#..####.####.......####.####..#",
+        "#..####.####.......####.####..#",
+        "#..####....#.......####......##",
+        "#..####.####.......####.####..#",
+        "#..####.####.......####.####..#",
+        "#..####.####.......####.####..#",
+        "#..####.####.......####.####..#",
+        "#.............................#",
+        "#.........#....#....#.........#",
+        "#.............#...............#",
+        "#..............E..............#",
+        "###############################"
+      ],
+      "npcs": [
+        {
+          "id": "instructeur",
+          "gfx": "OBJ_EVENT_GFX_BOY_1",
+          "x": 15,
+          "y": 20,
+          "elevation": 4,
+          "dialogue": "rules"
+        },
+        {
+          "id": "noe",
+          "gfx": "OBJ_EVENT_GFX_BOY_1",
+          "x": 4,
+          "y": 11,
+          "elevation": 4,
+          "script": [
+            {
+              "if": {
+                "cond": {
+                  "flag": "noe_won"
+                },
+                "then": [
+                  {
+                    "msg": "noe_post"
+                  }
+                ],
+                "else": [
+                  {
+                    "if": {
+                      "cond": {
+                        "all": [
+                          {
+                            "flag": "FLAG_SYS_GAME_CLEAR"
+                          },
+                          {
+                            "var": {
+                              "name": "difficulty_ref",
+                              "op": "ge",
+                              "value": 40
+                            }
+                          },
+                          {
+                            "var": {
+                              "name": "difficulty_ref",
+                              "op": "le",
+                              "value": 92
+                            }
+                          }
+                        ]
+                      },
+                      "then": [
+                        {
+                          "ask": {
+                            "dialogue": "noe_ask",
+                            "yes": [
+                              {
+                                "battle": {
+                                  "trainer": "gym2_t1",
+                                  "after": [
+                                    {
+                                      "set": "noe_won"
+                                    },
+                                    {
+                                      "msg": "noe_post"
+                                    }
+                                  ]
+                                }
+                              }
+                            ],
+                            "no": [
+                              {
+                                "msg": "later"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "else": [
+                        {
+                          "msg": "need_reference"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "salome",
+          "gfx": "OBJ_EVENT_GFX_BOY_1",
+          "x": 26,
+          "y": 11,
+          "elevation": 4,
+          "script": [
+            {
+              "if": {
+                "cond": {
+                  "flag": "salome_won"
+                },
+                "then": [
+                  {
+                    "msg": "salome_post"
+                  }
+                ],
+                "else": [
+                  {
+                    "if": {
+                      "cond": {
+                        "all": [
+                          {
+                            "flag": "FLAG_SYS_GAME_CLEAR"
+                          },
+                          {
+                            "var": {
+                              "name": "difficulty_ref",
+                              "op": "ge",
+                              "value": 40
+                            }
+                          },
+                          {
+                            "var": {
+                              "name": "difficulty_ref",
+                              "op": "le",
+                              "value": 92
+                            }
+                          }
+                        ]
+                      },
+                      "then": [
+                        {
+                          "ask": {
+                            "dialogue": "salome_ask",
+                            "yes": [
+                              {
+                                "battle": {
+                                  "trainer": "gym2_t2",
+                                  "after": [
+                                    {
+                                      "set": "salome_won"
+                                    },
+                                    {
+                                      "msg": "salome_post"
+                                    }
+                                  ]
+                                }
+                              }
+                            ],
+                            "no": [
+                              {
+                                "msg": "later"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "else": [
+                        {
+                          "msg": "need_reference"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "bastien",
+          "gfx": "OBJ_EVENT_GFX_BOY_1",
+          "x": 15,
+          "y": 4,
+          "elevation": 4,
+          "script": [
+            {
+              "if": {
+                "cond": {
+                  "flag": "bastien_won"
+                },
+                "then": [
+                  {
+                    "call": "award"
+                  }
+                ],
+                "else": [
+                  {
+                    "if": {
+                      "cond": {
+                        "flag": "trial_complete"
+                      },
+                      "then": [
+                        {
+                          "if": {
+                            "cond": {
+                              "all": [
+                                {
+                                  "flag": "FLAG_SYS_GAME_CLEAR"
+                                },
+                                {
+                                  "var": {
+                                    "name": "difficulty_ref",
+                                    "op": "ge",
+                                    "value": 40
+                                  }
+                                },
+                                {
+                                  "var": {
+                                    "name": "difficulty_ref",
+                                    "op": "le",
+                                    "value": 92
+                                  }
+                                }
+                              ]
+                            },
+                            "then": [
+                              {
+                                "ask": {
+                                  "dialogue": "bastien_ask",
+                                  "yes": [
+                                    {
+                                      "battle": {
+                                        "trainer": "champion_2",
+                                        "after": [
+                                          {
+                                            "set": "bastien_won"
+                                          },
+                                          {
+                                            "step": 2
+                                          },
+                                          {
+                                            "call": "award"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ],
+                                  "no": [
+                                    {
+                                      "msg": "later"
+                                    }
+                                  ]
+                                }
+                              }
+                            ],
+                            "else": [
+                              {
+                                "msg": "need_reference"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "else": [
+                        {
+                          "msg": "need_trial"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "signs": [
+        {
+          "id": "rules",
+          "x": 15,
+          "y": 23,
+          "dialogue": "rules"
+        },
+        {
+          "id": "north_view",
+          "x": 15,
+          "y": 11,
+          "script": [
+            {
+              "msg": "north"
+            },
+            {
+              "set": "obs_north"
+            }
+          ]
+        },
+        {
+          "id": "side_view",
+          "x": 29,
+          "y": 17,
+          "script": [
+            {
+              "msg": "side"
+            },
+            {
+              "set": "obs_side"
+            }
+          ]
+        },
+        {
+          "id": "select_p",
+          "x": 10,
+          "y": 23,
+          "script": [
+            {
+              "call": "select_p"
+            }
+          ]
+        },
+        {
+          "id": "select_q",
+          "x": 20,
+          "y": 23,
+          "script": [
+            {
+              "call": "select_q"
+            },
+            {
+              "if": {
+                "cond": {
+                  "flag": "trial_complete"
+                },
+                "then": [
+                  {
+                    "refresh_tiles": true
+                  }
+                ],
+                "else": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "journal_board",
+          "x": 14,
+          "y": 24,
+          "script": [
+            {
+              "call": "journal"
+            }
+          ]
+        }
+      ],
+      "warps": [
+        {
+          "id": "exit_arena",
+          "x": 15,
+          "y": 25,
+          "to": {
+            "map": "EeAreneAccueil",
+            "warp": "enter_arena"
+          }
+        }
+      ],
+      "tile_rules": [
+        {
+          "if": {
+            "flag": "trial_complete"
+          },
+          "set": [
+            [
+              15,
+              9,
+              "."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "battle_trainers": [
+    {
+      "id": "gym2_t1",
+      "name": "NOE",
+      "class": "TRAINER_CLASS_BLACK_BELT",
+      "pic": "TRAINER_PIC_BLACK_BELT",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "intro": "noe_intro",
+      "defeat": "noe_defeat",
+      "post": "noe_post",
+      "party": [
+        {
+          "species": "SPECIES_MACHAMP",
+          "level": {
+            "ref_offset": 7
+          },
+          "moves": [
+            "MOVE_KARATE_CHOP"
+          ],
+          "ability": "ABILITY_GUTS",
+          "item": "ITEM_ORAN_BERRY",
+          "iv": 15,
+          "ev": 0,
+          "nature": "NATURE_HARDY"
+        },
+        {
+          "species": "SPECIES_BRELOOM",
+          "level": {
+            "ref_offset": 8
+          },
+          "moves": [
+            "MOVE_MACH_PUNCH"
+          ],
+          "ability": "ABILITY_EFFECT_SPORE",
+          "item": "ITEM_SITRUS_BERRY",
+          "iv": 15,
+          "ev": 0,
+          "nature": "NATURE_HARDY"
+        }
+      ]
+    },
+    {
+      "id": "gym2_t2",
+      "name": "SALOME",
+      "class": "TRAINER_CLASS_BLACK_BELT",
+      "pic": "TRAINER_PIC_BLACK_BELT",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "intro": "salome_intro",
+      "defeat": "salome_defeat",
+      "post": "salome_post",
+      "party": [
+        {
+          "species": "SPECIES_BRELOOM",
+          "level": {
+            "ref_offset": 7
+          },
+          "moves": [
+            "MOVE_MACH_PUNCH"
+          ],
+          "ability": "ABILITY_EFFECT_SPORE",
+          "item": "ITEM_ORAN_BERRY",
+          "iv": 15,
+          "ev": 0,
+          "nature": "NATURE_HARDY"
+        },
+        {
+          "species": "SPECIES_HARIYAMA",
+          "level": {
+            "ref_offset": 8
+          },
+          "moves": [
+            "MOVE_ARM_THRUST"
+          ],
+          "ability": "ABILITY_THICK_FAT",
+          "item": "ITEM_SITRUS_BERRY",
+          "iv": 15,
+          "ev": 0,
+          "nature": "NATURE_HARDY"
+        }
+      ]
+    },
+    {
+      "id": "champion_2",
+      "name": "BASTIEN",
+      "class": "TRAINER_CLASS_BLACK_BELT",
+      "pic": "TRAINER_PIC_BLACK_BELT",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "intro": "bastien_intro",
+      "defeat": "bastien_defeat",
+      "post": "bastien_post",
+      "party": [
+        {
+          "species": "SPECIES_MACHAMP",
+          "level": {
+            "ref_offset": 7
+          },
+          "moves": [
+            "MOVE_KARATE_CHOP",
+            "MOVE_REVENGE",
+            "MOVE_VITAL_THROW"
+          ],
+          "ability": "ABILITY_GUTS",
+          "item": "ITEM_ORAN_BERRY",
+          "iv": 15,
+          "ev": 0,
+          "nature": "NATURE_HARDY"
+        },
+        {
+          "species": "SPECIES_BRELOOM",
+          "level": {
+            "ref_offset": 7
+          },
+          "moves": [
+            "MOVE_MACH_PUNCH"
+          ],
+          "ability": "ABILITY_EFFECT_SPORE",
+          "item": "ITEM_SITRUS_BERRY",
+          "iv": 15,
+          "ev": 0,
+          "nature": "NATURE_HARDY"
+        },
+        {
+          "species": "SPECIES_HARIYAMA",
+          "level": {
+            "ref_offset": 7
+          },
+          "moves": [
+            "MOVE_ARM_THRUST"
+          ],
+          "ability": "ABILITY_THICK_FAT",
+          "item": "ITEM_PECHA_BERRY",
+          "iv": 15,
+          "ev": 0,
+          "nature": "NATURE_HARDY"
+        },
+        {
+          "species": "SPECIES_HITMONCHAN",
+          "level": {
+            "ref_offset": 7
+          },
+          "moves": [
+            "MOVE_MACH_PUNCH"
+          ],
+          "ability": "ABILITY_KEEN_EYE",
+          "item": "ITEM_CHERI_BERRY",
+          "iv": 15,
+          "ev": 0,
+          "nature": "NATURE_HARDY"
+        },
+        {
+          "species": "SPECIES_HITMONLEE",
+          "level": {
+            "ref_offset": 7
+          },
+          "moves": [
+            "MOVE_ROLLING_KICK"
+          ],
+          "ability": "ABILITY_LIMBER",
+          "item": "ITEM_CHESTO_BERRY",
+          "iv": 15,
+          "ev": 0,
+          "nature": "NATURE_HARDY"
+        },
+        {
+          "species": "SPECIES_HERACROSS",
+          "level": {
+            "ref_offset": 9
+          },
+          "moves": [
+            "MOVE_BRICK_BREAK"
+          ],
+          "ability": "ABILITY_SWARM",
+          "item": "ITEM_PERSIM_BERRY",
+          "iv": 15,
+          "ev": 0,
+          "nature": "NATURE_HARDY"
+        }
+      ]
+    }
+  ],
+  "scripts": {
+    "select_p": [
+      {
+        "if": {
+          "cond": {
+            "flag": "trial_complete"
+          },
+          "then": [
+            {
+              "msg": "done"
+            }
+          ],
+          "else": [
+            {
+              "if": {
+                "cond": {
+                  "all": [
+                    {
+                      "flag": "obs_north"
+                    },
+                    {
+                      "flag": "obs_side"
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "ask": {
+                      "dialogue": "choose_p",
+                      "yes": [
+                        {
+                          "clear": "selected_q"
+                        },
+                        {
+                          "msg": "wrong"
+                        }
+                      ],
+                      "no": [
+                        {
+                          "msg": "later"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "msg": "missing"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "select_q": [
+      {
+        "if": {
+          "cond": {
+            "flag": "trial_complete"
+          },
+          "then": [
+            {
+              "msg": "done"
+            }
+          ],
+          "else": [
+            {
+              "if": {
+                "cond": {
+                  "all": [
+                    {
+                      "flag": "obs_north"
+                    },
+                    {
+                      "flag": "obs_side"
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "ask": {
+                      "dialogue": "choose_q",
+                      "yes": [
+                        {
+                          "set": "selected_q"
+                        },
+                        {
+                          "set": "trial_complete"
+                        },
+                        {
+                          "step": 1
+                        },
+                        {
+                          "msg": "opened"
+                        }
+                      ],
+                      "no": [
+                        {
+                          "msg": "later"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "msg": "missing"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "award": [
+      {
+        "if": {
+          "cond": {
+            "flag": "bastien_won"
+          },
+          "then": [
+            {
+              "reward": {
+                "id": "mastery_appui",
+                "guard": "mastery_reward",
+                "annotation": "journal_3",
+                "then": [
+                  {
+                    "step": 3
+                  },
+                  {
+                    "msg": "reward"
+                  }
+                ],
+                "already": [
+                  {
+                    "msg": "bastien_post"
+                  }
+                ]
+              }
+            }
+          ],
+          "else": []
+        }
+      }
+    ],
+    "journal": [
+      {
+        "if": {
+          "cond": {
+            "var": {
+              "name": "step",
+              "op": "eq",
+              "value": 0
+            }
+          },
+          "then": [
+            {
+              "msg": "journal_0"
+            },
+            {
+              "stop": true
+            }
+          ]
+        }
+      },
+      {
+        "if": {
+          "cond": {
+            "var": {
+              "name": "step",
+              "op": "eq",
+              "value": 1
+            }
+          },
+          "then": [
+            {
+              "msg": "journal_1"
+            },
+            {
+              "stop": true
+            }
+          ]
+        }
+      },
+      {
+        "if": {
+          "cond": {
+            "var": {
+              "name": "step",
+              "op": "eq",
+              "value": 2
+            }
+          },
+          "then": [
+            {
+              "msg": "journal_2"
+            },
+            {
+              "stop": true
+            }
+          ]
+        }
+      },
+      {
+        "if": {
+          "cond": {
+            "var": {
+              "name": "step",
+              "op": "eq",
+              "value": 3
+            }
+          },
+          "then": [
+            {
+              "msg": "journal_3"
+            },
+            {
+              "stop": true
+            }
+          ]
+        }
+      },
+      {
+        "msg": "journal_0"
+      }
+    ]
+  },
+  "dialogues": {
+    "club": [
+      [
+        "CLUB DES APPUIS",
+        "Rien ne tient sans retour."
+      ],
+      [
+        "Cordes en réparation.",
+        "Les pierres font l'intérim."
+      ]
+    ],
+    "later": [
+      [
+        "Prends le temps.",
+        "La pierre ne fuit pas."
+      ]
+    ],
+    "rules": [
+      [
+        "P à gauche, Q à droite.",
+        "Garde les deux débouchés."
+      ],
+      [
+        "Suis chacun entre ses murs.",
+        "Il faut nord ET côté."
+      ],
+      [
+        "Lis les deux repères.",
+        "Puis choisis au pupitre."
+      ]
+    ],
+    "north": [
+      [
+        "REPÈRE DU NORD",
+        "Suis les deux couloirs."
+      ],
+      [
+        "Le haut doit rester ouvert.",
+        "Reste entre leurs parois."
+      ]
+    ],
+    "side": [
+      [
+        "REPÈRE LATÉRAL",
+        "Inspecte le flanc droit."
+      ],
+      [
+        "Une issue doit y déboucher.",
+        "Reste entre les parois."
+      ]
+    ],
+    "choose_p": [
+      [
+        "Retenir le parcours P ?",
+        "Tu peux encore observer."
+      ]
+    ],
+    "choose_q": [
+      [
+        "Retenir le parcours Q ?",
+        "Tu peux encore observer."
+      ]
+    ],
+    "missing": [
+      [
+        "Les deux repères attendent.",
+        "Va les lire sur place."
+      ]
+    ],
+    "wrong": [
+      [
+        "Le seuil reste fermé.",
+        "Compare les deux issues."
+      ]
+    ],
+    "opened": [
+      [
+        "Le seuil est dégagé.",
+        "Ton choix reste enregistré."
+      ]
+    ],
+    "done": [
+      [
+        "Le seuil reste ouvert.",
+        "Même après une pause."
+      ]
+    ],
+    "need_trial": [
+      [
+        "Le pupitre attend un choix.",
+        "Moi, je travaille ma pose."
+      ]
+    ],
+    "need_reference": [
+      [
+        "Le circuit doit fixer R.",
+        "Reviens après inscription."
+      ]
+    ],
+    "noe_ask": [
+      [
+        "Un duel avec Noé ?",
+        "Il est facultatif."
+      ]
+    ],
+    "noe_intro": [
+      [
+        "J'ai tiré sur une amarre.",
+        "Le quai a gagné au poids."
+      ]
+    ],
+    "noe_defeat": [
+      [
+        "Je lâche prise.",
+        "La facture aussi, j'espère."
+      ]
+    ],
+    "noe_post": [
+      [
+        "Mon prochain adversaire ?",
+        "Un nœud. Il est coriace."
+      ]
+    ],
+    "salome_ask": [
+      [
+        "Un duel avec Salomé ?",
+        "Il est facultatif."
+      ]
+    ],
+    "salome_intro": [
+      [
+        "Un pied à terre, ça aide.",
+        "Deux, ça évite le plongeon."
+      ]
+    ],
+    "salome_defeat": [
+      [
+        "J'ai retrouvé mes appuis.",
+        "Sous mes fesses."
+      ]
+    ],
+    "salome_post": [
+      [
+        "Le sol et moi, ça va.",
+        "On se voit très souvent."
+      ]
+    ],
+    "bastien_ask": [
+      [
+        "Défier Bastien ?",
+        "La sortie reste libre."
+      ]
+    ],
+    "bastien_intro": [
+      [
+        "Un bon appui te porte.",
+        "Il ne te colle pas au sol."
+      ]
+    ],
+    "bastien_defeat": [
+      [
+        "Tu as tenu sans te figer.",
+        "Mes genoux applaudissent."
+      ]
+    ],
+    "bastien_post": [
+      [
+        "Je range les trophées.",
+        "Les courbatures, jamais."
+      ]
+    ],
+    "reward": [
+      [
+        "Maîtrise Appui inscrite !",
+        "Le rapport est au carnet."
+      ],
+      [
+        "Le badge Poing ? Garde-le.",
+        "Je ne tamponne pas dessus."
+      ]
+    ],
+    "journal_0": [
+      [
+        "CARNET : ÉPREUVE",
+        "Lis les deux repères."
+      ],
+      [
+        "Compare nord et côté",
+        "dans les parcours P et Q."
+      ]
+    ],
+    "journal_1": [
+      [
+        "CARNET : SEUIL OUVERT",
+        "Bastien attend au nord."
+      ],
+      [
+        "Les deux autres duels",
+        "restent à ton choix."
+      ]
+    ],
+    "journal_2": [
+      [
+        "CARNET : VICTOIRE",
+        "Parle encore à Bastien."
+      ]
+    ],
+    "journal_3": [
+      [
+        "CARNET : MAÎTRISE APPUI",
+        "Rapport reçu, une fois."
+      ],
+      [
+        "Tu as gardé deux issues.",
+        "Le badge Poing est intact."
+      ]
+    ]
+  },
+  "journal": {
+    "step_var": "step",
+    "max_step": 3,
+    "default": "journal_0",
+    "entries": [
+      {
+        "if": {
+          "var": {
+            "name": "step",
+            "op": "eq",
+            "value": 0
+          }
+        },
+        "dialogue": "journal_0"
+      },
+      {
+        "if": {
+          "var": {
+            "name": "step",
+            "op": "eq",
+            "value": 1
+          }
+        },
+        "dialogue": "journal_1"
+      },
+      {
+        "if": {
+          "var": {
+            "name": "step",
+            "op": "eq",
+            "value": 2
+          }
+        },
+        "dialogue": "journal_2"
+      },
+      {
+        "if": {
+          "var": {
+            "name": "step",
+            "op": "eq",
+            "value": 3
+          }
+        },
+        "dialogue": "journal_3"
+      }
+    ]
+  },
+  "puzzle": {
+    "mask": "choice",
+    "lock": "trial_complete",
+    "controls": [
+      "select_p",
+      "select_q"
+    ],
+    "requires": [
+      "obs_north",
+      "obs_side"
+    ],
+    "solution": "1"
+  },
+  "arena_contract": {
+    "legality": "non démontrée",
+    "shared_read_only": [
+      "var:0x0004"
+    ],
+    "integration": "Raccord vanilla absent : fournir une entrée du chapitre vers EeAreneAccueil (8,5) et un retour qualifié.",
+    "substitutions": [
+      {
+        "unverified": "cordage",
+        "verified": [
+          "roche_cave",
+          "plateau"
+        ],
+        "reason": "Aucun ID de corde démontré ; parcours rocheux au sol."
+      }
+    ],
+    "observations": {
+      "north": "north_view",
+      "side": "side_view"
+    },
+    "lanes": {
+      "P": {
+        "bounds": [
+          3,
+          13,
+          11,
+          21
+        ],
+        "entry": [
+          7,
+          21
+        ],
+        "north": [
+          7,
+          13
+        ],
+        "side": [
+          11,
+          17
+        ]
+      },
+      "Q": {
+        "bounds": [
+          19,
+          13,
+          27,
+          21
+        ],
+        "entry": [
+          23,
+          21
+        ],
+        "north": [
+          23,
+          13
+        ],
+        "side": [
+          27,
+          17
+        ]
+      }
+    },
+    "control_to_lane": {
+      "select_p": "P",
+      "select_q": "Q"
+    }
+  }
+}

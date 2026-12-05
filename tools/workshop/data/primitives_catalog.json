@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "description": "Catalogue local ; verified atteste une configuration utilisée dans un pack validé statiquement ou une donnée source, pas une recette en jeu.",
+  "primitives": [
+    {
+      "id": "sol_exterieur",
+      "nom": "Herbe, fleurs et berge",
+      "categorie": "sol",
+      "reference": "General/Petalburg : 1, 4, 2",
+      "collision": "0, élévation 3 dans Passage",
+      "usage": "Sol extérieur.",
+      "preuve": [
+        "tools/workshop/examples/passage/pack_v2.json:68"
+      ],
+      "statut": "verified"
+    },
+    {
+      "id": "arbres",
+      "nom": "Arbre 2 × 2",
+      "categorie": "obstacle",
+      "reference": "General/Petalburg : 468, 469 / 476, 477",
+      "collision": "1, élévation 0 dans Passage",
+      "usage": "Barrière végétale ; respecter la parité absolue.",
+      "preuve": [
+        "tools/workshop/examples/passage/pack_v2.json:98",
+        "tools/workshop/ee_pack.py:68"
+      ],
+      "statut": "verified"
+    },
+    {
+      "id": "paroi_exterieure",
+      "nom": "Paroi rocheuse et raccords",
+      "categorie": "obstacle",
+      "reference": "General/Petalburg : crête 113, 115, 116 ; parement 123–125 ; pied 121, 122, 145",
+      "collision": "1 dans Passage",
+      "usage": "Assembler les bords et les pieds de falaise.",
+      "preuve": [
+        "tools/workshop/examples/passage/pack_v2.json:86",
+        "tools/workshop/examples/passage/pack_v2.json:133",
+        "tools/workshop/examples/passage/pack_v2.json:164"
+      ],
+      "statut": "verified"
+    },
+    {
+      "id": "roche_cave",
+      "nom": "Roche et falaise de grotte",
+      "categorie": "obstacle",
+      "reference": "General/Cave : 529, 537",
+      "collision": "1, élévation 0 dans Passage",
+      "usage": "Mur de grotte ; 529 sert aussi de plateau avec une autre collision.",
+      "preuve": [
+        "tools/workshop/examples/passage/pack_v2.json:454"
+      ],
+      "statut": "verified"
+    },
+    {
+      "id": "plateau",
+      "nom": "Plateau de grotte",
+      "categorie": "plateforme",
+      "reference": "General/Cave : 529",
+      "collision": "0, élévation 4 dans Passage",
+      "usage": "Sol surélevé ; accès par escalier et passerelle.",
+      "preuve": [
+        "tools/workshop/examples/passage/pack_v2.json:473"
+      ],
+      "statut": "verified"
+    },
+    {
+      "id": "escalier",
+      "nom": "Escalier entre niveaux",
+      "categorie": "obstacle",
+      "reference": "General/Cave : 516",
+      "collision": "0, élévation 0 dans Passage",
+      "usage": "Transition entre les niveaux.",
+      "preuve": [
+        "tools/workshop/examples/passage/pack_v2.json:479"
+      ],
+      "statut": "verified"
+    },
+    {
+      "id": "passerelle",
+      "nom": "Passerelle de grotte",
+      "categorie": "plateforme",
+      "reference": "General/Cave : 699–701 / 707–709",
+      "collision": "0 ; bouts élévation 4, milieu 15 dans Passage",
+      "usage": "Pont à deux rangées ; conserver la disposition et les élévations.",
+      "preuve": [
+        "tools/workshop/examples/passage/pack_v2.json:485",
+        "docs/workshop/PASSAGE_LEVEL_DESIGN.md:263"
+      ],
+      "statut": "verified"
+    },
+    {
+      "id": "eau_bloquante",
+      "nom": "Eau décorative bloquante",
+      "categorie": "obstacle",
+      "reference": "General : 161, 184, 186 ; 368",
+      "collision": "1, élévation 1 dans Passage",
+      "usage": "Canal et bassin infranchissables ; collision explicitement posée.",
+      "preuve": [
+        "tools/workshop/examples/passage/pack_v2.json:157",
+        "tools/workshop/examples/passage/pack_v2.json:521"
+      ],
+      "statut": "verified"
+    },
+    {
+      "id": "entree_grotte",
+      "nom": "Entrée de grotte et warp",
+      "categorie": "porte",
+      "reference": "General/Petalburg : 159 haut, 167 bas ; warp bouche",
+      "collision": "Haut 1 ; bas 0, élévation 3 dans Passage",
+      "usage": "Associer le bas à un événement warp réciproque.",
+      "preuve": [
+        "tools/workshop/examples/passage/pack_v2.json:127",
+        "tools/workshop/examples/passage/pack_v2.json:199",
+        "tools/workshop/examples/passage/pack_v2.json:354"
+      ],
+      "statut": "verified"
+    },
+    {
+      "id": "echelle",
+      "nom": "Échelle de warp",
+      "categorie": "porte",
+      "reference": "General/Cave : 575 ; warp trappe",
+      "collision": "0, élévation 3 dans Passage lorsqu’elle est ouverte",
+      "usage": "Lier la case au warp de destination ; ouverture conditionnelle possible.",
+      "preuve": [
+        "tools/workshop/examples/passage/pack_v2.json:539",
+        "tools/workshop/examples/passage/pack_v2.json:568",
+        "tools/workshop/examples/passage/pack_v2.json:931"
+      ],
+      "statut": "verified"
+    },
+    {
+      "id": "sortie_sud",
+      "nom": "Sortie flèche sud",
+      "categorie": "porte",
+      "reference": "General/Cave : 572 ; warp sortie",
+      "collision": "0, élévation 0 dans Passage",
+      "usage": "Sortie de carte avec warp.",
+      "preuve": [
+        "tools/workshop/examples/passage/pack_v2.json:527",
+        "tools/workshop/examples/passage/pack_v2.json:920"
+      ],
+      "statut": "verified"
+    },
+    {
+      "id": "warp_script",
+      "nom": "Warp par événement de coordonnées",
+      "categorie": "evenement",
+      "reference": "coord_events + action warp",
+      "collision": "Dépend de la case de déclenchement et de destination ; le script ne définit pas la collision.",
+      "usage": "Accès conditionné sans connexion permanente.",
+      "preuve": [
+        "tools/workshop/examples/passage/pack_v2.json:1106",
+        "tools/workshop/ee_quest.py:327"
+      ],
+      "statut": "verified"
+    },
+    {
+      "id": "panneau",
+      "nom": "Panneau à dialogue",
+      "categorie": "evenement",
+      "reference": "General/Petalburg : 3 ; signs.panneau",
+      "collision": "Tuile 1 dans Passage ; interaction depuis une case accessible.",
+      "usage": "Lire un dialogue depuis un panneau.",
+      "preuve": [
+        "tools/workshop/examples/passage/pack_v2.json:139",
+        "tools/workshop/examples/passage/pack_v2.json:270"
+      ],
+      "statut": "verified"
+    },
+    {
+      "id": "commande_script",
+      "nom": "Commande interactive à script",
+      "categorie": "evenement",
+      "reference": "signs.vanne_a_ctl ; actions if, toggle, msg",
+      "collision": "La collision dépend de la tuile sous le sign ; aucun sprite dédié démontré.",
+      "usage": "Commande de puzzle lisible depuis une case voisine.",
+      "preuve": [
+        "tools/workshop/examples/passage/pack_v2.json:678",
+        "tools/workshop/ee_quest.py:370"
+      ],
+      "statut": "verified"
+    },
+    {
+      "id": "objet_script",
+      "nom": "PNJ interactif avec script",
+      "categorie": "evenement",
+      "reference": "npcs.assistante.script",
+      "collision": "Collision et visibilité dépendent de l’objet et de sa configuration ; non mesurées ici.",
+      "usage": "Déclencher un script par interaction avec un PNJ.",
+      "preuve": [
+        "tools/workshop/examples/passage/pack_v2.json:253",
+        "tools/workshop/ee_quest.py:383"
+      ],
+      "statut": "verified"
+    },
+    {
+      "id": "tuiles_conditionnelles",
+      "nom": "Modification conditionnelle de tuiles",
+      "categorie": "evenement",
+      "reference": "tile_rules + flag drained ; trappe 368 → 575",
+      "collision": "Avant : 1 ; après : 0 ; élévation selon la légende.",
+      "usage": "Ouvrir un passage suivant un état persistant.",
+      "preuve": [
+        "tools/workshop/examples/passage/pack_v2.json:533",
+        "tools/workshop/examples/passage/pack_v2.json:539",
+        "tools/workshop/examples/passage/pack_v2.json:568"
+      ],
+      "statut": "verified"
+    },
+    {
+      "id": "flags_reserves",
+      "nom": "Registre de flags liés",
+      "categorie": "etat",
+      "reference": "flag:0x0001–0x0010 ; flag:0x0100–0x015C → native_ids.json",
+      "collision": "Sans objet ; les scripts peuvent conditionner une collision.",
+      "usage": "Réserver une clé disponible dans la table et contrôler son propriétaire.",
+      "preuve": [
+        "tools/workshop/data/native_ids.json:6",
+        "docs/workshop/NATIVE_ID_AUDIT.md:30",
+        "tools/workshop/examples/passage/pack_v2.json:6"
+      ],
+      "statut": "verified"
+    },
+    {
+      "id": "vars_reservees",
+      "nom": "Registre de variables liées",
+      "categorie": "etat",
+      "reference": "var:0x0001–0x0006 ; var:0x0100–0x010D → native_ids.json",
+      "collision": "Sans objet ; les scripts peuvent conditionner une collision.",
+      "usage": "Réserver une clé liée ; 0x0004 est difficulty_ref.",
+      "preuve": [
+        "tools/workshop/data/native_ids.json:29",
+        "docs/workshop/NATIVE_ID_AUDIT.md:36",
+        "tools/workshop/examples/passage/pack_v2.json:20"
+      ],
+      "statut": "verified"
+    },
+    {
+      "id": "cordage",
+      "nom": "Cordage ou barrière de corde",
+      "categorie": "obstacle",
+      "reference": "Tileset, ID et objet non identifiés",
+      "collision": "Non mesurée.",
+      "usage": "Délimitation, arène ou puzzle.",
+      "preuve": [
+        "tools/workshop/examples/act2_playable/arene/REPRISE.md:15"
+      ],
+      "statut": "unverified",
+      "raison": "Aucune représentation, collision ou disposition de corde établie dans les sources examinées."
+    },
+    {
+      "id": "caisse",
+      "nom": "Caisse ou rocher isolé déplaçable",
+      "categorie": "obstacle",
+      "reference": "Tileset, ID et objet non identifiés",
+      "collision": "Non mesurée.",
+      "usage": "Obstacle isolé ou mobile.",
+      "preuve": [
+        "docs/workshop/TOOLING_AUDIT.md:7"
+      ],
+      "statut": "unverified",
+      "raison": "Aucun exemple local identifié ne prouve son visuel, sa collision ou son déplacement."
+    },
+    {
+      "id": "raccord_interieur_exterieur",
+      "nom": "Raccord visuel intérieur / extérieur",
+      "categorie": "raccord",
+      "reference": "Paire de tilesets et metatiles non identifiés",
+      "collision": "Non mesurée.",
+      "usage": "Jonction de palettes et bordures entre cartes.",
+      "preuve": [
+        "docs/workshop/DATA_CONTRACTS.md:24"
+      ],
+      "statut": "unverified",
+      "raison": "Aucune paire de bordures compatible ni couture visuelle prouvée localement ; un warp ne prouve pas une couture."
+    },
+    {
+      "id": "corniche",
+      "nom": "Corniche à sens unique",
+      "categorie": "obstacle",
+      "reference": "General/Petalburg : 135 sud ; 133/149/165 ouest ; 134/150/166 est",
+      "collision": "Historique : collision 1, saut directionnel ; non vérifié dans un pack validé examiné.",
+      "usage": "Obstacle franchissable à sens unique.",
+      "preuve": [
+        "docs/workshop/PASSAGE_LEVEL_DESIGN.md:85",
+        "docs/workshop/PASSAGE_LEVEL_DESIGN.md:229"
+      ],
+      "statut": "unverified",
+      "raison": "Relevé historique sans source de données inspectable ici et sans usage identifié dans les packs validés."
+    }
+  ]
+}
