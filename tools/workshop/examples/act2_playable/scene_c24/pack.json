@@ -1,0 +1,685 @@
+{
+  "schema": "ee-pack/2",
+  "id": "scene_c24",
+  "title_fr": "La bride devant l’issue",
+  "description": "Scène C2.4 : quai et galerie. Intégration du prérequis et accès extérieur à qualifier.",
+  "state": {
+    "flags": {
+      "pierre": "flag:0x0120",
+      "bride": "flag:0x0121",
+      "rigole": "flag:0x0122",
+      "copie": "flag:0x0123",
+      "balise_verifiee": "flag:0x0124"
+    },
+    "vars": {}
+  },
+  "maps": [
+    {
+      "name": "EeC24Quai",
+      "id": "MAP_EE_C24_QUAI",
+      "group": "gMapGroup_Extended",
+      "layout_id": "LAYOUT_EE_C24_QUAI",
+      "primary": "gTileset_General",
+      "secondary": "gTileset_Petalburg",
+      "music": "MUS_ROUTE101",
+      "weather": "WEATHER_SUNNY",
+      "map_type": "MAP_TYPE_ROUTE",
+      "region_map_section": "MAPSEC_OLDALE_TOWN",
+      "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+      "requires_flash": false,
+      "allow_cycling": true,
+      "allow_escaping": false,
+      "allow_running": true,
+      "show_map_name": false,
+      "width": 30,
+      "height": 20,
+      "border": [
+        468,
+        469,
+        476,
+        477
+      ],
+      "num": 21,
+      "legend": {
+        ",": {
+          "name": "fleurs",
+          "metatile": 4,
+          "collision": 0,
+          "elevation": 3
+        },
+        ".": {
+          "name": "herbe",
+          "metatile": 1,
+          "collision": 0,
+          "elevation": 3
+        },
+        ":": {
+          "name": "berge",
+          "metatile": 2,
+          "collision": 0,
+          "elevation": 3
+        },
+        "<": {
+          "name": "crête bord ouest",
+          "metatile": 115,
+          "collision": 1,
+          "elevation": 0
+        },
+        ">": {
+          "name": "crête bord est",
+          "metatile": 116,
+          "collision": 1,
+          "elevation": 0
+        },
+        "A": {
+          "name": "arbre",
+          "metatile": 468,
+          "collision": 1,
+          "elevation": 0,
+          "tree": true
+        },
+        "B": {
+          "name": "arbre",
+          "metatile": 469,
+          "collision": 1,
+          "elevation": 0,
+          "tree": true
+        },
+        "C": {
+          "name": "arbre",
+          "metatile": 476,
+          "collision": 1,
+          "elevation": 0,
+          "tree": true
+        },
+        "D": {
+          "name": "arbre",
+          "metatile": 477,
+          "collision": 1,
+          "elevation": 0,
+          "tree": true
+        },
+        "K": {
+          "name": "entrée de l ouvrage, haut",
+          "metatile": 159,
+          "collision": 1,
+          "elevation": 0
+        },
+        "R": {
+          "name": "parement rocheux",
+          "metatile": 124,
+          "collision": 1,
+          "elevation": 0
+        },
+        "S": {
+          "name": "panneau",
+          "metatile": 3,
+          "collision": 1,
+          "elevation": 0
+        },
+        "[": {
+          "name": "parement bord ouest",
+          "metatile": 123,
+          "collision": 1,
+          "elevation": 0
+        },
+        "]": {
+          "name": "parement bord est",
+          "metatile": 125,
+          "collision": 1,
+          "elevation": 0
+        },
+        "a": {
+          "name": "eau bord ouest",
+          "metatile": 184,
+          "collision": 1,
+          "elevation": 1
+        },
+        "b": {
+          "name": "pied de paroi",
+          "metatile": 145,
+          "collision": 1,
+          "elevation": 0
+        },
+        "d": {
+          "name": "eau bord est",
+          "metatile": 186,
+          "collision": 1,
+          "elevation": 1
+        },
+        "r": {
+          "name": "crête rocheuse",
+          "metatile": 113,
+          "collision": 1,
+          "elevation": 0
+        },
+        "{": {
+          "name": "pied bord ouest",
+          "metatile": 121,
+          "collision": 1,
+          "elevation": 0
+        },
+        "}": {
+          "name": "pied bord est",
+          "metatile": 122,
+          "collision": 1,
+          "elevation": 0
+        },
+        "~": {
+          "name": "eau (décor, non surfable)",
+          "metatile": 161,
+          "collision": 1,
+          "elevation": 1
+        },
+        "o": {
+          "name": "entrée de l'ouvrage (grotte, warp)",
+          "metatile": 167,
+          "collision": 0,
+          "elevation": 3
+        }
+      },
+      "rows": [
+        "ABABABABABa~~~~~~~~dABABABABAB",
+        "CDCDCDCDCDa~~~~~~~~dCDCDCDCDCD",
+        "ABABAB....a~~~~~~~~d........AB",
+        "CDCDCD.S..a~~~~~~~~d........CD",
+        "ABABAB....a~~~~~~~~d........AB",
+        "CDCDCD....::::::::::........CD",
+        "ABABAB..<rrrrrrrrrrrr>..ABABAB",
+        "CDCDCD..[RRRRRKRRRRRR]..CDCDCD",
+        "........{bbbbbobbbbbb}..ABABAB",
+        "........................CDCDCD",
+        "............................AB",
+        "............................CD",
+        "AB..S.....ABAB..........,...AB",
+        "CD........CDCD..............CD",
+        "AB..,.....ABAB........ABAB..AB",
+        "CD........CDCD........CDCD..CD",
+        "AB..........................AB",
+        "CD........,.................CD",
+        "ABABABABABABABABABABABABABABAB",
+        "CDCDCDCDCDCDCDCDCDCDCDCDCDCDCD"
+      ],
+      "npcs": [
+        {
+          "id": "bastien",
+          "gfx": "OBJ_EVENT_GFX_MAN_3",
+          "x": 12,
+          "y": 10,
+          "movement": "MOVEMENT_TYPE_FACE_DOWN",
+          "script": [
+            {
+              "if": {
+                "cond": {
+                  "not": {
+                    "flag": "balise_verifiee"
+                  }
+                },
+                "then": [
+                  {
+                    "msg": "balise_attente"
+                  },
+                  {
+                    "stop": true
+                  }
+                ]
+              }
+            },
+            {
+              "if": {
+                "cond": {
+                  "all": [
+                    {
+                      "flag": "pierre"
+                    },
+                    {
+                      "flag": "bride"
+                    },
+                    {
+                      "flag": "rigole"
+                    },
+                    {
+                      "flag": "copie"
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "msg": "bastien_fin"
+                  },
+                  {
+                    "stop": true
+                  }
+                ]
+              }
+            },
+            {
+              "ask": {
+                "dialogue": "invitation",
+                "yes": [
+                  {
+                    "warp": {
+                      "map": "EeC24Galerie",
+                      "x": 3,
+                      "y": 12
+                    }
+                  }
+                ],
+                "no": [
+                  {
+                    "msg": "refus"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "signs": [],
+      "trainers": [],
+      "warps": [
+        {
+          "id": "vers_galerie",
+          "x": 14,
+          "y": 8,
+          "to": {
+            "map": "EeC24Galerie",
+            "warp": "sortie"
+          }
+        }
+      ],
+      "coord_events": []
+    },
+    {
+      "name": "EeC24Galerie",
+      "id": "MAP_EE_C24_GALERIE",
+      "group": "gMapGroup_Extended",
+      "num": 22,
+      "layout_id": "LAYOUT_EE_C24_GALERIE",
+      "primary": "gTileset_General",
+      "secondary": "gTileset_Cave",
+      "music": "MUS_PETALBURG_WOODS",
+      "weather": "WEATHER_NONE",
+      "map_type": "MAP_TYPE_UNDERGROUND",
+      "region_map_section": "MAPSEC_OLDALE_TOWN",
+      "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+      "requires_flash": false,
+      "allow_cycling": false,
+      "allow_escaping": false,
+      "allow_running": true,
+      "show_map_name": false,
+      "width": 24,
+      "height": 14,
+      "border": [
+        529,
+        529,
+        529,
+        529
+      ],
+      "legend": {
+        "W": {
+          "name": "roche (Cave)",
+          "metatile": 529,
+          "collision": 1,
+          "elevation": 0
+        },
+        "F": {
+          "name": "falaise sous la passerelle (Cave)",
+          "metatile": 537,
+          "collision": 1,
+          "elevation": 0
+        },
+        ".": {
+          "name": "sol bas (Cave, MB_CAVE)",
+          "metatile": 513,
+          "collision": 0,
+          "elevation": 3
+        },
+        ":": {
+          "name": "plateau haut (Cave, élévation 4)",
+          "metatile": 529,
+          "collision": 0,
+          "elevation": 4
+        },
+        "S": {
+          "name": "escalier (Cave, élévation 0)",
+          "metatile": 516,
+          "collision": 0,
+          "elevation": 0
+        },
+        "<": {
+          "name": "passerelle, bout ouest",
+          "metatile": 699,
+          "collision": 0,
+          "elevation": 4
+        },
+        "=": {
+          "name": "passerelle (pont, élévation 15)",
+          "metatile": 700,
+          "collision": 0,
+          "elevation": 15
+        },
+        ">": {
+          "name": "passerelle, bout est",
+          "metatile": 701,
+          "collision": 0,
+          "elevation": 4
+        },
+        "[": {
+          "name": "passerelle bas, bout ouest",
+          "metatile": 707,
+          "collision": 0,
+          "elevation": 4
+        },
+        "-": {
+          "name": "passerelle bas (pont, élévation 15)",
+          "metatile": 708,
+          "collision": 0,
+          "elevation": 15
+        },
+        "]": {
+          "name": "passerelle bas, bout est",
+          "metatile": 709,
+          "collision": 0,
+          "elevation": 4
+        },
+        "~": {
+          "name": "eau du canal (non surfable)",
+          "metatile": 368,
+          "collision": 1,
+          "elevation": 1
+        },
+        "M": {
+          "name": "sortie (flèche sud, warp)",
+          "metatile": 572,
+          "collision": 0,
+          "elevation": 0
+        },
+        "l": {
+          "name": "trappe noyée (fermée)",
+          "metatile": 368,
+          "collision": 1,
+          "elevation": 1
+        },
+        "L": {
+          "name": "échelle de la trappe (warp)",
+          "metatile": 575,
+          "collision": 0,
+          "elevation": 3
+        },
+        "d": {
+          "name": "passage bas drainé",
+          "metatile": 513,
+          "collision": 0,
+          "elevation": 3
+        },
+        "P": {
+          "name": "panneau de repère de la bride (visuel à qualifier)",
+          "metatile": 3,
+          "collision": 1,
+          "elevation": 0
+        }
+      },
+      "rows": [
+        "WWWWWWWWWWWWWWWWWWWWWWWW",
+        "WWWWFWWWW~~~~~~WWWPWWWWW",
+        "W::::::::<====>::::::::W",
+        "W::::::::[----]::::::::W",
+        "WFSFFFFFF~~~~~~FFFFFFSFW",
+        "W........~~~~~~........W",
+        "W........~~~~~~........W",
+        "W........~~~~~~........W",
+        "W........~~~~~~........W",
+        "W........~~~~~~........W",
+        "W........~~~~~~.......lW",
+        "W........~~~~~~........W",
+        "W........~~~~~~........W",
+        "WWWMWWWWWWWWWWWWWWWWWWWW"
+      ],
+      "npcs": [
+        {
+          "id": "artisan",
+          "gfx": "OBJ_EVENT_GFX_MAN_3",
+          "x": 5,
+          "y": 6,
+          "movement": "MOVEMENT_TYPE_FACE_DOWN",
+          "dialogue": "artisan"
+        },
+        {
+          "id": "iris",
+          "gfx": "OBJ_EVENT_GFX_WOMAN_2",
+          "x": 18,
+          "y": 6,
+          "movement": "MOVEMENT_TYPE_FACE_DOWN",
+          "dialogue": "iris"
+        }
+      ],
+      "coord_events": [],
+      "signs": [
+        {
+          "id": "pierre_inspection",
+          "x": 4,
+          "y": 1,
+          "script": [
+            {
+              "msg": "pierre_texte"
+            },
+            {
+              "msg": "pierre_artisan"
+            },
+            {
+              "set": "pierre"
+            }
+          ]
+        },
+        {
+          "id": "bride_inspection",
+          "x": 18,
+          "y": 1,
+          "script": [
+            {
+              "msg": "bride_texte"
+            },
+            {
+              "msg": "bride_iris"
+            },
+            {
+              "set": "bride"
+            }
+          ]
+        },
+        {
+          "id": "rigole_inspection",
+          "x": 9,
+          "y": 7,
+          "script": [
+            {
+              "msg": "rigole_texte"
+            },
+            {
+              "set": "rigole"
+            }
+          ]
+        },
+        {
+          "id": "carnet",
+          "x": 6,
+          "y": 5,
+          "script": [
+            {
+              "if": {
+                "cond": {
+                  "flag": "pierre"
+                },
+                "then": [
+                  {
+                    "ask": {
+                      "dialogue": "copier",
+                      "yes": [
+                        {
+                          "msg": "copie_faite"
+                        },
+                        {
+                          "set": "copie"
+                        }
+                      ],
+                      "no": [
+                        {
+                          "ask": {
+                            "dialogue": "depose",
+                            "yes": [
+                              {
+                                "msg": "depose_demande"
+                              }
+                            ],
+                            "no": [
+                              {
+                                "msg": "retour"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "msg": "pas_pierre"
+                  },
+                  {
+                    "ask": {
+                      "dialogue": "depose",
+                      "yes": [
+                        {
+                          "msg": "depose_demande"
+                        }
+                      ],
+                      "no": [
+                        {
+                          "msg": "retour"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "trainers": [],
+      "warps": [
+        {
+          "id": "sortie",
+          "x": 3,
+          "y": 13,
+          "to": {
+            "map": "EeC24Quai",
+            "warp": "vers_galerie"
+          }
+        }
+      ]
+    }
+  ],
+  "scripts": {},
+  "dialogues": {
+    "invitation": [
+      [
+        "BASTIEN : La balise est en place.",
+        "Allons voir la pierre ?"
+      ]
+    ],
+    "refus": [
+      [
+        "D’accord. Je reste au quai."
+      ]
+    ],
+    "bastien_fin": [
+      [
+        "Le dessin, la trace et le modèle.",
+        "Demandons les plans."
+      ]
+    ],
+    "artisan": [
+      [
+        "La feuille ressort mouillée.",
+        "Elle prend son métier à cœur."
+      ]
+    ],
+    "iris": [
+      [
+        "Je garde une copie de ma fiche.",
+        "Il faudra la vérifier."
+      ]
+    ],
+    "pierre_texte": [
+      [
+        "Le même signe borde",
+        "plusieurs ouvertures."
+      ]
+    ],
+    "pierre_artisan": [
+      [
+        "ARTISAN : Ici, on gardait une",
+        "issue. Je ne lis pas le reste."
+      ]
+    ],
+    "bride_texte": [
+      [
+        "Une référence est frappée",
+        "sur le métal."
+      ]
+    ],
+    "bride_iris": [
+      [
+        "IRIS : Je reconnais ce modèle.",
+        "Pas la raison de sa pose."
+      ]
+    ],
+    "rigole_texte": [
+      [
+        "Une trace fraîche contourne la",
+        "bride et rejoint une rigole."
+      ]
+    ],
+    "copier": [
+      [
+        "Copier les signes ?"
+      ]
+    ],
+    "copie_faite": [
+      [
+        "Les signes sont copiés."
+      ]
+    ],
+    "depose": [
+      [
+        "Demander une dépose ?"
+      ]
+    ],
+    "depose_demande": [
+      [
+        "BASTIEN : Je demanderai à",
+        "l’équipe compétente."
+      ]
+    ],
+    "retour": [
+      [
+        "Le carnet reste ouvert."
+      ]
+    ],
+    "pas_pierre": [
+      [
+        "Le carnet attend un relevé.",
+        "Il faut examiner la pierre."
+      ]
+    ],
+    "balise_attente": [
+      [
+        "BASTIEN : Attendons le retour",
+        "du trajet de contrôle."
+      ]
+    ]
+  }
+}
