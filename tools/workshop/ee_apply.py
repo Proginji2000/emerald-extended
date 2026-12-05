@@ -367,7 +367,7 @@ def ensure_difficulty_patch(tree, patches):
         return False
     if not patches:
         raise ApplyError('le pack utilise des niveaux relatifs : patch %s absent de la copie ; relancer avec '
-                         '--patches <dépôt>/patches/pokeemerald' % ee_quest.DIFFICULTY_PATCH)
+                         '--patches <dépôt>/patches/ee' % ee_quest.DIFFICULTY_PATCH)
     patch = Path(patches) / ee_quest.DIFFICULTY_PATCH
     run(['git', 'apply', '--whitespace=nowarn', patch], tree, 'git apply ' + patch.name)
     return True

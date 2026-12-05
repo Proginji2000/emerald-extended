@@ -261,7 +261,7 @@ def build_parser():
     s = sub.add_parser('apply')
     s.add_argument('pack')
     s.add_argument('--tree', required=True)
-    s.add_argument('--patches', help='patches/pokeemerald du dépôt (patch 0091 si niveaux relatifs)')
+    s.add_argument('--patches', help='patches/ee du dépôt (patch 0091 si niveaux relatifs)')
     s.set_defaults(fn=cmd_apply)
     s = sub.add_parser('build')
     s.add_argument('--tree', required=True)

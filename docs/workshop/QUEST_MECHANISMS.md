@@ -44,7 +44,7 @@ Date : 2 décembre 2026. Relevé sur l'arbre FR préparé (amont `76463dac`, pat
 ## Dresseurs, flags de victoire et difficulté
 
 - Flag de victoire natif = `TRAINER_FLAGS_START + id` (`src/battle_setup.c:1248`, `:1289`) ; 9 emplacements libres après `TRAINERS_COUNT` (`include/constants/opponents.h:863-868`). Chaque dresseur du pack reçoit un ID neuf, donc une clé de victoire distincte des dresseurs vanilla.
-- Niveau relatif `min(100, R+k)` : patch `patches/pokeemerald/0091-ee-relative-trainer-levels.patch` (niveau ≥ 200 = relatif ; lecteurs `src/battle_main.c` création d'équipe, `src/battle_script_commands.c` prime, `src/battle_setup.c` somme des niveaux de transition) ; `special EeComputeDifficultyRef` (médiane des trois plus hauts niveaux non-œufs ; deux membres : moyenne arrondie au supérieur ; aucun : 0 → refus). R est figé dans `VAR_EE_DIFFICULTY_REF` (var native `0x409B`) à l'acceptation, jamais recalculé.
+- Niveau relatif `min(100, R+k)` : patch `patches/ee/0091-ee-relative-trainer-levels.patch` (niveau ≥ 200 = relatif ; lecteurs `src/battle_main.c` création d'équipe, `src/battle_script_commands.c` prime, `src/battle_setup.c` somme des niveaux de transition) ; `special EeComputeDifficultyRef` (médiane des trois plus hauts niveaux non-œufs ; deux membres : moyenne arrondie au supérieur ; aucun : 0 → refus). R est figé dans `VAR_EE_DIFFICULTY_REF` (var native `0x409B`) à l'acceptation, jamais recalculé.
 
 ## Patchs du dépôt pris en compte
 

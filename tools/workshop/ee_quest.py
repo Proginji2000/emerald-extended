@@ -44,7 +44,7 @@ ACTIONS = ('msg', 'ask', 'set', 'clear', 'toggle', 'setvar', 'addvar', 'if', 'ca
            'redraw', 'sound', 'reward', 'battle', 'warp', 'buffer_number', 'buffer_text', 'difficulty_preview',
            'difficulty_freeze', 'hide', 'show', 'move_object', 'stop', 'step')
 SPECIALS = ('DrawWholeMapView', 'EeComputeDifficultyRef')
-RELATIVE_LEVEL_BASE = 200      # patches/pokeemerald/0091-ee-relative-trainer-levels.patch
+RELATIVE_LEVEL_BASE = 200      # patches/ee/0091-ee-relative-trainer-levels.patch
 DIFFICULTY_KEY = 'var:0x0004'  # ID_ALLOCATION.md difficulty_ref
 DIFFICULTY_ALIAS = 'VAR_EE_DIFFICULTY_REF'
 DIFFICULTY_PATCH = '0091-ee-relative-trainer-levels.patch'
