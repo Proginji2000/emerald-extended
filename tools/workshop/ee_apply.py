@@ -195,14 +195,25 @@ def replace_block(path, begin, end, body, anchor=None, before=True):
 def trainer_struct(t, const, charmap):
     name = ee_tree.encode_line(t['name'], charmap) + b'\xff'
     ident = 'sParty_Ee%s' % ''.join(p.capitalize() for p in (t['_pack'] + '_' + t['id']).split('_'))
-    mons = ''.join('    {\n    .iv = 0,\n    .lvl = %d,\n    .species = %s,\n    },\n' % (m['level'], m['species'])
-                   for m in t['party'])
-    party = 'static const struct TrainerMonNoItemDefaultMoves %s[] = {\n%s};\n' % (ident, mons.rstrip(',\n') + '\n')
+    has_item = any('held_item' in mon for mon in t['party'])
+    has_moves = any('moves' in mon for mon in t['party'])
+    mons = ''
+    for mon in t['party']:
+        mons += '    {\n    .iv = %d,\n    .lvl = %d,\n    .species = %s,\n' % (
+            (mon.get('iv', 0) * 255 + 30) // 31, mon['level'], mon['species'])
+        if has_item:
+            mons += '    .heldItem = %s,\n' % mon.get('held_item', 'ITEM_NONE')
+        if has_moves:
+            mons += '    .moves = {%s},\n' % ', '.join(mon['moves'])
+        mons += '    },\n'
+    kind = ('Item' if has_item else 'NoItem') + ('CustomMoves' if has_moves else 'DefaultMoves')
+    macro = ('ITEM' if has_item else 'NO_ITEM') + ('_CUSTOM_MOVES' if has_moves else '_DEFAULT_MOVES')
+    party = 'static const struct TrainerMon%s %s[] = {\n%s};\n' % (kind, ident, mons.rstrip(',\n') + '\n')
     entry = ('    [%s] =\n    {\n        .trainerClass = %s,\n        .encounterMusic_gender = %s,\n'
              '        .trainerPic = %s,\n        .trainerName = {%s},\n        .items = {},\n'
              '        .doubleBattle = FALSE,\n        .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,\n'
-             '        .party = NO_ITEM_DEFAULT_MOVES(%s),\n    },\n') % (
-        const, t['class'], t['music'], t['pic'], ','.join('0x%02X' % b for b in name), ident)
+             '        .party = %s(%s),\n    },\n') % (
+        const, t['class'], t['music'], t['pic'], ','.join('0x%02X' % b for b in name), macro, ident)
     return party, entry
 
 
