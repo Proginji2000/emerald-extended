@@ -8,11 +8,13 @@ import json
 import subprocess
 import sys
 import unittest
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 ee_pack = importlib.import_module('ee_pack')
+ee_quest = importlib.import_module('ee_quest')
 PASSAGE = ROOT / 'examples' / 'passage'
 MAX_CHARS = 30  # même plafond que le pack aube (mesuré 208 px sur l'arbre FR) ; mesure réelle : ee validate --tree
 FLAG_RANGE = (1000256, 1000511)
@@ -23,6 +25,47 @@ TEXT_FLOOR = 1300256
 
 def load_manifest():
     return json.loads((PASSAGE / 'chapter.json').read_text(encoding='utf-8'))
+
+
+class PassageTrapdoor(unittest.TestCase):
+    def test_closed_tile_preserves_walkable_elevation_when_opened(self):
+        pack = ee_pack.load(PASSAGE / 'pack_v2.json')
+        m = next(m for m in pack['maps'] if m['name'] == 'EeOuvrage')
+        warp = next(w for w in m['warps'] if w['id'] == 'trappe')
+        self.assertEqual((warp['x'], warp['y']), (22, 10))
+        closed = m['legend'][m['rows'][10][22]]
+        self.assertEqual((closed['metatile'], closed['collision'], closed['elevation']), (368, 1, 3))
+        rule = next(r for r in m['tile_rules'] if r['if'] == {'flag': 'drained'})
+        opened_char = next(ch for x, y, ch in rule['set'] if (x, y) == (22, 10))
+        opened = m['legend'][opened_char]
+        self.assertEqual((opened['metatile'], opened['collision'], opened['elevation']), (575, 0, 3))
+        for x, y in ((22, 9), (21, 10)):
+            self.assertEqual(m['legend'][m['rows'][y][x]]['elevation'], closed['elevation'])
+        trainers = {t['id']: 'TRAINER_TEST' for t in m['trainers']}
+        scripts = ee_quest.map_scripts(pack, m, ee_quest.Names(pack),
+                                       dict(ee_quest.map_ctx(pack), rewards=[]), trainers)
+        self.assertIn('setmetatile 22, 10, 575, FALSE', scripts)
+
+
+class PassageNpcHints(unittest.TestCase):
+    def test_hints_do_not_disclose_valve_roles_or_settings(self):
+        manifest = {d['id']: d['boxes'] for d in load_manifest()['dialogues']}
+        legacy = ee_pack.load(PASSAGE / 'pack.json')['dialogues']
+        current = ee_pack.load(PASSAGE / 'pack_v2.json')['dialogues']
+        technician = current['technicien']
+        pages = [manifest['ee.pilote.dlg.habitante'],
+                 manifest['ee.pilote.dlg.technicien'], legacy['technicien'],
+                 current['habitante'], technician['default']]
+        pages.extend(variant['pages'] for variant in technician['variants'])
+        # Rôles hydrauliques et consignes de réglage, sans viser les panneaux.
+        forbidden = ('role', 'arrivee', 'derivation', 'decharge',
+                     'fermee', 'ouverte', 'ecouler', 'solution')
+        for dialogue in pages:
+            text = ' '.join(line for box in dialogue for line in box).casefold()
+            text = ''.join(c for c in unicodedata.normalize('NFD', text)
+                           if unicodedata.category(c) != 'Mn')
+            for word in forbidden:
+                self.assertNotIn(word, text, text)
 
 
 class PassageLegacyPack(unittest.TestCase):

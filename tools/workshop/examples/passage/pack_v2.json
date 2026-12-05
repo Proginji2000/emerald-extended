@@ -534,7 +534,7 @@
           "name": "trappe noyée (fermée)",
           "metatile": 368,
           "collision": 1,
-          "elevation": 1
+          "elevation": 3
         },
         "L": {
           "name": "échelle de la trappe (warp)",
@@ -1689,8 +1689,8 @@
         "Maintenant, on fait le tour !"
       ],
       [
-        "Les repères près de l'eau",
-        "en disent plus que moi."
+        "Les formes près de l'eau ?",
+        "Elles parlent moins que moi !"
       ]
     ],
     "technicien": {
@@ -1728,8 +1728,8 @@
           "que l'ouvrage s'est déréglé."
         ],
         [
-          "Les trois repères expliquent",
-          "le rôle de chaque vanne."
+          "Regarde les formes près de",
+          "l'eau. Mes bottes confirment !"
         ]
       ]
     },
