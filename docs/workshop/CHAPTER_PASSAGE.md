@@ -26,7 +26,7 @@ Mesuré dans l'arbre FR (`src/data/region_map/region_map_entries.h:10,16`) : `MA
 | Route R `EePassage` 30 × 20 | technicien (variantes par étape), assistante (carnet), panneau (variante), repère A, T1 Campeur MATHIS (+3), T3 Pique-niqueuse SOLENE (+5), bouche de D (14,8) = warp |
 | Ouvrage D `EeOuvrage` 24 × 14 | deux niveaux réels : sol bas (élév. 3), plateaux et passerelle haute (élév. 4, pont au milieu élév. 15), escaliers (élév. 0) ; T2 Expert HUGO (+4) sur la passerelle (objet élév. 4) ; repères B, C ; 3 commandes de vannes ; trappe (22,10) |
 | Annexe `EeAnnexe` 12 × 7 | appareil (relevé unique, étape 4), échelle vers D, sortie de décharge à sens unique vers la bouche de D |
-| Énigme | masque `vannes` (A bit 0) ; solution unique `110` après observations `111` ; verrou `drained` ; drainage : trappe en échelle + passage bas (y 11–12) |
+| Énigme | masque `vannes` (A bit 0) ; solution unique `110`, écrite C-B-A (C à gauche) : A fermée, B ouverte, C ouverte, ce que disent les repères A (« l'arrivée doit être fermée »), B (« la dérivation reste ouverte ») et C (« la décharge doit s'écouler »), vérifié sur appareil le 2026-12-04 ; observations `111` ; verrou `drained` ; drainage : trappe en échelle + passage bas (y 11–12) |
 | Journal | carnet (étapes 0–5) lu auprès de l'assistante |
 | Récompense | `reward` unique gardée par `reported`, contenu = annotation de carnet « Relevé du passage » (`carnet_5`), aucun objet ni Pokémon |
 | Clés | flags `0x0100–0x010A`, vars `0x0100–0x0101` (+ `difficulty_ref` = `var:0x0004`) ; aucun recouvrement avec `quest_demo` (`0x0150+`) |
@@ -59,3 +59,13 @@ RECOMMANDATION : poursuivre l'analyse du plantage puis effectuer la recette cons
 - Entrée par warp : fondu, puis arrivée en (1, y) ; retour en Rosyères (19, y), sur une case déclencheur (pas de redéclenchement à l'arrivée, à vérifier en jeu). Le bord est de Rosyères reste visuellement une haie (pas de chemin continu).
 - Relief voxel : rendu plat (aucune entrée `relief_fixes` pour les nouvelles cartes) ; la passerelle n'a pas de hauteur visible en voxel.
 - Visuel : le plateau haut de D réutilise la metatile de roche 529 (même image que les parois) ; lisibilité à juger.
+
+
+## Dialogue de victoire de HUGO (EeOuvrage, 11,2) — transcription de référence
+
+Relevé sur appareil (APK propre 0.5.0.4, captures v12 et v13 du 2026-12-04), source `pack_v2.json` (`t2_defaite`, `t2_apres`) :
+
+1. Défaite (`t2_defaite`) : « Bon, tu sais t'y prendre. » / « Inspecte, mais prudemment. »
+2. Après le combat (`t2_apres`, en parlant à HUGO) : « Les commandes sont en bas, » / « à l'est. Prudence. »
+
+Les deux boîtes sont distinctes : la première suit le combat, la seconde est la réplique ordinaire. `chapter.json` ne porte que la première (`ee.pilote.dlg.t2_defaite`) ; `t2_apres` n'y figure pas (écart documenté, sans effet sur le jeu).
