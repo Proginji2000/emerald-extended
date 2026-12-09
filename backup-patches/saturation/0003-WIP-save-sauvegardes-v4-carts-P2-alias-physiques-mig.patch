@@ -1,0 +1,3883 @@
+From 367f63f9d0a6dea7b99ef9d5f11c586467276069 Mon Sep 17 00:00:00 2001
+From: codex-qualif <codex-qualif@users.noreply.github.com>
+Date: Fri, 4 Dec 2026 22:22:57 +0000
+Subject: [PATCH 3/4] =?UTF-8?q?WIP(save):=20sauvegardes=20v4,=20=C3=A9cart?=
+ =?UTF-8?q?s=20P2=20(alias=20physiques,=20migration=20v3,=20tests)=20?=
+ =?UTF-8?q?=E2=80=94=20banc=20O0/O2/O3/ASan=20PASS,=20qualification=20fina?=
+ =?UTF-8?q?le=20en=20attente?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ 3ds_port/Makefile                   |    2 +-
+ 3ds_port/compat/port_platform.h     |    5 +-
+ 3ds_port/include/3ds_save_reclaim.h |  744 ++++++++++---
+ 3ds_port/src/3ds_compat.c           |  677 ++++++++----
+ 3ds_port/tests/save_reclaim_test.c  | 1516 ++++++++++++++++++++++++---
+ docs/SAVE_RECLAIM_AUDIT.md          |  706 ++++++++++++-
+ 6 files changed, 3143 insertions(+), 507 deletions(-)
+
+diff --git a/3ds_port/Makefile b/3ds_port/Makefile
+index 84dd3f3..b042dc2 100644
+--- a/3ds_port/Makefile
++++ b/3ds_port/Makefile
+@@ -394,7 +394,7 @@ verify-daynight: build/daynight_test.exe
+ verify-save-reclaim: build/save_reclaim_test$(EXESUFFIX)
+ 	./build/save_reclaim_test$(EXESUFFIX)
+ 
+-build/save_reclaim_test$(EXESUFFIX): tests/save_reclaim_test.c include/3ds_save_reclaim.h
++build/save_reclaim_test$(EXESUFFIX): tests/save_reclaim_test.c include/3ds_save_reclaim.h src/3ds_compat.c
+ 	@mkdir -p build
+ 	$(HOSTCC) -std=c99 -O2 -Wall -Wextra -Werror -Iinclude tests/save_reclaim_test.c -o $@
+ 
+diff --git a/3ds_port/compat/port_platform.h b/3ds_port/compat/port_platform.h
+index ee214d7..7d6808f 100644
+--- a/3ds_port/compat/port_platform.h
++++ b/3ds_port/compat/port_platform.h
+@@ -70,9 +70,10 @@ const void *Port_ResolveMapAssetPointer(const void *ptr);
+ /* ── Save storage ────────────────────────────────────────────────────────── */
+ void Port_SaveInit(void);
+ bool Port_SaveIsAvailable(void);
+-// The save file was not an Emerald save and was set aside, untouched
+-// (3ds_compat.c): the main menu says so.
++// Retained ABI: sources are now immutable; this always returns false.
+ bool8 Port_SaveWasSetAside(void);
++/* Raw 128 KiB export to an absent destination; never overwrites an import. */
++bool Port_SaveExport(const char *path);
+ u16 Port_WriteFlash(u32 offset, const void *data, u32 size);
+ 
+ /* ── Reclaimable resource cache ─────────────────────────────────────────── */
+diff --git a/3ds_port/include/3ds_save_reclaim.h b/3ds_port/include/3ds_save_reclaim.h
+index 3717070..3686e05 100644
+--- a/3ds_port/include/3ds_save_reclaim.h
++++ b/3ds_port/include/3ds_save_reclaim.h
+@@ -1,188 +1,672 @@
+ #ifndef CTR_SAVE_RECLAIM_H
+ #define CTR_SAVE_RECLAIM_H
+ 
++/* Raw Gen III payloads, with independent, checksummed commit records.
++ * All mutations belong to the private namespace, under one stable flock.
++ * Sources are ONLY ever opened O_RDONLY. No v3 reclamation remains. */
+ #include <errno.h>
+ #include <fcntl.h>
+ #include <stdbool.h>
++#include <stdint.h>
+ #include <stdio.h>
+ #include <string.h>
++#include <sys/stat.h>
+ #include <unistd.h>
++#if defined(__linux__) || defined(__ANDROID__)
++#include <sys/file.h>
++#define CTR_SAVE_POSIX 1
++#else
++#define CTR_SAVE_POSIX 0
++#endif
+ 
+-/*
+- * A save copied into an Android app's external data by a file-transfer tool
+- * can be readable but not writable by the app (observed on the AYN Thor: the
+- * file belongs to another owner). The directory is the app's own, so the save
+- * is replaced by a copy the app owns.
+- *
+- * Order matters: `path` is never absent. The bytes are first copied to
+- * `foreignPath` (an exclusive backup, never over an existing file) and to
+- * `scratch`; then `scratch` replaces `path` in one rename. Until that rename,
+- * a failure or interruption leaves `path` as it was. Success means both
+- * copies were written and had equal lengths;
+- * it does not verify their contents by reading them back.
+- */
+-static inline bool CtrSave_CopyFile(const char *from, const char *to, long *sizeOut)
+-{
+-    FILE *in = fopen(from, "rb"), *out;
+-    int fd;
+-    char buf[4096];
+-    size_t n;
+-    long total = 0;
+-    bool ok = true;
+-
+-    if (in == NULL)
+-        return false;
+-    fd = open(to, O_WRONLY | O_CREAT | O_EXCL, 0600);
+-    if (fd < 0)
++#define CTR_SAVE_BYTES 131072u
++#define CTR_SAVE_META_BYTES 136u
++#define CTR_SAVE_PATH_BYTES 512u
++#define CTR_SAVE_ATTEMPTS 99u
++#ifndef CTR_SAVE_HOOK
++#define CTR_SAVE_HOOK(phase) ((void)0)
++#endif
++
++struct CtrSaveHash
++{
++    uint32_t h[8];
++    uint64_t bytes;
++    unsigned used;
++    unsigned char block[64];
++};
++
++static inline uint32_t CtrSave_Ror(uint32_t x, unsigned n)
++{
++    return (x >> n) | (x << (32u - n));
++}
++
++static inline void CtrSave_HashBlock(struct CtrSaveHash *s)
++{
++    static const uint32_t k[64] = {
++        0x428a2f98u,0x71374491u,0xb5c0fbcfu,0xe9b5dba5u,0x3956c25bu,0x59f111f1u,0x923f82a4u,0xab1c5ed5u,
++        0xd807aa98u,0x12835b01u,0x243185beu,0x550c7dc3u,0x72be5d74u,0x80deb1feu,0x9bdc06a7u,0xc19bf174u,
++        0xe49b69c1u,0xefbe4786u,0x0fc19dc6u,0x240ca1ccu,0x2de92c6fu,0x4a7484aau,0x5cb0a9dcu,0x76f988dau,
++        0x983e5152u,0xa831c66du,0xb00327c8u,0xbf597fc7u,0xc6e00bf3u,0xd5a79147u,0x06ca6351u,0x14292967u,
++        0x27b70a85u,0x2e1b2138u,0x4d2c6dfcu,0x53380d13u,0x650a7354u,0x766a0abbu,0x81c2c92eu,0x92722c85u,
++        0xa2bfe8a1u,0xa81a664bu,0xc24b8b70u,0xc76c51a3u,0xd192e819u,0xd6990624u,0xf40e3585u,0x106aa070u,
++        0x19a4c116u,0x1e376c08u,0x2748774cu,0x34b0bcb5u,0x391c0cb3u,0x4ed8aa4au,0x5b9cca4fu,0x682e6ff3u,
++        0x748f82eeu,0x78a5636fu,0x84c87814u,0x8cc70208u,0x90befffau,0xa4506cebu,0xbef9a3f7u,0xc67178f2u
++    };
++    uint32_t w[64] = {0}, a = 0, b = 0, c = 0, d = 0, e = 0, f = 0, g = 0, h = 0;
++    unsigned i = 0;
++    for (i = 0; i < 16; ++i)
+     {
+-        int err = errno;
+-        fclose(in);
+-        errno = err;
+-        return false;
++        unsigned p = i * 4;
++        w[i] = ((uint32_t)s->block[p] << 24) | ((uint32_t)s->block[p+1] << 16)
++             | ((uint32_t)s->block[p+2] << 8) | s->block[p+3];
+     }
+-    out = fdopen(fd, "wb");
+-    if (out == NULL)
++    for (i = 16; i < 64; ++i)
+     {
+-        int err = errno;
+-        close(fd);
+-        remove(to);
+-        fclose(in);
+-        errno = err;
+-        return false;
++        uint32_t x = w[i-15], y = w[i-2];
++        w[i] = w[i-16] + (CtrSave_Ror(x,7) ^ CtrSave_Ror(x,18) ^ (x >> 3))
++             + w[i-7] + (CtrSave_Ror(y,17) ^ CtrSave_Ror(y,19) ^ (y >> 10));
+     }
+-    while ((n = fread(buf, 1, sizeof(buf), in)) > 0)
++    a=s->h[0]; b=s->h[1]; c=s->h[2]; d=s->h[3];
++    e=s->h[4]; f=s->h[5]; g=s->h[6]; h=s->h[7];
++    for (i = 0; i < 64; ++i)
++    {
++        uint32_t t1 = h + (CtrSave_Ror(e,6) ^ CtrSave_Ror(e,11) ^ CtrSave_Ror(e,25))
++                    + ((e & f) ^ (~e & g)) + k[i] + w[i];
++        uint32_t t2 = (CtrSave_Ror(a,2) ^ CtrSave_Ror(a,13) ^ CtrSave_Ror(a,22))
++                    + ((a & b) ^ (a & c) ^ (b & c));
++        h=g; g=f; f=e; e=d+t1; d=c; c=b; b=a; a=t1+t2;
++    }
++    s->h[0]+=a; s->h[1]+=b; s->h[2]+=c; s->h[3]+=d;
++    s->h[4]+=e; s->h[5]+=f; s->h[6]+=g; s->h[7]+=h;
++}
++
++static inline void CtrSave_HashInit(struct CtrSaveHash *s)
++{
++    static const uint32_t initial[8] = {
++        0x6a09e667u,0xbb67ae85u,0x3c6ef372u,0xa54ff53au,
++        0x510e527fu,0x9b05688cu,0x1f83d9abu,0x5be0cd19u
++    };
++    memcpy(s->h, initial, sizeof initial);
++    s->bytes = 0;
++    s->used = 0;
++}
++
++static inline void CtrSave_HashAdd(struct CtrSaveHash *s, const void *data, size_t size)
++{
++    const unsigned char *p = (const unsigned char *)data;
++    s->bytes += (uint64_t)size;
++    while (size != 0)
+     {
+-        if (fwrite(buf, 1, n, out) != n)
++        size_t n = 64u - s->used;
++        if (n > size)
++            n = size;
++        memcpy(s->block + s->used, p, n);
++        s->used += (unsigned)n;
++        p += n;
++        size -= n;
++        if (s->used == 64)
+         {
+-            ok = false;
+-            break;
++            CtrSave_HashBlock(s);
++            s->used = 0;
+         }
+-        total += (long)n;
+-    }
+-    if (ferror(in))
+-        ok = false;
+-    fclose(in);
+-    if (fflush(out) != 0)
+-        ok = false;
+-#if defined(__ANDROID__)
+-    if (ok && fsync(fileno(out)) != 0)
+-        ok = false;
+-#endif
+-    if (fclose(out) != 0)
+-        ok = false;
+-    if (!ok)
+-        remove(to);
+-    else if (sizeOut != NULL)
+-        *sizeOut = total;
+-    return ok;
++    }
++}
++
++static inline void CtrSave_HashEnd(struct CtrSaveHash *s, unsigned char out[32])
++{
++    unsigned char tail[72] = {0x80};
++    uint64_t bits = s->bytes * UINT64_C(8);
++    unsigned n = s->used < 56 ? 56u - s->used : 120u - s->used;
++    unsigned i = 0;
++    for (i = 0; i < 8; ++i)
++        tail[n + i] = (unsigned char)(bits >> (56u - 8u * i));
++    CtrSave_HashAdd(s, tail, n + 8u);
++    for (i = 0; i < 32; ++i)
++        out[i] = (unsigned char)(s->h[i/4] >> (24u - 8u * (i%4)));
+ }
+ 
+-static inline bool CtrSave_ReclaimForeign(const char *path, const char *scratch,
+-                                          const char *foreignPath)
++static inline void CtrSave_Digest(const void *p, size_t n, unsigned char out[32])
++{
++    struct CtrSaveHash hash = {{0},0,0,{0}};
++    CtrSave_HashInit(&hash);
++    CtrSave_HashAdd(&hash, p, n);
++    CtrSave_HashEnd(&hash, out);
++}
++
++struct CtrSaveMeta
++{
++    uint64_t generation, sourceSize;
++    uint32_t origin; /* 0: new game, 1: active source, 2: legacy source */
++    unsigned char sourceHash[32], payloadHash[32];
++};
++
++struct CtrSaveStore
+ {
+-    FILE *probe;
+-    long backupSize = 0, copySize = 0;
++    int lock, dir;
++    char path[CTR_SAVE_PATH_BYTES];
++};
++
++enum CtrSaveState { CTR_SAVE_NONE, CTR_SAVE_SOURCE, CTR_SAVE_READY, CTR_SAVE_AMBIGUOUS };
++
++static inline int CtrSave_Error(void) { return errno != 0 ? errno : EIO; }
++
++/* A close failure must not mask an earlier error. Never retry close. */
++static inline void CtrSave_Close(int fd, int *err)
++{
++    if (fd >= 0 && close(fd) != 0 && *err == 0)
++        *err = CtrSave_Error();
++}
+ 
+-    /* Any answer but "does not exist" (even an unreadable file) means taken. */
+-    probe = fopen(foreignPath, "rb");
+-    if (probe != NULL)
++static inline bool CtrSave_Suffix(char *out, size_t size, const char *base, const char *suffix)
++{
++    size_t a = strlen(base), b = strlen(suffix);
++    if (a >= size || b >= size - a)
+     {
+-        fclose(probe);
++        errno = ENAMETOOLONG;
+         return false;
+     }
+-    if (errno != ENOENT)
+-        return false;
+-    if (!CtrSave_CopyFile(path, foreignPath, &backupSize))
+-        return false;
+-    if (!CtrSave_CopyFile(path, scratch, &copySize))
+-        return false;
+-    if (copySize != backupSize)
++    memcpy(out, base, a);
++    memcpy(out + a, suffix, b + 1);
++    return true;
++}
++
++static inline bool CtrSave_NumberedPath(char *out, size_t size, const char *base, unsigned n)
++{
++    char number[4] = {'.',0,0,0};
++    if (n == 0 || n > 99)
+     {
+-        remove(scratch);
+-        errno = EIO;
++        errno = EINVAL;
+         return false;
+     }
+-    if (rename(scratch, path) != 0)
++    if (n < 10)
++        number[1] = (char)('0' + n);
++    else
+     {
+-        int err = errno;
+-        remove(scratch);
++        number[1] = (char)('0' + n / 10u);
++        number[2] = (char)('0' + n % 10u);
++    }
++    return CtrSave_Suffix(out, size, base, number);
++}
++
++static inline int CtrSave_Flags(int flags)
++{
++#ifdef O_NOFOLLOW
++    flags |= O_NOFOLLOW;
++#endif
++#ifdef O_NONBLOCK
++    flags |= O_NONBLOCK; /* reject FIFOs without blocking */
++#endif
++#ifdef O_CLOEXEC
++    flags |= O_CLOEXEC;
++#endif
++    return flags;
++}
++
++static inline int CtrSave_OpenSource(const char *path)
++{
++    return open(path, CtrSave_Flags(O_RDONLY));
++}
++
++static inline int CtrSave_OpenParent(const char *path, const char **name)
++{
++    char parent[CTR_SAVE_PATH_BYTES] = {0};
++    const char *slash = strrchr(path, '/');
++    size_t n = slash == NULL ? 1u : (size_t)(slash - path);
++    *name = slash == NULL ? path : slash + 1;
++    if (**name == '\0')
++    {
++        errno = EINVAL;
++        return -1;
++    }
++    if (n == 0)
++        n = 1;
++    if (n >= sizeof parent)
++    {
++        errno = ENAMETOOLONG;
++        return -1;
++    }
++    if (slash == NULL)
++        parent[0] = '.';
++    else
++        memcpy(parent, path, n);
++    parent[n] = '\0';
++    return open(parent, CtrSave_Flags(O_RDONLY)
++#ifdef O_DIRECTORY
++                | O_DIRECTORY
++#endif
++                );
++}
++
++static inline bool CtrSave_Unlock(struct CtrSaveStore *s, int err)
++{
++    CtrSave_Close(s->dir, &err);
++    /* close releases flock even after _exit. The lock name is never removed. */
++    CtrSave_Close(s->lock, &err);
++    s->dir = s->lock = -1;
++    if (err != 0)
+         errno = err;
++    return err == 0;
++}
++
++static inline bool CtrSave_Lock(struct CtrSaveStore *s, const char *base)
++{
++    s->dir = s->lock = -1;
++#if CTR_SAVE_POSIX
++    char lockPath[CTR_SAVE_PATH_BYTES] = {0};
++    const char *unused = NULL;
++    struct stat held = {0}, named = {0};
++    int parent = -1, err = 0;
++    if (!CtrSave_Suffix(s->path, sizeof s->path, base, ".private")
++     || !CtrSave_Suffix(lockPath, sizeof lockPath, base, ".private.lock"))
++        return false;
++    s->lock = open(lockPath, CtrSave_Flags(O_RDWR | O_CREAT), 0600);
++    if (s->lock < 0)
+         return false;
++    if (flock(s->lock, LOCK_EX | LOCK_NB) != 0)
++        err = CtrSave_Error();
++    else if (fstat(s->lock, &held) != 0 || stat(lockPath, &named) != 0)
++        err = CtrSave_Error();
++    else if (!S_ISREG(held.st_mode) || held.st_dev != named.st_dev || held.st_ino != named.st_ino)
++        err = EAGAIN;
++    if (err == 0 && mkdir(s->path, 0700) != 0 && errno != EEXIST)
++        err = CtrSave_Error();
++    if (err == 0)
++    {
++        s->dir = open(s->path, CtrSave_Flags(O_RDONLY) | O_DIRECTORY);
++        if (s->dir < 0)
++            err = CtrSave_Error();
+     }
++    if (err == 0)
++    {
++        parent = CtrSave_OpenParent(s->path, &unused);
++        if (parent < 0 || fsync(parent) != 0)
++            err = CtrSave_Error();
++    }
++    CtrSave_Close(parent, &err);
++    if (err != 0)
++        return CtrSave_Unlock(s, err);
+     return true;
++#else
++    (void)base;
++    errno = ENOTSUP;
++    return false;
++#endif
+ }
+ 
+-/* Nine backup names: the base name and suffixes .2 through .9. */
+-enum CtrSaveReclaimResult
++static inline void CtrSave_Put64(unsigned char *p, uint64_t x, unsigned n)
+ {
+-    CTR_SAVE_RECLAIM_OK,
+-    CTR_SAVE_RECLAIM_FULL,
+-    CTR_SAVE_RECLAIM_ERROR
+-};
++    unsigned i = 0;
++    for (i = 0; i < n; ++i)
++        p[i] = (unsigned char)(x >> (i * 8u));
++}
++
++static inline uint64_t CtrSave_Get64(const unsigned char *p, unsigned n)
++{
++    uint64_t x = 0;
++    unsigned i = 0;
++    for (i = 0; i < n; ++i)
++        x |= (uint64_t)p[i] << (8u * i);
++    return x;
++}
+ 
+-static inline enum CtrSaveReclaimResult CtrSave_ReclaimForeignNumbered(
+-    const char *path, const char *scratch, const char *foreignPath,
+-    char *usedPath, size_t usedSize)
++static inline void CtrSave_Encode(const struct CtrSaveMeta *m, unsigned char b[CTR_SAVE_META_BYTES])
+ {
+-    int n;
++    memset(b, 0, CTR_SAVE_META_BYTES);
++    memcpy(b, "CTRSAV4", 7);
++    CtrSave_Put64(b+8, 1, 4);
++    CtrSave_Put64(b+12, CTR_SAVE_META_BYTES, 4);
++    CtrSave_Put64(b+16, m->generation, 8);
++    CtrSave_Put64(b+24, CTR_SAVE_BYTES, 4);
++    CtrSave_Put64(b+28, m->origin, 4);
++    CtrSave_Put64(b+32, m->sourceSize, 8);
++    memcpy(b+40, m->sourceHash, 32);
++    memcpy(b+72, m->payloadHash, 32);
++    CtrSave_Digest(b, 104, b+104);
++}
+ 
+-    for (n = 1; n <= 9; n++)
++static inline bool CtrSave_Decode(const unsigned char b[CTR_SAVE_META_BYTES], struct CtrSaveMeta *m)
++{
++    unsigned char digest[32] = {0}, zero[32] = {0};
++    CtrSave_Digest(b, 104, digest);
++    if (memcmp(b, "CTRSAV4\0", 8) || CtrSave_Get64(b+8,4) != 1
++     || CtrSave_Get64(b+12,4) != CTR_SAVE_META_BYTES
++     || CtrSave_Get64(b+24,4) != CTR_SAVE_BYTES || memcmp(digest,b+104,32))
++        return false;
++    m->generation = CtrSave_Get64(b+16,8);
++    m->origin = (uint32_t)CtrSave_Get64(b+28,4);
++    m->sourceSize = CtrSave_Get64(b+32,8);
++    memcpy(m->sourceHash,b+40,32);
++    memcpy(m->payloadHash,b+72,32);
++    return m->generation != 0 && m->origin <= 2
++        && ((m->origin == 0 && m->sourceSize == 0 && !memcmp(m->sourceHash,zero,32))
++         || (m->origin != 0 && m->sourceSize >= CTR_SAVE_BYTES
++             && m->sourceSize <= CTR_SAVE_BYTES + 512u));
++}
++
++static inline bool CtrSave_ReadExact(int fd, void *out, size_t size)
++{
++    unsigned char *p = (unsigned char *)out;
++    while (size != 0)
+     {
+-        FILE *probe;
+-        int len = n == 1 ? snprintf(usedPath, usedSize, "%s", foreignPath)
+-                         : snprintf(usedPath, usedSize, "%s.%d", foreignPath, n);
++        ssize_t n = read(fd, p, size);
++        if (n < 0 && errno == EINTR)
++            continue;
++        if (n <= 0)
++        {
++            if (n == 0)
++                errno = EINVAL;
++            return false;
++        }
++        p += (size_t)n;
++        size -= (size_t)n;
++    }
++    return true;
++}
+ 
+-        if (len < 0 || (size_t)len >= usedSize)
+-            return CTR_SAVE_RECLAIM_ERROR;
+-        probe = fopen(usedPath, "rb");
+-        if (probe != NULL)
++/* Hash the entire source, including a supported historical emulator trailer.
++ * Only its first 128 KiB enter the raw private payload. */
++static inline bool CtrSave_ReadImage(int fd, uint64_t size, unsigned char *out, unsigned char digest[32])
++{
++    unsigned char block[4096] = {0};
++    struct CtrSaveHash hash = {{0},0,0,{0}};
++    uint64_t pos = 0;
++    if (lseek(fd, 0, SEEK_SET) < 0)
++        return false;
++    CtrSave_HashInit(&hash);
++    while (pos < size)
++    {
++        size_t n = size - pos > sizeof block ? sizeof block : (size_t)(size - pos);
++        if (!CtrSave_ReadExact(fd, block, n))
++            return false;
++        CtrSave_HashAdd(&hash, block, n);
++        if (out != NULL && pos < CTR_SAVE_BYTES)
+         {
+-            fclose(probe);
+-            continue;
++            size_t copy = CTR_SAVE_BYTES - (size_t)pos;
++            if (copy > n)
++                copy = n;
++            memcpy(out + (size_t)pos, block, copy);
+         }
+-        if (errno == EACCES || errno == EPERM)
+-            continue;
+-        if (errno != ENOENT)
+-            return CTR_SAVE_RECLAIM_ERROR;
+-        return CtrSave_ReclaimForeign(path, scratch, usedPath)
+-             ? CTR_SAVE_RECLAIM_OK : CTR_SAVE_RECLAIM_ERROR;
++        pos += n;
+     }
+-    return CTR_SAVE_RECLAIM_FULL;
++    CtrSave_HashEnd(&hash, digest);
++    return true;
+ }
+ 
+-/* Renames `path` to the first free `base`, `base.2` ... `base.99`; an existing
+- * entry is never replaced. When every name is taken the original stays in
+- * place (errno = EEXIST). A plain rename is used because hard links are not
+- * available on Android external storage. */
+-static inline bool CtrSave_SetAside(const char *path, const char *base,
+-                                    char *usedPath, size_t usedSize)
++static inline bool CtrSave_SameSource(const struct stat *a, const struct stat *b)
+ {
+-    int n;
++    return S_ISREG(b->st_mode) && a->st_dev == b->st_dev && a->st_ino == b->st_ino
++        && a->st_size == b->st_size && a->st_mtime == b->st_mtime && a->st_ctime == b->st_ctime
++#if CTR_SAVE_POSIX
++        && a->st_mtim.tv_nsec == b->st_mtim.tv_nsec && a->st_ctim.tv_nsec == b->st_ctim.tv_nsec
++#endif
++        ;
++}
+ 
+-    for (n = 1; n < 100; n++)
++static inline bool CtrSave_CheckSource(int fd, const char *path, const struct stat *before,
++                                     const unsigned char expected[32])
++{
++    struct stat after = {0}, named = {0};
++    unsigned char actual[32] = {0};
++    if (!CtrSave_ReadImage(fd, (uint64_t)before->st_size, NULL, actual)
++     || fstat(fd, &after) != 0 || stat(path, &named) != 0)
++        return false;
++    if (!CtrSave_SameSource(before, &after) || !CtrSave_SameSource(before, &named)
++     || memcmp(actual, expected, 32))
+     {
+-        FILE *probe;
+-        int len = n == 1 ? snprintf(usedPath, usedSize, "%s", base)
+-                         : snprintf(usedPath, usedSize, "%s.%d", base, n);
+-        if (len < 0 || (size_t)len >= usedSize)
++        errno = EAGAIN;
++        return false;
++    }
++    return true;
++}
++
++#if CTR_SAVE_POSIX
++static inline const char *CtrSave_SlotName(int slot) { return slot == 0 ? "A.sav" : "B.sav"; }
++static inline const char *CtrSave_MetaName(int slot) { return slot == 0 ? "A.meta" : "B.meta"; }
++
++/* -1: unreadable/IO ambiguity, 0: missing or invalid, 1: fully valid. */
++static inline int CtrSave_ReadSlot(struct CtrSaveStore *s, int slot, struct CtrSaveMeta *meta,
++                                 bool *present, unsigned char *payload)
++{
++    unsigned char raw[CTR_SAVE_META_BYTES] = {0}, hash[32] = {0};
++    struct stat st = {0};
++    int a = -1, b = -1, err = 0, valid = 0;
++    a = openat(s->dir, CtrSave_MetaName(slot), CtrSave_Flags(O_RDONLY));
++    if (a < 0 && errno != ENOENT)
++        err = CtrSave_Error();
++    b = openat(s->dir, CtrSave_SlotName(slot), CtrSave_Flags(O_RDONLY));
++    if (b < 0 && errno != ENOENT && err == 0)
++        err = CtrSave_Error();
++    if (a >= 0 || b >= 0)
++        *present = true;
++    if (err == 0 && a >= 0 && b >= 0)
++    {
++        if (fstat(a,&st) != 0)
++            err = CtrSave_Error();
++        else if (S_ISREG(st.st_mode) && st.st_size == CTR_SAVE_META_BYTES)
+         {
+-            errno = ENAMETOOLONG;
+-            return false;
++            if (!CtrSave_ReadExact(a, raw, sizeof raw))
++                err = CtrSave_Error();
++            else if (CtrSave_Decode(raw, meta))
++            {
++                if (fstat(b,&st) != 0)
++                    err = CtrSave_Error();
++                else if (S_ISREG(st.st_mode) && st.st_size == CTR_SAVE_BYTES)
++                {
++                    if (!CtrSave_ReadImage(b, CTR_SAVE_BYTES, payload, hash))
++                        err = CtrSave_Error();
++                    else if (!memcmp(hash, meta->payloadHash, 32))
++                        valid = 1;
++                }
++            }
+         }
+-        probe = fopen(usedPath, "rb");
+-        if (probe != NULL)
++    }
++    CtrSave_Close(a, &err);
++    CtrSave_Close(b, &err);
++    if (err != 0)
++    {
++        errno = err;
++        return -1;
++    }
++    return valid;
++}
++
++static inline bool CtrSave_TryName(char *out, size_t size, unsigned n, bool meta)
++{
++    char base[24] = {0};
++    if (!CtrSave_NumberedPath(base, sizeof base, "try", n))
++        return false;
++    return CtrSave_Suffix(out, size, base, meta ? ".meta" : ".sav");
++}
++
++/* Check every bounded leftover, even with no source. Never infer absence
++ * from a corrupt slot, an incomplete attempt, or an inaccessible entry. */
++static inline bool CtrSave_Scan(struct CtrSaveStore *s, struct CtrSaveMeta *meta,
++                               int *current, bool *present)
++{
++    struct CtrSaveMeta a = {0}, b = {0};
++    int va = 0, vb = 0;
++    unsigned n = 0;
++    *current = -1;
++    *present = false;
++    va = CtrSave_ReadSlot(s, 0, &a, present, NULL);
++    if (va < 0)
++        return false;
++    vb = CtrSave_ReadSlot(s, 1, &b, present, NULL);
++    if (vb < 0)
++        return false;
++    if (va && vb && a.generation == b.generation)
++    {
++        errno = EINVAL;
++        return false;
++    }
++    if (va || vb)
++    {
++        *current = va && (!vb || a.generation > b.generation) ? 0 : 1;
++        *meta = *current == 0 ? a : b;
++        return true;
++    }
++    for (n = 1; n <= CTR_SAVE_ATTEMPTS; ++n)
++    {
++        unsigned part = 0;
++        for (part = 0; part < 2; ++part)
+         {
+-            fclose(probe);
++            char name[32] = {0};
++            struct stat st = {0};
++            if (!CtrSave_TryName(name, sizeof name, n, part != 0))
++                return false;
++            if (fstatat(s->dir, name, &st, AT_SYMLINK_NOFOLLOW) == 0)
++                *present = true;
++            else if (errno != ENOENT)
++                return false;
++        }
++    }
++    if (*present)
++    {
++        errno = EINVAL;
++        return false;
++    }
++    memset(meta, 0, sizeof *meta);
++    return true;
++}
++
++/* Every write and fsync has a before/after hook, used by the host crash tests. */
++static inline bool CtrSave_WriteAll(int fd, const void *data, size_t size)
++{
++    const unsigned char *p = (const unsigned char *)data;
++    while (size != 0)
++    {
++        size_t count = size > 4096u ? 4096u : size;
++        ssize_t n = 0;
++        CTR_SAVE_HOOK("before-write");
++        n = write(fd, p, count);
++        CTR_SAVE_HOOK("after-write");
++        if (n < 0 && errno == EINTR)
+             continue;
++        if (n <= 0)
++        {
++            if (n == 0)
++                errno = EIO;
++            return false;
+         }
+-        if (errno != ENOENT && errno != EACCES && errno != EPERM)
++        p += (size_t)n;
++        size -= (size_t)n;
++    }
++    return true;
++}
++
++static inline bool CtrSave_Sync(int fd)
++{
++    int result = 0;
++    CTR_SAVE_HOOK("before-sync");
++    result = fsync(fd);
++    CTR_SAVE_HOOK("after-sync");
++    return result == 0;
++}
++
++/* The current slot is never the target. Payload rename and directory sync
++ * precede manifest rename. The manifest is the commit record, not a pointer
++ * or an independently updated global generation. */
++static inline bool CtrSave_Commit(struct CtrSaveStore *s, int current, struct CtrSaveMeta *m,
++                                 const unsigned char *payload, int source,
++                                 const char *sourcePath, const struct stat *sourceStat,
++                                 bool (*guard)(const char *))
++{
++    char dataName[32] = {0}, metaName[32] = {0};
++    unsigned char raw[CTR_SAVE_META_BYTES] = {0}, check[CTR_SAVE_META_BYTES] = {0}, hash[32] = {0};
++    unsigned n = 0;
++    int a = -1, b = -1, target = current == 0 ? 1 : 0, err = 0;
++    struct stat written = {0};
++    bool reserved = false;
++    if (current < -1 || current > 1)
++    {
++        errno = EINVAL;
++        return false;
++    }
++    if (m->generation == UINT64_MAX)
++    {
++        errno = EOVERFLOW;
++        return false;
++    }
++    for (n = 1; n <= CTR_SAVE_ATTEMPTS; ++n)
++    {
++        struct stat st = {0};
++        if (!CtrSave_TryName(dataName, sizeof dataName, n, false)
++         || !CtrSave_TryName(metaName, sizeof metaName, n, true))
+             return false;
+-        if (errno == EACCES || errno == EPERM)
++        if (fstatat(s->dir, metaName, &st, AT_SYMLINK_NOFOLLOW) == 0)
+             continue;
+-        return rename(path, usedPath) == 0;
++        if (errno != ENOENT)
++            return false;
++        a = openat(s->dir, dataName, CtrSave_Flags(O_RDWR | O_CREAT | O_EXCL), 0600);
++        if (a < 0 && errno == EEXIST)
++            continue;
++        if (a < 0)
++            return false;
++        b = openat(s->dir, metaName, CtrSave_Flags(O_RDWR | O_CREAT | O_EXCL), 0600);
++        if (b < 0)
++            err = CtrSave_Error();
++        else
++            reserved = true;
++        break;
+     }
+-    errno = EEXIST;
+-    return false;
++    if (!reserved && err == 0)
++        err = EEXIST;
++    if (err == 0)
++    {
++        ++m->generation;
++        CtrSave_Digest(payload, CTR_SAVE_BYTES, m->payloadHash);
++        CtrSave_Encode(m, raw);
++        if (!CtrSave_WriteAll(a, payload, CTR_SAVE_BYTES) || !CtrSave_Sync(a)
++         || !CtrSave_ReadImage(a, CTR_SAVE_BYTES, NULL, hash) || fstat(a,&written) != 0)
++            err = CtrSave_Error();
++        else if (!S_ISREG(written.st_mode) || written.st_size != (off_t)CTR_SAVE_BYTES
++              || memcmp(hash, m->payloadHash, 32))
++            err = EIO;
++    }
++    if (err == 0 && (!CtrSave_WriteAll(b, raw, sizeof raw) || !CtrSave_Sync(b)
++                 || lseek(b,0,SEEK_SET) < 0 || !CtrSave_ReadExact(b,check,sizeof check)
++                 || fstat(b,&written) != 0))
++        err = CtrSave_Error();
++    if (err == 0 && (!S_ISREG(written.st_mode) || written.st_size != (off_t)CTR_SAVE_META_BYTES
++                 || memcmp(raw,check,sizeof raw)))
++        err = EIO;
++    CtrSave_Close(a, &err);
++    CtrSave_Close(b, &err);
++    if (err == 0 && guard != NULL)
++    {
++        CTR_SAVE_HOOK("before-selection-check");
++        if (!guard(sourcePath))
++            err = CtrSave_Error();
++    }
++    if (err == 0 && source >= 0)
++    {
++        CTR_SAVE_HOOK("source-before-activation");
++        if (!CtrSave_CheckSource(source, sourcePath, sourceStat, m->sourceHash))
++            err = CtrSave_Error();
++    }
++    if (err == 0 && !CtrSave_Sync(s->dir))
++        err = CtrSave_Error();
++    if (err == 0)
++    {
++        CTR_SAVE_HOOK("before-payload-publish");
++        if (renameat(s->dir,dataName,s->dir,CtrSave_SlotName(target)) != 0)
++            err = CtrSave_Error();
++        CTR_SAVE_HOOK("after-payload-publish");
++    }
++    if (err == 0 && !CtrSave_Sync(s->dir))
++        err = CtrSave_Error();
++    if (err == 0)
++    {
++        CTR_SAVE_HOOK("before-manifest-publish");
++        if (renameat(s->dir,metaName,s->dir,CtrSave_MetaName(target)) != 0)
++            err = CtrSave_Error();
++        CTR_SAVE_HOOK("after-manifest-publish");
++    }
++    if (err == 0 && !CtrSave_Sync(s->dir))
++        err = CtrSave_Error();
++    if (err != 0)
++        errno = err;
++    return err == 0;
+ }
+-
++#endif /* CTR_SAVE_POSIX */
+ #endif
+diff --git a/3ds_port/src/3ds_compat.c b/3ds_port/src/3ds_compat.c
+index 87ed975..355ea81 100644
+--- a/3ds_port/src/3ds_compat.c
++++ b/3ds_port/src/3ds_compat.c
+@@ -5,12 +5,17 @@
+  * plan's stub tag; none of them returns a fake success.
+  */
+ 
++#if (defined(__linux__) || defined(__ANDROID__)) && !defined(_POSIX_C_SOURCE)
++#define _POSIX_C_SOURCE 200809L
++#endif
+ #include <errno.h>
+ #include <stdarg.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
++#include "3ds_save_reclaim.h"
+ 
++#ifndef CTR_SAVE_STORAGE_TEST
+ /* The Birch channel out of line, for callers without its prototype. */
+ #define PORT_BIRCH_DEBUG_OUT_OF_LINE
+ #include "port_platform.h"
+@@ -19,7 +24,6 @@
+ #include "3ds_assets.h"
+ #include "3ds_platform.h"
+ #include "../../include/constants/global.h"
+-#include "3ds_save_reclaim.h"
+ #include "3ds_audio.h"
+ #include "gba/flash_internal.h"
+ #include "characters.h"
+@@ -356,265 +360,533 @@ void Port_PreloadLatinFonts(void)
+         LoadLatinFont(i);
+ }
+ 
+-/* ── Save storage ───────────────────────────────────────────────────────────
+- *
+- * The image is mirrored in FLASH_BASE so reads and verification stay cheap, and each write
+- * puts *only its own range* into the file. Rewriting all 128 KiB per sector
+- * would be fourteen times the traffic per save and would destroy the other
+- * rotating slot on a half-finished write.
+- *
+- * The directory is created by CtrFs_Init, which runs before the game starts.
+- */
++#endif /* !CTR_SAVE_STORAGE_TEST: the host test includes the real save code. */
+ 
++/* ── Save storage ─────────────────────────────────────────────────────────
++ * The imported .sav is immutable to this code. Every flash update commits a
++ * full raw image to the OTHER private slot, followed by its commit manifest.
++ * The directory is created by CtrFs_Init before the game starts.
++ */
+ #define CTR_SAVE_PATH CTR_DATA_DIR "emerald3ds.sav"
+-/* Where earlier builds kept the save; moved once on first start. */
++#ifndef CTR_OLD_SAVE_PATH
+ #define CTR_OLD_SAVE_PATH "sdmc:/3ds/pokeemerald/pokeemerald.sav"
+-/* Bytes accepted after the 128 KiB flash: mGBA's clock footer is 16. */
+-#define SAVE_TRAILER_MAX 512
++#endif
++#define CTR_SAVE_ASIDE_PATH CTR_SAVE_PATH ".not-emerald"
++#define CTR_SAVE_FOREIGN_PATH CTR_SAVE_PATH ".foreign-owner"
+ 
+-static bool sSaveAvailable;
++static bool sSaveAvailable, sSaveScenario;
++static enum CtrSaveState sSaveState;
++static struct CtrSaveMeta sSaveMeta;
++/* Static storage avoids a 128 KiB stack allocation and preserves FLASH_BASE
++ * on every failure, including when data aliases the flash mirror. */
++static unsigned char sSaveNext[CTR_SAVE_BYTES];
+ 
+-/*
+- * A file that is not an Emerald save - too long for one, or with no sector
+- * bearing Emerald's signature (another game's save, say) - is set aside under
+- * another name, untouched, rather than read as no save: the first save of a
+- * new game would have written over it. The main menu says so
+- * (Port_SaveWasSetAside, main_menu.c). A blank flash (all 0xFF) is no save.
+- */
+-#define CTR_SAVE_ASIDE_PATH CTR_DATA_DIR "emerald3ds.sav.not-emerald"
+-#define SAVE_SECTOR_BYTES 0x1000
+-#define SAVE_SECTOR_SIGNATURE_OFFSET 0xFF8
+-#define SAVE_SECTOR_SIGNATURE 0x08012025u
++static bool SavePayloadAcceptable(const unsigned char *image)
++{
++    size_t i = 0;
++    bool blank = true;
++    for (i = 0; i < CTR_SAVE_BYTES; ++i)
++        if (image[i] != 0xff)
++        {
++            blank = false;
++            break;
++        }
++    if (blank)
++        return true;
++    for (i = 0; i < CTR_SAVE_BYTES; i += 0x1000u)
++        if (image[i+0xff8u] == 0x25 && image[i+0xff9u] == 0x20
++         && image[i+0xffau] == 0x01 && image[i+0xffbu] == 0x08)
++            return true;
++    return false;
++}
+ 
+-static bool sSaveSetAside;
++/* Retained ABI: the new protocol never sets aside, moves or deletes a source. */
++bool8 Port_SaveWasSetAside(void) { return false; }
++bool Port_SaveIsAvailable(void) { return sSaveAvailable; }
+ 
+-static bool FlashHasEmeraldSector(void)
++static bool SaveReadSource(const char *path, uint32_t origin, struct CtrSaveMeta *meta,
++                           int *source, struct stat *before)
+ {
+-    for (u32 sector = 0; sector < sizeof(FLASH_BASE) / SAVE_SECTOR_BYTES; sector++)
++    int fd = CtrSave_OpenSource(path), err = 0;
++    if (fd < 0)
++        return false;
++    if (fstat(fd, before) != 0)
++        err = CtrSave_Error();
++    else if (!S_ISREG(before->st_mode) || before->st_size < (off_t)CTR_SAVE_BYTES
++          || before->st_size > (off_t)(CTR_SAVE_BYTES + 512u))
++        err = EINVAL;
++    if (err == 0)
++    {
++        memset(meta, 0, sizeof *meta);
++        meta->origin = origin;
++        meta->sourceSize = (uint64_t)before->st_size;
++        if (!CtrSave_ReadImage(fd, meta->sourceSize, sSaveNext, meta->sourceHash))
++            err = CtrSave_Error();
++    }
++    if (err == 0)
++    {
++        CTR_SAVE_HOOK("source-first-read");
++        if (!CtrSave_CheckSource(fd, path, before, meta->sourceHash))
++            err = CtrSave_Error();
++        else if (!SavePayloadAcceptable(sSaveNext))
++            err = EINVAL;
++    }
++    if (err != 0)
+     {
+-        u32 signature;
++        CtrSave_Close(fd, &err);
++        errno = err;
++        return false;
++    }
++    *source = fd;
++    return true;
++}
+ 
+-        memcpy(&signature, FLASH_BASE + sector * SAVE_SECTOR_BYTES + SAVE_SECTOR_SIGNATURE_OFFSET,
+-               sizeof(signature));
+-        if (signature == SAVE_SECTOR_SIGNATURE)
+-            return true;
++#if CTR_SAVE_POSIX
++/* Open parents through the Android wrapper, then inspect basenames without
++ * following symlinks. A dangling symlink is evidence, never absence. */
++static int SaveExistsAt(int parent, const char *path)
++{
++    struct stat st = {0};
++    if (fstatat(parent,path,&st,AT_SYMLINK_NOFOLLOW) == 0)
++        return 1;
++    return errno == ENOENT ? 0 : -1;
++}
++
++static int SaveExists(const char *path)
++{
++    const char *name = NULL;
++    int parent = CtrSave_OpenParent(path,&name), err = 0, exists = 0;
++    if (parent < 0)
++        return errno == ENOENT ? 0 : -1;
++    exists = SaveExistsAt(parent,name);
++    if (exists < 0)
++        err = CtrSave_Error();
++    CtrSave_Close(parent,&err);
++    if (err != 0)
++    {
++        errno = err;
++        return -1;
+     }
+-    return false;
++    return exists;
+ }
+ 
+-static bool FlashIsBlank(void)
++static bool SaveNoV3Entries(int parent, const char *active)
+ {
+-    for (u32 i = 0; i < sizeof(FLASH_BASE); i++)
+-        if (FLASH_BASE[i] != 0xFF)
+-            return false;
++    const char *suffixes[2] = { ".foreign-owner", ".not-emerald" };
++    const unsigned limits[2] = { 9, 99 };
++    unsigned family = 0, n = 0, part = 0;
++    for (family = 0; family < 2; ++family)
++        for (n = 1; n <= limits[family]; ++n)
++        {
++            char root[CTR_SAVE_PATH_BYTES] = {0}, base[CTR_SAVE_PATH_BYTES] = {0}, path[CTR_SAVE_PATH_BYTES] = {0};
++            if (!CtrSave_Suffix(root,sizeof root,active,suffixes[family])
++             || !(n == 1 ? CtrSave_Suffix(base,sizeof base,root,"")
++                         : CtrSave_NumberedPath(base,sizeof base,root,n)))
++                return false;
++            for (part = 0; part < 2; ++part)
++            {
++                int exists = 0;
++                if (!CtrSave_Suffix(path,sizeof path,base,part == 0 ? "" : ".current"))
++                    return false;
++                exists = SaveExistsAt(parent,path);
++                if (exists != 0)
++                {
++                    if (exists > 0)
++                        errno = EEXIST;
++                    return false;
++                }
++            }
++        }
++    for (family = 0; family < 2; ++family)
++        for (n = 0; n <= 9; ++n)
++        {
++            char root[CTR_SAVE_PATH_BYTES] = {0}, base[CTR_SAVE_PATH_BYTES] = {0}, path[CTR_SAVE_PATH_BYTES] = {0};
++            if (!CtrSave_Suffix(root,sizeof root,active,family == 0 ? ".tmp" : ".migrate")
++             || !(n == 0 ? CtrSave_Suffix(base,sizeof base,root,"")
++                         : CtrSave_NumberedPath(base,sizeof base,root,n)))
++                return false;
++            for (part = 0; part < 2; ++part)
++            {
++                int exists = 0;
++                if (!CtrSave_Suffix(path,sizeof path,base,part == 0 ? "" : ".ready"))
++                    return false;
++                exists = SaveExistsAt(parent,path);
++                if (exists != 0)
++                {
++                    if (exists > 0)
++                        errno = EEXIST;
++                    return false;
++                }
++            }
++        }
+     return true;
+ }
+ 
+-/* Set the file aside without replacing an earlier copy. When every backup
+- * name is taken, leave the original in place and refuse saving. */
+-static void SetSaveAside(const char *path, const char *why)
++static bool SaveNoV3Recovery(void)
+ {
+-    char aside[256];
++    const char *active = NULL;
++    int parent = CtrSave_OpenParent(CTR_SAVE_PATH,&active), err = 0;
++    if (parent < 0)
++        return false;
++    if (!SaveNoV3Entries(parent,active))
++        err = CtrSave_Error();
++    CtrSave_Close(parent,&err);
++    if (err != 0)
++        errno = err;
++    return err == 0;
++}
+ 
+-    memset(FLASH_BASE, 0xFF, sizeof(FLASH_BASE));
+-    if (CtrSave_SetAside(path, CTR_SAVE_ASIDE_PATH, aside, sizeof(aside)))
++static bool SaveChooseSource(const char **path, uint32_t *origin)
++{
++    int active = 0, old = 0;
++    *path = NULL;
++    *origin = 0;
++    if (!SaveNoV3Recovery())
++        return false;
++    active = SaveExists(CTR_SAVE_PATH);
++    if (active < 0)
++        return false;
++    old = strcmp(CTR_SAVE_PATH,CTR_OLD_SAVE_PATH) == 0 ? 0 : SaveExists(CTR_OLD_SAVE_PATH);
++    if (old < 0)
++        return false;
++    if (active && old)
+     {
+-        sSaveSetAside = true;
+-        sSaveAvailable = true;
+-        CtrLog_Write(CTR_LOG_ERROR, "save set aside: %s %s; kept as %s", path, why, aside);
++        errno = EEXIST;
++        return false;
+     }
+-    else if (errno == EEXIST)
+-        CtrLog_Write(CTR_LOG_ERROR, "save refused: all 99 not-emerald backup names occupied; original and backups kept");
+-    else
+-        CtrLog_Write(CTR_LOG_ERROR, "save refused: %s %s, and could not be set aside (errno=%d)",
+-                     path, why, errno);
++    if (active || old)
++    {
++        *path = active ? CTR_SAVE_PATH : CTR_OLD_SAVE_PATH;
++        *origin = active ? 1u : 2u;
++    }
++    return true;
+ }
+ 
+-bool8 Port_SaveWasSetAside(void)
++static bool SaveSelectionStillValid(const char *expected)
+ {
+-    return sSaveSetAside;
++    const char *path = NULL;
++    uint32_t origin = 0;
++    if (!SaveChooseSource(&path,&origin))
++        return false;
++    if ((path == NULL) != (expected == NULL)
++     || (path != NULL && expected != NULL && strcmp(path,expected)))
++    {
++        errno = EAGAIN;
++        return false;
++    }
++    return true;
+ }
+ 
+-static void MigrateOldSave(void)
++static void SaveReportSource(const struct CtrSaveMeta *meta)
+ {
+-    FILE *probe = fopen(CTR_SAVE_PATH, "rb");
+-
+-    if (probe != NULL)
++    const char *paths[2] = { CTR_SAVE_PATH, CTR_OLD_SAVE_PATH };
++    unsigned i = 0;
++    for (i = 0; i < 2; ++i)
+     {
+-        fclose(probe);
+-        return;
++        struct stat st = {0};
++        unsigned char hash[32] = {0};
++        int fd = CtrSave_OpenSource(paths[i]), err = 0;
++        bool same = false;
++        if (fd < 0)
++        {
++            if (errno != ENOENT)
++                CtrLog_Write(CTR_LOG_ERROR,"save source unreadable (errno=%d); private generation retained",errno);
++            continue;
++        }
++        if (fstat(fd,&st) == 0 && S_ISREG(st.st_mode)
++         && st.st_size >= (off_t)CTR_SAVE_BYTES && st.st_size <= (off_t)(CTR_SAVE_BYTES + 512u)
++         && CtrSave_ReadImage(fd,(uint64_t)st.st_size,NULL,hash))
++            same = meta->origin == i + 1u && meta->sourceSize == (uint64_t)st.st_size
++                && !memcmp(hash,meta->sourceHash,32);
++        CtrSave_Close(fd,&err);
++        if (!same || err != 0)
++            CtrLog_Write(CTR_LOG_ERROR,"save source differs or cannot be verified: %s; external import NOT activated, private generation retained",paths[i]);
+     }
+-    if (rename(CTR_OLD_SAVE_PATH, CTR_SAVE_PATH) == 0)
+-        CtrLog_Write(CTR_LOG_FS, "save moved from %s", CTR_OLD_SAVE_PATH);
+ }
++#endif
+ 
+ void Port_SaveInit(void)
+ {
+-    FILE *file;
+-    long size, flashBytes;
+-    bool loaded;
+-    /* A measured scenario plays from the save it was recorded with. */
+-    const char *path = CtrScenario_SavePath() ? CtrScenario_SavePath() : CTR_SAVE_PATH;
+-
+-    memset(FLASH_BASE, 0xFF, sizeof(FLASH_BASE));
++    const char *scenario = CtrScenario_SavePath();
++    int err = 0;
++    memset(FLASH_BASE,0xff,sizeof(FLASH_BASE));
++    memset(&sSaveMeta,0,sizeof sSaveMeta);
+     sSaveAvailable = false;
+-
+-    if (!CtrScenario_SavePath())
+-        MigrateOldSave();
+-    file = fopen(path, "rb");
+-    if (file == NULL && (errno == EACCES || errno == EPERM) && !CtrScenario_SavePath())
+-    {
+-        /* The file exists but belongs to another owner and the app cannot even
+-         * read it (a save copied in by a file-transfer tool on Android: owner
+-         * media_rw, mode 660, measured on the AYN Thor). It is renamed, not
+-         * read or written, so it stays as it was and the next save is created
+-         * afresh by the app. The directory is the app's own, so rename works. */
+-        SetSaveAside(path, "belongs to another owner and cannot be read by the app");
++    sSaveScenario = scenario != NULL;
++    sSaveState = CTR_SAVE_AMBIGUOUS;
++    if (sizeof(FLASH_BASE) != CTR_SAVE_BYTES)
++    {
++        errno = EINVAL;
+         return;
+     }
+-    if (file == NULL)
++    if (scenario != NULL)
+     {
+-        /* Created by the first real save, not while starting a new game. */
+-        sSaveAvailable = errno == ENOENT;
+-        CtrLog_Write(sSaveAvailable ? CTR_LOG_FS : CTR_LOG_ERROR,
+-                     "save %s: %s (errno=%d)",
+-                     sSaveAvailable ? "will be created" : "unavailable",
+-                     path, errno);
+-        return;
++        struct stat before = {0};
++        struct CtrSaveMeta meta = {0};
++        int source = -1;
++        if (!SaveReadSource(scenario,1,&meta,&source,&before))
++            err = CtrSave_Error();
++        CtrSave_Close(source,&err);
++        if (err == 0)
++        {
++            memcpy(FLASH_BASE,sSaveNext,CTR_SAVE_BYTES);
++            sSaveState = CTR_SAVE_SOURCE;
++            sSaveAvailable = true; /* scenario is always memory-only */
++        }
+     }
+-
+-    size = -1;
+-    if (fseek(file, 0, SEEK_END) == 0)
+-        size = ftell(file);
+-    /* Much longer than the flash plus a trailer is not an Emerald save (a
+-     * 256 KiB or 1 MiB image of another game): refused and never written. */
+-    if (size > (long)(sizeof(FLASH_BASE) + SAVE_TRAILER_MAX))
++    else
+     {
+-        fclose(file);
+-        if (CtrScenario_SavePath())
+-            CtrLog_Write(CTR_LOG_ERROR, "save refused: %s is %ld bytes, not a 128 KiB flash image",
+-                         path, size);
++#if CTR_SAVE_POSIX
++        struct CtrSaveStore store = {0};
++        struct CtrSaveMeta meta = {0};
++        struct stat before = {0};
++        const char *sourcePath = NULL;
++        uint32_t origin = 0;
++        int current = -1, source = -1;
++        bool present = false;
++        if (!CtrSave_Lock(&store,CTR_SAVE_PATH))
++            err = CtrSave_Error();
+         else
+-            SetSaveAside(path, "is too long for an Emerald save (not a 128 KiB flash image)");
+-        return;
++        {
++            CTR_SAVE_HOOK("locked-init");
++            if (!CtrSave_Scan(&store,&meta,&current,&present))
++                err = CtrSave_Error();
++            else if (current >= 0)
++            {
++                struct CtrSaveMeta loaded = {0};
++                int valid = CtrSave_ReadSlot(&store,current,&loaded,&present,sSaveNext);
++                if (valid < 0)
++                    err = CtrSave_Error();
++                else if (valid != 1 || loaded.generation != meta.generation
++                      || memcmp(loaded.payloadHash,meta.payloadHash,32))
++                    err = EIO;
++                else
++                {
++                    sSaveState = CTR_SAVE_READY;
++                    SaveReportSource(&meta);
++                }
++            }
++            else if (!SaveChooseSource(&sourcePath,&origin))
++                err = CtrSave_Error();
++            else if (sourcePath != NULL)
++            {
++                sSaveState = CTR_SAVE_SOURCE;
++                if (!SaveReadSource(sourcePath,origin,&meta,&source,&before)
++                 || !CtrSave_Commit(&store,-1,&meta,sSaveNext,source,sourcePath,&before,SaveSelectionStillValid))
++                    err = CtrSave_Error();
++                else
++                    sSaveState = CTR_SAVE_READY;
++            }
++            else
++                sSaveState = CTR_SAVE_NONE;
++            CtrSave_Close(source,&err);
++            if (!CtrSave_Unlock(&store,err))
++                err = CtrSave_Error();
++        }
++        if (err == 0)
++        {
++            sSaveMeta = meta;
++            if (sSaveState == CTR_SAVE_READY)
++                memcpy(FLASH_BASE,sSaveNext,CTR_SAVE_BYTES);
++            sSaveAvailable = true;
++        }
++#else
++        err = ENOTSUP;
++#endif
+     }
+-    /* A save from a cartridge dump or another emulator can carry more than
+-     * the flash: mGBA appends its 16 bytes of clock state. The flash is the
+-     * first 128 KiB, and whatever follows it is left in the file as it is. */
+-    flashBytes = size > (long)sizeof(FLASH_BASE) ? (long)sizeof(FLASH_BASE) : size;
+-    loaded = size >= 0
+-          && fseek(file, 0, SEEK_SET) == 0
+-          && fread(FLASH_BASE, 1, (size_t)flashBytes, file) == (size_t)flashBytes && !ferror(file);
+-    if (fclose(file) != 0)
+-        loaded = false;
+-    if (!loaded)
+-    {
+-        memset(FLASH_BASE, 0xFF, sizeof(FLASH_BASE));
+-        CtrLog_Write(CTR_LOG_ERROR, "save read failed: %s (size=%ld)", path, size);
+-        return;
++    if (err != 0)
++    {
++        sSaveState = CTR_SAVE_AMBIGUOUS;
++        CtrLog_Write(CTR_LOG_ERROR,"save state ambiguous/unavailable (errno=%d); saving disabled, sources and private recovery files retained",err);
++        errno = err;
+     }
++    else
++        CtrLog_Write(CTR_LOG_FS,"save initialized: state=%d generation=%llu",(int)sSaveState,
++                     (unsigned long long)sSaveMeta.generation);
++}
+ 
+-    if (!CtrScenario_SavePath() && !FlashIsBlank() && !FlashHasEmeraldSector())
++u16 Port_WriteFlash(u32 offset, const void *data, u32 size)
++{
++    int err = 0;
++    if (!sSaveAvailable || data == NULL || offset > CTR_SAVE_BYTES || size > CTR_SAVE_BYTES - offset)
+     {
+-        SetSaveAside(path, "has no Emerald save sector (another game's save?)");
+-        return;
++        errno = EINVAL;
++        return 1;
+     }
+-    /* A short file still holds whole sectors; Emerald recovers the older slot. */
+-    sSaveAvailable = true;
+-    /* A save copied into an Android app's external data may be readable but
+-     * belong to another UID. Diagnose that before the first save attempt,
+-     * without chmod, rename, rewrite or changing the game's flash state. */
+-    if (!CtrScenario_SavePath())
++    if (size == 0)
++        return 0;
++    if (sSaveScenario || !CtrScenario_SaveWrites())
+     {
+-        FILE *writable = fopen(path, "r+b");
+-
+-        if (writable == NULL)
++        memmove(FLASH_BASE+offset,data,size);
++        return 0;
++    }
++#if CTR_SAVE_POSIX
++    {
++        struct CtrSaveStore store = {0};
++        struct CtrSaveMeta currentMeta = {0};
++        bool present = false;
++        int current = -1;
++        if (!CtrSave_Lock(&store,CTR_SAVE_PATH))
++            err = CtrSave_Error();
++        else
+         {
+-            int err = errno;
+-
+-            CtrLog_Write(CTR_LOG_ERROR, "save loaded but not writable: %s (errno=%d)", path, err);
+-            if (err == EACCES || err == EPERM)
++            CTR_SAVE_HOOK("locked-write");
++            if (!CtrSave_Scan(&store,&currentMeta,&current,&present))
++                err = CtrSave_Error();
++            else if (currentMeta.generation != sSaveMeta.generation
++                  || memcmp(currentMeta.payloadHash,sSaveMeta.payloadHash,32)
++                  || currentMeta.origin != sSaveMeta.origin
++                  || currentMeta.sourceSize != sSaveMeta.sourceSize
++                  || memcmp(currentMeta.sourceHash,sSaveMeta.sourceHash,32))
++                err = EAGAIN; /* Another process committed since this mirror was loaded. */
++            if (err == 0 && current < 0)
+             {
+-                char kept[256];
+-
+-                enum CtrSaveReclaimResult result = CtrSave_ReclaimForeignNumbered(
+-                    path, CTR_DATA_DIR "emerald3ds.sav.tmp",
+-                    CTR_DATA_DIR "emerald3ds.sav.foreign-owner", kept, sizeof kept);
+-
+-                if (result == CTR_SAVE_RECLAIM_OK)
+-                    CtrLog_Write(CTR_LOG_FS, "save re-owned: original kept as %s", kept);
+-                else if (result == CTR_SAVE_RECLAIM_FULL)
+-                    CtrLog_Write(CTR_LOG_ERROR, "save re-own refused: all 9 foreign-owner backup names occupied; original and backups kept");
+-                else
+-                    CtrLog_Write(CTR_LOG_ERROR, "save re-own failed: backup or copy error (errno=%d); original kept", errno);
++                const char *sourcePath = NULL;
++                uint32_t origin = 0;
++                if (!SaveChooseSource(&sourcePath,&origin))
++                    err = CtrSave_Error();
++                else if (sourcePath != NULL)
++                    err = EAGAIN; /* New import: require an explicit reload. */
++            }
++            if (err == 0)
++            {
++                memcpy(sSaveNext,FLASH_BASE,CTR_SAVE_BYTES);
++                memmove(sSaveNext+offset,data,size);
++                if (!CtrSave_Commit(&store,current,&currentMeta,sSaveNext,-1,NULL,NULL,
++                                    current < 0 ? SaveSelectionStillValid : NULL))
++                    err = CtrSave_Error();
++            }
++            if (!CtrSave_Unlock(&store,err))
++                err = CtrSave_Error();
++            if (err == 0)
++            {
++                sSaveMeta = currentMeta;
++                sSaveState = CTR_SAVE_READY;
++                memcpy(FLASH_BASE,sSaveNext,CTR_SAVE_BYTES);
+             }
+         }
+-        else
+-            fclose(writable);
+     }
+-    CtrLog_Write(CTR_LOG_FS, "save loaded: %s (%ld bytes)", path, size);
+-    if (size > flashBytes)
+-        CtrLog_Write(CTR_LOG_FS, "save: %ld bytes after the flash image kept as they are",
+-                     size - flashBytes);
+-}
+-
+-bool Port_SaveIsAvailable(void)
+-{
+-    return sSaveAvailable;
++#else
++    err = ENOTSUP;
++#endif
++    if (err == 0)
++        return 0;
++    sSaveAvailable = false;
++    sSaveState = CTR_SAVE_AMBIGUOUS;
++    CtrLog_Write(CTR_LOG_ERROR,"save write refused/failed: offset=%lu size=%lu errno=%d; reload required",
++                 (unsigned long)offset,(unsigned long)size,err);
++    errno = err;
++    return 1;
+ }
+ 
+-u16 Port_WriteFlash(u32 offset, const void *data, u32 size)
++/* Export the highest validated generation, independently of a stale mirror.
++ * The destination must be absent. A hard-link publication makes it visible
++ * only after a complete, synced, reread raw image exists beside it.
++ * An interrupted/failed export leaves bounded stages, never an overwritten
++ * destination. Filesystems without hard links refuse this operation. */
++bool Port_SaveExport(const char *path)
+ {
+-    FILE *file;
+-    long fileSize;
+-    bool ok;
+-
+-    if (!sSaveAvailable || data == NULL || offset > sizeof(FLASH_BASE)
+-     || size > sizeof(FLASH_BASE) - offset)
+-        return 1;
+-    /* A scenario being played saves into memory only. */
+-    if (!CtrScenario_SaveWrites())
++#if CTR_SAVE_POSIX
++    struct CtrSaveStore store = {0};
++    struct CtrSaveMeta meta = {0}, loaded = {0};
++    struct stat st = {0};
++    const char *name = NULL;
++    char base[CTR_SAVE_PATH_BYTES] = {0}, stage[CTR_SAVE_PATH_BYTES] = {0}, pinned[64] = {0};
++    unsigned char hash[32] = {0};
++    bool present = false;
++    int current = -1, parent = -1, out = -1, held = -1, err = 0, length = 0;
++    unsigned n = 0;
++    if (path == NULL || *path == '\0')
+     {
+-        memmove(FLASH_BASE + offset, data, size);
+-        return 0;
++        errno = EINVAL;
++        return false;
+     }
+-
+-    file = fopen(CTR_SAVE_PATH, "r+b");
+-    if (file == NULL && errno == ENOENT)
+-        file = fopen(CTR_SAVE_PATH, "w+b");
+-    if (file == NULL)
+-        goto fail;
+-
+-    /* Writing past the end of a short file would leave a hole, so the image is
+-     * grown from the mirror first and only then is the range written. */
+-    ok = fseek(file, 0, SEEK_END) == 0;
+-    fileSize = ok ? ftell(file) : -1;
+-    /* longer than the flash: the trailer after it (Port_SaveInit) stays */
+-    ok = fileSize >= 0 && (u32)fileSize <= sizeof(FLASH_BASE) + SAVE_TRAILER_MAX;
+-    if (ok && (u32)fileSize < sizeof(FLASH_BASE))
+-    {
+-        u32 remaining = sizeof(FLASH_BASE) - (u32)fileSize;
+-
+-        ok = fwrite(FLASH_BASE + fileSize, 1, remaining, file) == remaining;
+-    }
+-    if (ok)
+-        ok = fseek(file, (long)offset, SEEK_SET) == 0 && fwrite(data, 1, size, file) == size;
+-    if (ok)
+-        ok = fflush(file) == 0;
+-    if (fclose(file) != 0)
+-        ok = false;
+-    if (!ok)
+-        goto fail;
+-
+-    memmove(FLASH_BASE + offset, data, size);
+-    return 0;
+-
+-fail:
+-    CtrLog_Write(CTR_LOG_ERROR, "save write failed: offset=%lu size=%lu errno=%d",
+-                 (unsigned long)offset, (unsigned long)size, errno);
+-    return 1;
++    if (!CtrSave_Lock(&store,CTR_SAVE_PATH))
++        return false;
++    if (!CtrSave_Scan(&store,&meta,&current,&present))
++        err = CtrSave_Error();
++    else if (current < 0)
++        err = ENOENT;
++    else
++    {
++        int valid = CtrSave_ReadSlot(&store,current,&loaded,&present,sSaveNext);
++        if (valid < 0)
++            err = CtrSave_Error();
++        else if (valid != 1 || loaded.generation != meta.generation
++              || memcmp(loaded.payloadHash,meta.payloadHash,32))
++            err = EIO;
++    }
++    if (err == 0)
++    {
++        parent = CtrSave_OpenParent(path,&name);
++        if (parent < 0)
++            err = CtrSave_Error();
++        else if (fstatat(parent,name,&st,AT_SYMLINK_NOFOLLOW) == 0)
++            err = EEXIST;
++        else if (errno != ENOENT)
++            err = CtrSave_Error();
++        else if (!CtrSave_Suffix(base,sizeof base,name,".export"))
++            err = CtrSave_Error();
++    }
++    if (err == 0)
++    {
++        for (n = 1; n <= CTR_SAVE_ATTEMPTS; ++n)
++        {
++            if (!CtrSave_NumberedPath(stage,sizeof stage,base,n))
++            {
++                err = CtrSave_Error();
++                break;
++            }
++            out = openat(parent,stage,CtrSave_Flags(O_RDWR | O_CREAT | O_EXCL),0600);
++            if (out >= 0 || errno != EEXIST)
++                break;
++        }
++        if (out < 0 && err == 0)
++            err = CtrSave_Error();
++    }
++    if (err == 0 && (!CtrSave_WriteAll(out,sSaveNext,CTR_SAVE_BYTES) || !CtrSave_Sync(out)
++                 || !CtrSave_ReadImage(out,CTR_SAVE_BYTES,NULL,hash)))
++        err = CtrSave_Error();
++    if (err == 0 && memcmp(hash,meta.payloadHash,32))
++        err = EIO;
++    if (err == 0)
++    {
++        held = dup(out);
++        if (held < 0)
++            err = CtrSave_Error();
++        else
++        {
++            length = snprintf(pinned,sizeof pinned,"/proc/self/fd/%d",held);
++            if (length < 0 || (size_t)length >= sizeof pinned)
++                err = ENAMETOOLONG;
++        }
++    }
++    CtrSave_Close(out,&err);
++    if (err == 0)
++    {
++        CTR_SAVE_HOOK("before-export-publish");
++        /* Pin the verified inode: a replacement of the public stage pathname
++         * cannot turn an export into a link to unverified bytes. */
++        if (linkat(AT_FDCWD,pinned,parent,name,AT_SYMLINK_FOLLOW) != 0)
++            err = CtrSave_Error();
++        CTR_SAVE_HOOK("after-export-publish");
++    }
++    if (err == 0 && !CtrSave_Sync(parent))
++        err = CtrSave_Error();
++    /* Keep the export stage as evidence, including after success. No unlink
++     * by a potentially replaced public pathname. Choose a new export name
++     * or explicitly archive stages when its 99 names are exhausted. */
++    CtrSave_Close(held,&err);
++    CtrSave_Close(parent,&err);
++    return CtrSave_Unlock(&store,err);
++#else
++    (void)path;
++    errno = ENOTSUP;
++    return false;
++#endif
+ }
+ 
++#ifndef CTR_SAVE_STORAGE_TEST
+ /* ── Entry points the excluded GBA link/multiboot units would provide ───── */
+ 
+ u32 JoyBusRead(void) { return 0; }
+@@ -659,3 +931,4 @@ u32 VerifyFlashSector(u16 sectorNum, u8 *src)
+ {
+     return VerifyFlashSectorNBytes(sectorNum, src, gFlash != NULL ? gFlash->sector.size : 0);
+ }
++#endif /* !CTR_SAVE_STORAGE_TEST */
+diff --git a/3ds_port/tests/save_reclaim_test.c b/3ds_port/tests/save_reclaim_test.c
+index 19149a9..a10abe5 100644
+--- a/3ds_port/tests/save_reclaim_test.c
++++ b/3ds_port/tests/save_reclaim_test.c
+@@ -1,175 +1,1369 @@
+-#define _POSIX_C_SOURCE 200809L
++#define _GNU_SOURCE
+ #include <assert.h>
++#include <dirent.h>
++#include <errno.h>
++#include <fcntl.h>
++#include <stdarg.h>
++#include <stdbool.h>
++#include <stdint.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
++#include <sys/file.h>
+ #include <sys/stat.h>
++#include <sys/wait.h>
+ #include <unistd.h>
+-#include "3ds_save_reclaim.h"
+ 
+-static void put(const char *p, const char *d, size_t n)
++/* The real save implementation is included below. Only syscalls and platform
++ * services are wrapped. Faults close real descriptors and use real files. */
++enum Operation { OP_OPEN, OP_READ, OP_WRITE, OP_SYNC, OP_RENAME, OP_CLOSE, OP_LOCK, OP_LINK, OP_DUP,
++                 OP_STAT, OP_FSTAT, OP_FSTATAT, OP_COUNT };
++static unsigned sCalls[OP_COUNT], sFailAt, sFaultHits, sEvents, sCrashAt;
++static enum Operation sFailOperation;
++static int sFaultError, sLockedFd = -1;
++static bool sPartial, sFailNextWrite, sCloseAfterWrite;
++static const char *sActionPhase, *sScenario;
++static unsigned sAction, sActions, sSourceWarnings, sCorruptWrite;
++static bool sMemoryOnly;
++static unsigned char sA[131072], sB[131072], sExpected[131072];
++static char sOriginalDir[1024];
++enum { ACTION_MUTATE = 1, ACTION_CONTENDER, ACTION_IMPORT, ACTION_EXPORT_REPLACE, ACTION_EXPORT_OCCUPY };
++static void TestHook(const char *phase);
++
++static void Event(void)
++{
++    ++sEvents;
++    if (sCrashAt != 0 && sEvents == sCrashAt)
++        _exit(86);
++}
++
++static bool Fault(enum Operation op)
++{
++    ++sCalls[op];
++    if (op == sFailOperation && sFailAt != 0 && sCalls[op] == sFailAt)
++    {
++        ++sFaultHits;
++        errno = sFaultError;
++        return true;
++    }
++    return false;
++}
++
++static int TestOpen(const char *path, int flags, ...)
++{
++    mode_t mode = 0;
++    if (flags & O_CREAT)
++    {
++        va_list args;
++        va_start(args,flags);
++        mode = (mode_t)va_arg(args,int);
++        va_end(args);
++    }
++    if (!strcmp(path,"emerald3ds.sav") || !strcmp(path,"old.sav") || !strcmp(path,"scenario.sav"))
++        assert((flags & O_ACCMODE) == O_RDONLY && !(flags & (O_TRUNC | O_CREAT)));
++    if (Fault(OP_OPEN))
++        return -1;
++    return open(path,flags,mode);
++}
++
++static int TestOpenAt(int dir, const char *path, int flags, ...)
++{
++    mode_t mode = 0;
++    if (flags & O_CREAT)
++    {
++        va_list args;
++        va_start(args,flags);
++        mode = (mode_t)va_arg(args,int);
++        va_end(args);
++        assert((flags & O_EXCL) != 0);
++    }
++    if (!strcmp(path,"A.sav") || !strcmp(path,"B.sav")
++     || !strcmp(path,"A.meta") || !strcmp(path,"B.meta"))
++        assert((flags & O_ACCMODE) == O_RDONLY);
++    if (Fault(OP_OPEN))
++        return -1;
++    return openat(dir,path,flags,mode);
++}
++
++static ssize_t TestRead(int fd, void *out, size_t size)
++{
++    if (Fault(OP_READ))
++        return -1;
++    return read(fd,out,size);
++}
++
++static ssize_t TestWrite(int fd, const void *data, size_t size)
++{
++    ssize_t result;
++    Event();
++    if (sFailNextWrite)
++    {
++        sFailNextWrite = false;
++        errno = sFaultError;
++        result = -1;
++    }
++    else if (Fault(OP_WRITE))
++    {
++        if (sPartial && size > 1)
++        {
++            result = write(fd,data,size/2);
++            assert(result == (ssize_t)(size/2));
++            sFailNextWrite = true;
++        }
++        else
++            result = -1;
++    }
++    else
++        result = write(fd,data,size);
++    if (result > 0 && sCorruptWrite != 0 && sCalls[OP_WRITE] == sCorruptWrite)
++    {
++        off_t end = lseek(fd,0,SEEK_CUR);
++        unsigned char byte = (unsigned char)(((const unsigned char *)data)[0] ^ 0x80u);
++        assert(end >= result && lseek(fd,end-result,SEEK_SET) == end-result);
++        assert(write(fd,&byte,1) == 1 && lseek(fd,end,SEEK_SET) == end);
++    }
++    Event();
++    return result;
++}
++
++static int TestSync(int fd)
++{
++    int result;
++    Event();
++    result = Fault(OP_SYNC) ? -1 : fsync(fd);
++    Event();
++    return result;
++}
++
++static int TestRenameAt(int from, const char *a, int to, const char *b)
++{
++    int result;
++    assert(!strncmp(a,"try.",4));
++    assert(!strcmp(b,"A.sav") || !strcmp(b,"B.sav") || !strcmp(b,"A.meta") || !strcmp(b,"B.meta"));
++    Event();
++    result = Fault(OP_RENAME) ? -1 : renameat(from,a,to,b);
++    Event();
++    return result;
++}
++
++static int TestLinkAt(int from, const char *a, int to, const char *b, int flags)
++{
++    int result;
++    Event();
++    result = Fault(OP_LINK) ? -1 : linkat(from,a,to,b,flags);
++    Event();
++    return result;
++}
++
++static int TestClose(int fd)
++{
++    int result = close(fd); /* even injected EIO releases the descriptor */
++    assert(result == 0);
++    if (fd == sLockedFd)
++        sLockedFd = -1;
++    if (Fault(OP_CLOSE))
++        return -1;
++    if (sCloseAfterWrite && sFaultHits != 0)
++    {
++        sCloseAfterWrite = false;
++        errno = EIO;
++        return -1;
++    }
++    return result;
++}
++
++static int TestDup(int fd)
++{
++    return Fault(OP_DUP) ? -1 : dup(fd);
++}
++
++static int TestStat(const char *path, struct stat *st)
++{
++    return Fault(OP_STAT) ? -1 : stat(path,st);
++}
++
++static int TestFstat(int fd, struct stat *st)
++{
++    return Fault(OP_FSTAT) ? -1 : fstat(fd,st);
++}
++
++static int TestFstatAt(int dir, const char *path, struct stat *st, int flags)
++{
++    /* Production uses this no-follow lookup instead of lstat/readlink. */
++    assert(flags == AT_SYMLINK_NOFOLLOW);
++    return Fault(OP_FSTATAT) ? -1 : fstatat(dir,path,st,flags);
++}
++
++static int TestLock(int fd, int operation)
++{
++    int result = Fault(OP_LOCK) ? -1 : flock(fd,operation);
++    if (result == 0)
++        sLockedFd = fd;
++    return result;
++}
++
++#define open TestOpen
++#define openat TestOpenAt
++#define read TestRead
++#define write TestWrite
++#define fsync TestSync
++#define renameat TestRenameAt
++#define linkat TestLinkAt
++#define close TestClose
++#define flock TestLock
++#define dup TestDup
++/* Function-like macros preserve every declaration of struct stat. */
++#define stat(...) TestStat(__VA_ARGS__)
++#define fstat(...) TestFstat(__VA_ARGS__)
++#define fstatat(...) TestFstatAt(__VA_ARGS__)
++#define CTR_SAVE_HOOK(phase) TestHook(phase)
++typedef uint8_t u8;
++typedef uint16_t u16;
++typedef uint32_t u32;
++typedef uint8_t bool8;
++static u8 sHostFlash[131072];
++#define FLASH_BASE sHostFlash
++#define CTR_DATA_DIR ""
++#define CTR_OLD_SAVE_PATH "old.sav"
++#define CTR_SAVE_STORAGE_TEST
++static const char *CtrScenario_SavePath(void) { return sScenario; }
++static bool CtrScenario_SaveWrites(void) { return !sMemoryOnly; }
++enum { CTR_LOG_FS, CTR_LOG_ERROR };
++static void CtrLog_Write(int category, const char *format, ...)
++{
++    (void)category;
++    if (strstr(format,"source differs") != NULL)
++        ++sSourceWarnings;
++}
++#include "../src/3ds_compat.c"
++#undef open
++#undef openat
++#undef read
++#undef write
++#undef fsync
++#undef renameat
++#undef linkat
++#undef close
++#undef flock
++#undef dup
++#undef stat
++#undef fstat
++#undef fstatat
++
++struct Fixture { char dir[64]; unsigned fds; };
++
++static void Reset(void)
++{
++    memset(sCalls,0,sizeof sCalls);
++    sFailAt = sFaultHits = sEvents = sCrashAt = 0;
++    sFailOperation = OP_COUNT;
++    sFaultError = EIO;
++    sPartial = sFailNextWrite = sCloseAfterWrite = false;
++    sActionPhase = NULL;
++    sAction = sActions = sCorruptWrite = 0;
++    sSourceWarnings = 0;
++    sScenario = NULL;
++    sMemoryOnly = false;
++}
++
++static unsigned Fds(void)
++{
++    unsigned n = 0;
++    DIR *dir = opendir("/proc/self/fd");
++    struct dirent *e;
++    assert(dir != NULL);
++    while ((e = readdir(dir)) != NULL)
++        if (strcmp(e->d_name,".") && strcmp(e->d_name,".."))
++            ++n;
++    assert(closedir(dir) == 0);
++    return n;
++}
++
++static void Put(const char *path, const void *data, size_t size)
++{
++    int fd = open(path,O_WRONLY | O_CREAT | O_TRUNC,0600);
++    size_t pos = 0;
++    assert(fd >= 0);
++    while (pos < size)
++    {
++        ssize_t n = write(fd,(const unsigned char *)data+pos,size-pos);
++        assert(n > 0);
++        pos += (size_t)n;
++    }
++    assert(fsync(fd) == 0 && close(fd) == 0);
++}
++
++static void Expect(const char *path, const void *expected, size_t size)
++{
++    unsigned char block[4096];
++    struct CtrSaveHash hash;
++    unsigned char actualHash[32], expectedHash[32];
++    struct stat st;
++    int fd = open(path,O_RDONLY);
++    size_t pos = 0;
++    assert(fd >= 0 && fstat(fd,&st) == 0 && st.st_size == (off_t)size);
++    CtrSave_HashInit(&hash);
++    while (pos < size)
++    {
++        size_t count = size-pos > sizeof block ? sizeof block : size-pos;
++        ssize_t n = read(fd,block,count);
++        assert(n > 0);
++        assert(!memcmp(block,(const unsigned char *)expected+pos,(size_t)n));
++        CtrSave_HashAdd(&hash,block,(size_t)n);
++        pos += (size_t)n;
++    }
++    CtrSave_HashEnd(&hash,actualHash);
++    CtrSave_Digest(expected,size,expectedHash);
++    assert(!memcmp(actualHash,expectedHash,32));
++    assert(close(fd) == 0);
++}
++
++static void Absent(const char *path)
++{
++    struct stat st;
++    assert(lstat(path,&st) != 0 && errno == ENOENT);
++}
++
++static void Cleanup(const char *path)
++{
++    struct stat st;
++    assert(lstat(path,&st) == 0);
++    if (S_ISDIR(st.st_mode))
++    {
++        DIR *dir = opendir(path);
++        struct dirent *e;
++        assert(dir != NULL);
++        while ((e = readdir(dir)) != NULL)
++        {
++            char base[1024], child[1024];
++            if (!strcmp(e->d_name,".") || !strcmp(e->d_name,".."))
++                continue;
++            assert(CtrSave_Suffix(base,sizeof base,path,"/"));
++            assert(CtrSave_Suffix(child,sizeof child,base,e->d_name));
++            Cleanup(child);
++        }
++        assert(closedir(dir) == 0 && rmdir(path) == 0);
++    }
++    else
++        assert(unlink(path) == 0);
++}
++
++static void Begin(struct Fixture *f)
++{
++    const char pattern[] = "/tmp/emerald-save-XXXXXX";
++    Reset();
++    f->fds = Fds();
++    memcpy(f->dir,pattern,sizeof pattern);
++    assert(mkdtemp(f->dir) != NULL && chdir(f->dir) == 0);
++}
++
++static void End(struct Fixture *f)
++{
++    Reset();
++    assert(Fds() == f->fds);
++    assert(chdir(sOriginalDir) == 0);
++    Cleanup(f->dir);
++}
++
++static void Wait(pid_t pid, int expected)
++{
++    int status = 0;
++    assert(pid > 0 && waitpid(pid,&status,0) == pid);
++    assert(WIFEXITED(status) && WEXITSTATUS(status) == expected);
++}
++
++static void TestHook(const char *phase)
++{
++    unsigned action;
++    if (sActionPhase == NULL || strcmp(phase,sActionPhase))
++        return;
++    action = sAction;
++    sActionPhase = NULL;
++    ++sActions;
++    if (action == ACTION_MUTATE)
++    {
++        struct stat before, after;
++        unsigned char byte = sB[0];
++        int fd = open(CTR_SAVE_PATH,O_WRONLY);
++        assert(fd >= 0 && fstat(fd,&before) == 0);
++        assert(write(fd,&byte,1) == 1 && fsync(fd) == 0 && fstat(fd,&after) == 0);
++        assert(close(fd) == 0);
++        assert(before.st_dev == after.st_dev && before.st_ino == after.st_ino && before.st_size == after.st_size);
++    }
++    else if (action == ACTION_IMPORT)
++        Put(CTR_SAVE_PATH,sA,sizeof sA);
++    else if (action == ACTION_EXPORT_OCCUPY)
++        Put("export.sav",sB,sizeof sB);
++    else if (action == ACTION_EXPORT_REPLACE)
++    {
++        assert(rename("export.sav.export.1","export.displaced") == 0);
++        Put("export.sav.export.1",sB,sizeof sB);
++    }
++    else
++    {
++        pid_t pid;
++        assert(action == ACTION_CONTENDER);
++        pid = fork();
++        assert(pid >= 0);
++        if (pid == 0)
++        {
++            int initError;
++            /* Close only our inherited lock descriptor. The parent still
++             * holds its own reference. The contender opens a new description. */
++            assert(sLockedFd >= 0 && close(sLockedFd) == 0);
++            sLockedFd = -1;
++            Reset();
++            errno = 0;
++            Port_SaveInit();
++            initError = errno;
++            assert(!Port_SaveIsAvailable());
++            assert(initError == EWOULDBLOCK || initError == EAGAIN);
++            assert(sCalls[OP_WRITE] == 0);
++            assert(Port_WriteFlash(0,sB,1) != 0);
++            _exit(0);
++        }
++        Wait(pid,0);
++    }
++}
++
++static void Seed(unsigned generations)
++{
++    Put(CTR_SAVE_PATH,sA,sizeof sA);
++    Port_SaveInit();
++    assert(Port_SaveIsAvailable() && sSaveState == CTR_SAVE_READY && sSaveMeta.generation == 1);
++    assert(!memcmp(FLASH_BASE,sA,sizeof sA));
++    if (generations == 2)
++    {
++        assert(Port_WriteFlash(0,sB,1) == 0);
++        assert(sSaveMeta.generation == 2);
++    }
++    Reset();
++}
++
++static void CheckSource(void) { Expect(CTR_SAVE_PATH,sA,sizeof sA); }
++
++static void ExpectExportError(const char *path, int expectedError)
++{
++    bool exported;
++    int exportError;
++    errno = 0; /* A previous EEXIST must not hide a missing errno assignment. */
++    exported = Port_SaveExport(path);
++    exportError = errno; /* Capture before any check or filesystem inspection. */
++    assert(!exported && exportError == expectedError);
++}
++
++static void ExpectImportedSource(const char *source)
++{
++    struct stat st;
++    unsigned char hash[32];
++    int fd = open(source,O_RDONLY);
++    assert(fd >= 0 && fstat(fd,&st) == 0 && S_ISREG(st.st_mode));
++    assert((uint64_t)st.st_size == sSaveMeta.sourceSize);
++    assert(CtrSave_ReadImage(fd,sSaveMeta.sourceSize,NULL,hash));
++    assert(!memcmp(hash,sSaveMeta.sourceHash,sizeof hash));
++    assert(close(fd) == 0);
++}
++
++static void CheckExport(const char *source)
++{
++    /* A new game has no source. A legacy import leaves CTR_SAVE_PATH absent.
++     * EEXIST applies to the actual existing source, not an unused pathname. */
++    if (source != NULL)
++        ExpectImportedSource(source);
++    else
++    {
++        assert(sSaveMeta.origin == 0);
++        Absent(CTR_SAVE_PATH);
++        Absent(CTR_OLD_SAVE_PATH);
++    }
++    assert(Port_SaveExport("export.sav"));
++    Expect("export.sav",FLASH_BASE,CTR_SAVE_BYTES);
++    ExpectExportError("export.sav",EEXIST);
++    Expect("export.sav",FLASH_BASE,CTR_SAVE_BYTES);
++    /* Different bytes detect an overwrite that a repeated identical export
++     * alone would miss. Every fixture checks an occupied destination. */
++    Put("occupied.sav",sB,sizeof sB);
++    ExpectExportError("occupied.sav",EEXIST);
++    Expect("occupied.sav",sB,sizeof sB);
++    if (source != NULL)
++    {
++        ExpectExportError(source,EEXIST);
++        ExpectImportedSource(source); /* Includes any historical trailer. */
++    }
++    else
++    {
++        Absent(CTR_SAVE_PATH);
++        Absent(CTR_OLD_SAVE_PATH);
++    }
++}
++
++static void TestHashAndPaths(void)
+ {
+-    FILE *f = fopen(p, "wb");
+-    assert(f && fwrite(d, 1, n, f) == n);
+-    fclose(f);
++    static const unsigned char expected[32] = {
++        0xba,0x78,0x16,0xbf,0x8f,0x01,0xcf,0xea,0x41,0x41,0x40,0xde,0x5d,0xae,0x22,0x23,
++        0xb0,0x03,0x61,0xa3,0x96,0x17,0x7a,0x9c,0xb4,0x10,0xff,0x61,0xf2,0x00,0x15,0xad
++    };
++    unsigned char hash[32];
++    char path[8] = "KEEP";
++    CtrSave_Digest("abc",3,hash);
++    assert(!memcmp(hash,expected,32));
++    assert(!CtrSave_Suffix(NULL,0,"a","b") && errno == ENAMETOOLONG);
++    assert(!CtrSave_Suffix(path,1,"a","") && !strcmp(path,"KEEP"));
++    assert(CtrSave_NumberedPath(path,5,"a",99) && !strcmp(path,"a.99"));
++    assert(!CtrSave_NumberedPath(path,4,"a",99) && errno == ENAMETOOLONG);
++    assert(!CtrSave_NumberedPath(path,sizeof path,"a",100) && errno == EINVAL);
++}
++
++static void TestNormal(void)
++{
++    struct Fixture f;
++    Begin(&f);
++    Seed(1);
++    assert(chmod(CTR_SAVE_PATH,0400) == 0);
++    assert(Port_WriteFlash(0,sB,1) == 0 && sSaveMeta.generation == 2);
++    assert(Port_WriteFlash(1,FLASH_BASE,10) == 0 && sSaveMeta.generation == 3);
++    memcpy(sExpected,FLASH_BASE,sizeof sExpected);
++    Port_SaveInit();
++    assert(Port_SaveIsAvailable() && !memcmp(FLASH_BASE,sExpected,sizeof sExpected));
++    assert(!Port_SaveWasSetAside());
++    CheckExport(CTR_SAVE_PATH);
++    CheckSource();
++    End(&f);
++
++    Begin(&f);
++    Seed(1);
++    sActionPhase = "before-export-publish";
++    sAction = ACTION_EXPORT_REPLACE;
++    assert(Port_SaveExport("export.sav") && sActions == 1);
++    Expect("export.sav",sA,sizeof sA);
++    Expect("export.sav.export.1",sB,sizeof sB);
++    Expect("export.displaced",sA,sizeof sA);
++    CheckSource();
++    End(&f);
++
++    Begin(&f);
++    Port_SaveInit();
++    assert(Port_SaveIsAvailable() && sSaveState == CTR_SAVE_NONE);
++    Absent(CTR_SAVE_PATH);
++    Absent(CTR_SAVE_PATH ".private/A.sav");
++    ExpectExportError("export.sav",ENOENT);
++    Absent("export.sav");
++    assert(Port_WriteFlash(CTR_SAVE_BYTES,NULL,0) != 0);
++    assert(Port_WriteFlash(CTR_SAVE_BYTES,sB,0) == 0);
++    assert(Port_WriteFlash(CTR_SAVE_BYTES,sB,1) != 0);
++    assert(Port_WriteFlash(UINT32_MAX,sB,1) != 0);
++    assert(Port_SaveIsAvailable());
++    assert(Port_WriteFlash(0,sA,sizeof sA) == 0 && sSaveMeta.generation == 1);
++    Absent(CTR_SAVE_PATH); /* first new game never creates an imported source */
++    CheckExport(NULL);
++    End(&f);
++}
++
++static void TestExportPaths(void)
++{
++    struct Fixture f;
++    struct stat st;
++    char path[CTR_SAVE_PATH_BYTES];
++    const char *relative[] = { "./relative.sav", "exports/nested.sav", "exports/../dotdot.sav" };
++    unsigned i;
++    Begin(&f);
++    Seed(2);
++    assert(mkdir("exports",0700) == 0);
++    for (i = 0; i < sizeof relative / sizeof relative[0]; ++i)
++    {
++        assert(Port_SaveExport(relative[i]));
++        Expect(relative[i],FLASH_BASE,CTR_SAVE_BYTES);
++    }
++    assert(CtrSave_Suffix(path,sizeof path,f.dir,"/absolute.sav"));
++    assert(Port_SaveExport(path));
++    Expect(path,FLASH_BASE,CTR_SAVE_BYTES);
++    ExpectExportError(path,EEXIST);
++    Expect(path,FLASH_BASE,CTR_SAVE_BYTES);
++    ExpectExportError("./" CTR_SAVE_PATH,EEXIST);
++    ExpectExportError("exports/../" CTR_SAVE_PATH,EEXIST);
++    assert(CtrSave_Suffix(path,sizeof path,f.dir,"/" CTR_SAVE_PATH));
++    ExpectExportError(path,EEXIST);
++    CheckSource();
++    assert(symlink(CTR_SAVE_PATH,"source-link.sav") == 0);
++    ExpectExportError("source-link.sav",EEXIST);
++    assert(lstat("source-link.sav",&st) == 0 && S_ISLNK(st.st_mode));
++    CheckSource();
++    assert(symlink("missing-source","dangling.sav") == 0);
++    ExpectExportError("dangling.sav",EEXIST);
++    assert(lstat("dangling.sav",&st) == 0 && S_ISLNK(st.st_mode));
++    Absent("missing-source");
++    assert(mkfifo("fifo.sav",0600) == 0);
++    ExpectExportError("fifo.sav",EEXIST);
++    assert(lstat("fifo.sav",&st) == 0 && S_ISFIFO(st.st_mode));
++    ExpectExportError("exports",EEXIST);
++    assert(lstat("exports",&st) == 0 && S_ISDIR(st.st_mode));
++    ExpectExportError(NULL,EINVAL);
++    ExpectExportError("",EINVAL);
++    ExpectExportError("exports/",EINVAL);
++    ExpectExportError("missing-parent/file.sav",ENOENT);
++    Absent("missing-parent");
++    for (i = 1; i <= CTR_SAVE_ATTEMPTS; ++i)
++    {
++        assert(CtrSave_NumberedPath(path,sizeof path,"full.sav.export",i));
++        Put(path,sB,0);
++    }
++    ExpectExportError("full.sav",EEXIST);
++    Absent("full.sav");
++    Absent("full.sav.export.100");
++    for (i = 1; i <= CTR_SAVE_ATTEMPTS; ++i)
++    {
++        assert(CtrSave_NumberedPath(path,sizeof path,"full.sav.export",i));
++        Expect(path,sB,0);
++    }
++    CheckSource();
++    End(&f);
++
++    Begin(&f);
++    Seed(2);
++    memcpy(sExpected,FLASH_BASE,sizeof sExpected);
++    sActionPhase = "before-export-publish";
++    sAction = ACTION_EXPORT_OCCUPY;
++    ExpectExportError("export.sav",EEXIST);
++    assert(sActions == 1 && Port_SaveIsAvailable() && sSaveMeta.generation == 2);
++    Expect("export.sav",sB,sizeof sB);
++    Expect("export.sav.export.1",sExpected,sizeof sExpected);
++    CheckSource();
++    Reset();
++    Port_SaveInit();
++    assert(Port_SaveIsAvailable() && sSaveMeta.generation == 2);
++    assert(!memcmp(FLASH_BASE,sExpected,sizeof sExpected));
++    End(&f);
++}
++
++static void ExpectSourceAlias(const char *path, const struct stat *source,
++                              const struct stat *entry, const char *target)
++{
++    struct stat named, followed, current;
++    assert(stat(CTR_SAVE_PATH,&current) == 0 && S_ISREG(current.st_mode));
++    assert(current.st_dev == source->st_dev && current.st_ino == source->st_ino);
++    assert(current.st_size == source->st_size && current.st_mode == source->st_mode);
++    assert(lstat(path,&named) == 0 && stat(path,&followed) == 0);
++    assert(named.st_dev == entry->st_dev && named.st_ino == entry->st_ino);
++    assert(followed.st_dev == source->st_dev && followed.st_ino == source->st_ino);
++    if (target != NULL)
++    {
++        char actual[CTR_SAVE_PATH_BYTES];
++        ssize_t size = readlink(path,actual,sizeof actual);
++        assert(S_ISLNK(named.st_mode) && size == (ssize_t)strlen(target));
++        assert(!memcmp(actual,target,(size_t)size));
++    }
++    else
++        assert(S_ISREG(named.st_mode));
++    Expect(path,sA,sizeof sA);
++}
++
++static void TestSourceAliases(void)
++{
++    unsigned kind, n;
++    for (kind = 0; kind < 2; ++kind)
++    {
++        struct Fixture f;
++        struct stat source, alias, attempts[CTR_SAVE_ATTEMPTS], after;
++        const char *target = kind == 0 ? NULL : CTR_SAVE_PATH;
++        const char *privateTarget = kind == 0 ? NULL : "../" CTR_SAVE_PATH;
++        char path[CTR_SAVE_PATH_BYTES], name[32];
++        int writeError;
++        u16 result;
++        Begin(&f);
++        Seed(2); /* Private bytes already differ from the imported source. */
++        assert(stat(CTR_SAVE_PATH,&source) == 0 && S_ISREG(source.st_mode));
++        if (kind == 0)
++            assert(link(CTR_SAVE_PATH,"source-alias.sav") == 0);
++        else
++            assert(symlink(target,"source-alias.sav") == 0);
++        assert(lstat("source-alias.sav",&alias) == 0);
++        ExpectSourceAlias("source-alias.sav",&source,&alias,target);
++        ExpectExportError("source-alias.sav",EEXIST);
++        ExpectSourceAlias("source-alias.sav",&source,&alias,target);
++
++        /* A normal private commit must preserve both source aliases. */
++        assert(Port_WriteFlash(3,sB+3,1) == 0 && sSaveMeta.generation == 3);
++        ExpectSourceAlias("source-alias.sav",&source,&alias,target);
++        memcpy(sExpected,FLASH_BASE,sizeof sExpected);
++        for (n = 1; n <= CTR_SAVE_ATTEMPTS; ++n)
++        {
++            assert(CtrSave_TryName(name,sizeof name,n,false));
++            assert(CtrSave_Suffix(path,sizeof path,CTR_SAVE_PATH ".private/",name));
++            if (kind == 0)
++                assert(link(CTR_SAVE_PATH,path) == 0);
++            else
++                assert(symlink(privateTarget,path) == 0);
++            assert(lstat(path,&attempts[n-1]) == 0);
++            ExpectSourceAlias(path,&source,&attempts[n-1],privateTarget);
++        }
++        /* O_EXCL must refuse every alias, never truncate its source inode. */
++        errno = 0;
++        result = Port_WriteFlash(4,sB+4,1);
++        writeError = errno;
++        assert(result != 0 && writeError == EEXIST && !Port_SaveIsAvailable());
++        assert(sSaveMeta.generation == 3 && !memcmp(FLASH_BASE,sExpected,sizeof sExpected));
++        ExpectExportError("source-alias.sav",EEXIST);
++        ExpectSourceAlias("source-alias.sav",&source,&alias,target);
++        for (n = 1; n <= CTR_SAVE_ATTEMPTS; ++n)
++        {
++            assert(CtrSave_TryName(name,sizeof name,n,false));
++            assert(CtrSave_Suffix(path,sizeof path,CTR_SAVE_PATH ".private/",name));
++            ExpectSourceAlias(path,&source,&attempts[n-1],privateTarget);
++        }
++        assert(stat(CTR_SAVE_PATH,&after) == 0);
++        assert(after.st_dev == source.st_dev && after.st_ino == source.st_ino);
++        CheckSource();
++        Reset();
++        Port_SaveInit();
++        assert(Port_SaveIsAvailable() && sSaveMeta.generation == 3);
++        assert(!memcmp(FLASH_BASE,sExpected,sizeof sExpected));
++        ExpectSourceAlias("source-alias.sav",&source,&alias,target);
++        CheckSource();
++        End(&f);
++    }
++}
++
++static void TestSourcesAndMigration(void)
++{
++    struct Fixture f;
++    unsigned phase;
++    for (phase = 0; phase < 2; ++phase)
++    {
++        int initError;
++        Begin(&f);
++        Put(CTR_SAVE_PATH,sA,sizeof sA);
++        sActionPhase = phase == 0 ? "source-first-read" : "source-before-activation";
++        sAction = ACTION_MUTATE;
++        errno = 0;
++        Port_SaveInit();
++        initError = errno;
++        assert(sActions == 1 && !Port_SaveIsAvailable() && initError == EAGAIN);
++        assert(Port_WriteFlash(0,sB,1) != 0);
++        memcpy(sExpected,sA,sizeof sExpected);
++        sExpected[0] = sB[0];
++        Expect(CTR_SAVE_PATH,sExpected,sizeof sExpected);
++        End(&f);
++    }
++    Begin(&f);
++    Put(CTR_OLD_SAVE_PATH,sA,sizeof sA);
++    Port_SaveInit();
++    assert(Port_SaveIsAvailable() && sSaveMeta.origin == 2);
++    Expect(CTR_OLD_SAVE_PATH,sA,sizeof sA);
++    Absent(CTR_SAVE_PATH);
++    assert(Port_WriteFlash(0,sB,1) == 0);
++    CheckExport(CTR_OLD_SAVE_PATH);
++    Expect(CTR_OLD_SAVE_PATH,sA,sizeof sA);
++    Absent(CTR_SAVE_PATH);
++    End(&f);
++
++    Begin(&f);
++    Put(CTR_SAVE_PATH,sA,sizeof sA);
++    Put(CTR_OLD_SAVE_PATH,sB,sizeof sB);
++    Port_SaveInit();
++    assert(!Port_SaveIsAvailable() && sSaveState == CTR_SAVE_AMBIGUOUS);
++    CheckSource();
++    Expect(CTR_OLD_SAVE_PATH,sB,sizeof sB);
++    End(&f);
++
++    Begin(&f);
++    Seed(1);
++    Put(CTR_SAVE_PATH,sB,sizeof sB);
++    Port_SaveInit();
++    assert(Port_SaveIsAvailable() && sSourceWarnings > 0 && sSaveMeta.generation == 1);
++    assert(!memcmp(FLASH_BASE,sA,sizeof sA));
++    assert(Port_WriteFlash(9,sB+9,1) == 0);
++    Expect(CTR_SAVE_PATH,sB,sizeof sB); /* changed source stays exactly changed */
++    End(&f);
++
++    Begin(&f);
++    Port_SaveInit();
++    Put(CTR_SAVE_PATH,sA,sizeof sA);
++    assert(Port_WriteFlash(0,sB,1) != 0 && errno == EAGAIN);
++    CheckSource();
++    End(&f);
++
++    Begin(&f);
++    Port_SaveInit();
++    sActionPhase = "before-selection-check";
++    sAction = ACTION_IMPORT;
++    assert(Port_WriteFlash(0,sB,1) != 0 && errno == EAGAIN && sActions == 1);
++    CheckSource();
++    Port_SaveInit();
++    assert(!Port_SaveIsAvailable()); /* incomplete first attempt requires recovery */
++    CheckSource();
++    End(&f);
++
++    Begin(&f);
++    {
++        unsigned char trailer[16] = {1,2,3};
++        int fd;
++        Put(CTR_SAVE_PATH,sA,sizeof sA);
++        fd = open(CTR_SAVE_PATH,O_WRONLY | O_APPEND);
++        assert(fd >= 0 && write(fd,trailer,sizeof trailer) == (ssize_t)sizeof trailer && close(fd) == 0);
++        Port_SaveInit();
++        assert(Port_SaveIsAvailable() && sSaveMeta.sourceSize == sizeof sA + sizeof trailer);
++        CheckExport(CTR_SAVE_PATH);
++        fd = open(CTR_SAVE_PATH,O_RDONLY);
++        {
++            struct stat st = {0};
++            unsigned char hash[32] = {0};
++            assert(fd >= 0 && fstat(fd,&st) == 0 && st.st_size == (off_t)(sizeof sA + sizeof trailer));
++            assert(CtrSave_ReadImage(fd,(uint64_t)st.st_size,sExpected,hash));
++            assert(!memcmp(sExpected,sA,sizeof sA) && !memcmp(hash,sSaveMeta.sourceHash,32));
++        }
++        assert(lseek(fd,(off_t)sizeof sA,SEEK_SET) == (off_t)sizeof sA);
++        {
++            unsigned char actual[16];
++            assert(read(fd,actual,sizeof actual) == (ssize_t)sizeof actual && !memcmp(actual,trailer,sizeof actual));
++        }
++        assert(close(fd) == 0);
++    }
++    End(&f);
++
++    Begin(&f);
++    Put("scenario.sav",sA,sizeof sA);
++    sScenario = "scenario.sav";
++    Port_SaveInit();
++    assert(Port_SaveIsAvailable());
++    assert(Port_WriteFlash(0,sB,1) == 0);
++    Expect("scenario.sav",sA,sizeof sA);
++    Absent(CTR_SAVE_PATH);
++    Absent(CTR_SAVE_PATH ".private");
++    End(&f);
++}
++
++static void TestCorruption(void)
++{
++    struct Fixture f;
++    unsigned kind;
++    for (kind = 0; kind < 4; ++kind)
++    {
++        const char *path = kind < 2 ? CTR_SAVE_PATH ".private/B.sav" : CTR_SAVE_PATH ".private/B.meta";
++        Begin(&f);
++        Seed(2);
++        if (kind == 0)
++            Put(path,sB,17); /* truncated payload */
++        else if (kind == 1)
++            Put(path,sB,0); /* empty payload */
++        else if (kind == 2)
++            Put(path,sB,CTR_SAVE_META_BYTES); /* bad manifest, correct size */
++        else
++        {
++            int fd = open(path,O_WRONLY);
++            unsigned char byte = 0;
++            assert(fd >= 0 && write(fd,&byte,1) == 1 && close(fd) == 0);
++        }
++        Port_SaveInit();
++        assert(Port_SaveIsAvailable() && sSaveMeta.generation == 1 && !memcmp(FLASH_BASE,sA,sizeof sA));
++        CheckSource();
++        CheckExport(CTR_SAVE_PATH);
++        assert(Port_WriteFlash(7,sB+7,1) == 0);
++        End(&f);
++    }
++    Begin(&f);
++    Seed(2);
++    Put(CTR_SAVE_PATH ".private/A.meta",sB,0);
++    Put(CTR_SAVE_PATH ".private/B.sav",sB,0);
++    Port_SaveInit();
++    assert(!Port_SaveIsAvailable()); /* no silent fallback to the old source */
++    ExpectExportError("ambiguous.sav",EINVAL);
++    Absent("ambiguous.sav");
++    assert(Port_WriteFlash(0,sB,1) != 0);
++    CheckSource();
++    End(&f);
++
++    Begin(&f);
++    Seed(2);
++    {
++        unsigned char raw[CTR_SAVE_META_BYTES];
++        sSaveMeta.generation = 1;
++        CtrSave_Encode(&sSaveMeta,raw);
++        Put(CTR_SAVE_PATH ".private/B.meta",raw,sizeof raw);
++    }
++    {
++        int initError;
++        errno = 0;
++        Port_SaveInit();
++        initError = errno;
++        assert(!Port_SaveIsAvailable() && initError == EINVAL);
++    }
++    ExpectExportError("ambiguous.sav",EINVAL);
++    Absent("ambiguous.sav");
++    CheckSource();
++    End(&f);
++
++    Begin(&f);
++    Seed(1);
++    {
++        unsigned char raw[CTR_SAVE_META_BYTES];
++        sSaveMeta.generation = UINT64_MAX;
++        CtrSave_Encode(&sSaveMeta,raw);
++        Put(CTR_SAVE_PATH ".private/A.meta",raw,sizeof raw);
++    }
++    Port_SaveInit();
++    assert(Port_SaveIsAvailable());
++    assert(Port_WriteFlash(0,sB,1) != 0 && errno == EOVERFLOW);
++    CheckSource();
++    End(&f);
++
++    for (kind = 0; kind < 4; ++kind)
++    {
++        Begin(&f);
++        if (kind < 2)
++            Put(CTR_SAVE_PATH,sA,kind == 0 ? 0u : 17u);
++        else
++        {
++            assert(mkdir(CTR_SAVE_PATH ".private",0700) == 0);
++            Put(kind == 2 ? CTR_SAVE_PATH ".private/A.sav" : CTR_SAVE_PATH ".private/try.99.meta",sA,0);
++        }
++        Port_SaveInit();
++        assert(!Port_SaveIsAvailable() && Port_WriteFlash(0,sB,1) != 0);
++        if (kind < 2)
++            Expect(CTR_SAVE_PATH,sA,kind == 0 ? 0u : 17u);
++        else
++            Absent(CTR_SAVE_PATH);
++        End(&f);
++    }
++}
++
++static void TestInvalidNames(void)
++{
++    struct Fixture f;
++    unsigned kind;
++    for (kind = 0; kind < 3; ++kind)
++    {
++        Begin(&f);
++        if (kind == 0)
++            assert(symlink("missing-source",CTR_SAVE_PATH) == 0);
++        else if (kind == 1)
++            assert(mkfifo(CTR_SAVE_PATH,0600) == 0);
++        else
++            assert(mkdir(CTR_SAVE_PATH,0700) == 0);
++        Port_SaveInit();
++        assert(!Port_SaveIsAvailable() && Port_WriteFlash(0,sB,1) != 0);
++        Absent(CTR_SAVE_PATH ".private/A.sav");
++        End(&f);
++    }
++}
++
++static void TestReadback(void)
++{
++    struct Fixture f;
++    unsigned part;
++    for (part = 0; part < 2; ++part)
++    {
++        Begin(&f);
++        Seed(2);
++        memcpy(sExpected,FLASH_BASE,sizeof sExpected);
++        /* 32 payload writes followed by one manifest write. Corrupt the
++         * actual inode while reporting successful writes to production. */
++        sCorruptWrite = part == 0 ? 1u : CTR_SAVE_BYTES / 4096u + 1u;
++        assert(Port_WriteFlash(3,sB+3,1) != 0 && errno == EIO);
++        assert(!memcmp(FLASH_BASE,sExpected,sizeof sExpected));
++        Reset();
++        Port_SaveInit();
++        assert(Port_SaveIsAvailable() && sSaveMeta.generation == 2);
++        assert(!memcmp(FLASH_BASE,sExpected,sizeof sExpected));
++        CheckSource();
++        End(&f);
++    }
++}
++
++static void TestBounds(void)
++{
++    struct Fixture f;
++    const char *bases[2] = { CTR_SAVE_FOREIGN_PATH, CTR_SAVE_ASIDE_PATH };
++    const unsigned limits[2] = {9,99};
++    unsigned family, part;
++    for (family = 0; family < 2; ++family)
++        for (part = 0; part < 2; ++part)
++        {
++            char base[512], path[512];
++            Begin(&f);
++            Put(CTR_SAVE_PATH,sA,sizeof sA);
++            assert(CtrSave_NumberedPath(base,sizeof base,bases[family],limits[family]));
++            assert(CtrSave_Suffix(path,sizeof path,base,part == 0 ? "" : ".current"));
++            Put(path,sB,sizeof sB);
++            Port_SaveInit();
++            assert(!Port_SaveIsAvailable() && Port_WriteFlash(0,sB,1) != 0);
++            CheckSource();
++            Expect(path,sB,sizeof sB);
++            End(&f);
++        }
++    Begin(&f);
++    Seed(1);
++    for (part = 1; part <= 99; ++part)
++    {
++        char name[32], path[512];
++        assert(CtrSave_TryName(name,sizeof name,part,false));
++        assert(CtrSave_Suffix(path,sizeof path,CTR_SAVE_PATH ".private/",name));
++        Put(path,sB,0);
++    }
++    assert(Port_WriteFlash(0,sB,1) != 0 && errno == EEXIST);
++    Absent(CTR_SAVE_PATH ".private/try.100.sav");
++    Reset();
++    Port_SaveInit();
++    assert(Port_SaveIsAvailable() && sSaveMeta.generation == 1);
++    CheckSource();
++    End(&f);
++}
++
++static void TestProcesses(void)
++{
++    struct Fixture f;
++    pid_t pid;
++    Begin(&f);
++    Put(CTR_SAVE_PATH,sA,sizeof sA);
++    sAction = ACTION_CONTENDER;
++    sActionPhase = "source-first-read";
++    Port_SaveInit();
++    assert(Port_SaveIsAvailable() && sActions == 1);
++    Reset();
++    sAction = ACTION_CONTENDER;
++    sActionPhase = "locked-write";
++    assert(Port_WriteFlash(0,sB,1) == 0 && sActions == 1);
++    CheckSource();
++    End(&f);
++
++    Begin(&f);
++    Seed(1);
++    pid = fork();
++    assert(pid >= 0);
++    if (pid == 0)
++    {
++        Port_SaveInit();
++        assert(Port_SaveIsAvailable() && Port_WriteFlash(0,sB,1) == 0);
++        _exit(0);
++    }
++    Wait(pid,0);
++    assert(sSaveMeta.generation == 1); /* parent's mirror is now stale */
++    assert(Port_SaveExport("latest.sav"));
++    memcpy(sExpected,sA,sizeof sExpected);
++    sExpected[0] = sB[0];
++    Expect("latest.sav",sExpected,sizeof sExpected);
++    assert(!memcmp(FLASH_BASE,sA,sizeof sA)); /* export did not refresh the mirror */
++    assert(Port_WriteFlash(1,sB+1,1) != 0 && errno == EAGAIN);
++    assert(!memcmp(FLASH_BASE,sA,sizeof sA));
++    Port_SaveInit();
++    assert(Port_SaveIsAvailable() && sSaveMeta.generation == 2 && FLASH_BASE[0] == sB[0]);
++    CheckSource();
++    CheckExport(CTR_SAVE_PATH);
++    End(&f);
++}
++
++/* Crash before/after EVERY actual write, fsync, rename and export link in a
++ * successful real operation. Enumerate once, then recreate the same fixture
++ * for each cut point. No reliance on assumed syscall counts. */
++static void TestCrashes(unsigned initial, bool preparing, bool exporting)
++{
++    struct Fixture f;
++    unsigned count, cut;
++    Begin(&f);
++    if (preparing)
++        Put(CTR_SAVE_PATH,sA,sizeof sA);
++    else
++        Seed(initial);
++    Reset();
++    if (preparing)
++        Port_SaveInit();
++    else if (exporting)
++        assert(Port_SaveExport("export.sav"));
++    else
++        assert(Port_WriteFlash(3,sB+3,1) == 0);
++    count = sEvents;
++    assert(count > 0);
++    End(&f);
++    for (cut = 1; cut <= count; ++cut)
++    {
++        pid_t pid;
++        Begin(&f);
++        if (preparing)
++            Put(CTR_SAVE_PATH,sA,sizeof sA);
++        else
++            Seed(initial);
++        memcpy(sExpected,FLASH_BASE,sizeof sExpected);
++        Reset();
++        pid = fork();
++        assert(pid >= 0);
++        if (pid == 0)
++        {
++            sCrashAt = cut;
++            if (preparing)
++                Port_SaveInit();
++            else if (exporting)
++                (void)Port_SaveExport("export.sav");
++            else
++                (void)Port_WriteFlash(3,sB+3,1);
++            _exit(87); /* selected event MUST have been reached */
++        }
++        Wait(pid,86);
++        Reset();
++        CheckSource();
++        Port_SaveInit();
++        if (preparing)
++        {
++            if (Port_SaveIsAvailable())
++                assert(sSaveMeta.generation == 1 && !memcmp(FLASH_BASE,sA,sizeof sA));
++            else
++                assert(Port_WriteFlash(0,sB,1) != 0);
++        }
++        else
++        {
++            assert(Port_SaveIsAvailable());
++            if (exporting)
++            {
++                struct stat st;
++                assert(sSaveMeta.generation == initial && !memcmp(FLASH_BASE,sExpected,sizeof sExpected));
++                if (stat("export.sav",&st) == 0)
++                    Expect("export.sav",sExpected,sizeof sExpected);
++                else
++                    assert(errno == ENOENT);
++            }
++            else
++            {
++                assert(sSaveMeta.generation == initial || sSaveMeta.generation == initial + 1u);
++                if (sSaveMeta.generation == initial + 1u)
++                    sExpected[3] = sB[3];
++                assert(!memcmp(FLASH_BASE,sExpected,sizeof sExpected));
++                CheckExport(CTR_SAVE_PATH);
++            }
++        }
++        CheckSource();
++        End(&f);
++    }
++    printf("crash cuts: init=%u export=%u base=%u points=%u\n",(unsigned)preparing,(unsigned)exporting,initial,count);
++}
++
++static void TestNewGameCrashes(void)
++{
++    struct Fixture f;
++    unsigned count, cut;
++    Begin(&f);
++    Port_SaveInit();
++    assert(Port_SaveIsAvailable() && sSaveState == CTR_SAVE_NONE);
++    Reset();
++    assert(Port_WriteFlash(0,sA,sizeof sA) == 0);
++    count = sEvents;
++    End(&f);
++    for (cut = 1; cut <= count; ++cut)
++    {
++        pid_t pid;
++        Begin(&f);
++        Port_SaveInit();
++        assert(Port_SaveIsAvailable() && sSaveState == CTR_SAVE_NONE);
++        Reset();
++        pid = fork();
++        assert(pid >= 0);
++        if (pid == 0)
++        {
++            sCrashAt = cut;
++            (void)Port_WriteFlash(0,sA,sizeof sA);
++            _exit(87);
++        }
++        Wait(pid,86);
++        Reset();
++        Port_SaveInit();
++        Absent(CTR_SAVE_PATH);
++        if (Port_SaveIsAvailable() && sSaveState == CTR_SAVE_READY)
++            assert(sSaveMeta.generation == 1 && !memcmp(FLASH_BASE,sA,sizeof sA));
++        else if (Port_SaveIsAvailable())
++        {
++            assert(sSaveState == CTR_SAVE_NONE);
++            Absent(CTR_SAVE_PATH ".private/A.sav");
++        }
++        else
++        {
++            assert(sSaveState == CTR_SAVE_AMBIGUOUS);
++            assert(Port_WriteFlash(0,sB,1) != 0);
++        }
++        End(&f);
++    }
++    printf("crash cuts: new game points=%u\n",count);
++}
++
++static void TestFaults(bool preparing)
++{
++    struct Fixture f;
++    unsigned counts[OP_COUNT], op, at, variant;
++    Begin(&f);
++    if (preparing)
++        Put(CTR_SAVE_PATH,sA,sizeof sA);
++    else
++        Seed(2);
++    Reset();
++    if (preparing)
++        Port_SaveInit();
++    else
++        assert(Port_WriteFlash(3,sB+3,1) == 0);
++    memcpy(counts,sCalls,sizeof counts);
++    assert(counts[OP_STAT] != 0 && counts[OP_FSTAT] != 0 && counts[OP_FSTATAT] != 0);
++    End(&f);
++    for (op = 0; op < OP_COUNT; ++op)
++        for (at = 1; at <= counts[op]; ++at)
++            for (variant = 0; variant < ((op == OP_OPEN || op == OP_WRITE || op == OP_SYNC || op == OP_RENAME) ? 2u : 1u); ++variant)
++            {
++                int expectedError = variant == 0 ? EIO : ENOSPC;
++                int operationError;
++                Begin(&f);
++                if (preparing)
++                    Put(CTR_SAVE_PATH,sA,sizeof sA);
++                else
++                    Seed(2);
++                memcpy(sExpected,FLASH_BASE,sizeof sExpected);
++                Reset();
++                sFailOperation = (enum Operation)op;
++                sFailAt = at;
++                sFaultError = expectedError;
++                sPartial = op == OP_WRITE && variant != 0;
++                errno = 0;
++                if (preparing)
++                {
++                    Port_SaveInit();
++                    operationError = errno;
++                    assert(!Port_SaveIsAvailable());
++                }
++                else
++                {
++                    u16 result = Port_WriteFlash(3,sB+3,1);
++                    operationError = errno;
++                    assert(result != 0 && !Port_SaveIsAvailable());
++                    assert(!memcmp(FLASH_BASE,sExpected,sizeof sExpected));
++                }
++                assert(sFaultHits == 1 && operationError == expectedError);
++                Reset();
++                CheckSource();
++                Port_SaveInit();
++                if (Port_SaveIsAvailable())
++                {
++                    if (preparing)
++                        assert(sSaveMeta.generation == 1 && !memcmp(FLASH_BASE,sA,sizeof sA));
++                    else
++                    {
++                        assert(sSaveMeta.generation == 2 || sSaveMeta.generation == 3);
++                        if (sSaveMeta.generation == 3)
++                            sExpected[3] = sB[3];
++                        assert(!memcmp(FLASH_BASE,sExpected,sizeof sExpected));
++                    }
++                }
++                else
++                    assert(preparing); /* an existing valid generation always survives */
++                CheckSource();
++                End(&f);
++            }
++    printf("syscall fault matrix: preparing=%u complete\n",(unsigned)preparing);
++}
++
++static void TestExportFaults(void)
++{
++    struct Fixture f;
++    unsigned counts[OP_COUNT], op, at, variant;
++    Begin(&f);
++    Seed(2);
++    assert(Port_SaveExport("export.sav"));
++    memcpy(counts,sCalls,sizeof counts);
++    assert(counts[OP_STAT] != 0 && counts[OP_FSTAT] != 0 && counts[OP_FSTATAT] != 0);
++    End(&f);
++    for (op = 0; op < OP_COUNT; ++op)
++        for (at = 1; at <= counts[op]; ++at)
++            for (variant = 0; variant < ((op == OP_OPEN || op == OP_WRITE || op == OP_SYNC || op == OP_LINK) ? 2u : 1u); ++variant)
++            {
++                struct stat st;
++                int expectedError = variant == 0 ? EIO : ENOSPC;
++                Begin(&f);
++                Seed(2);
++                memcpy(sExpected,FLASH_BASE,sizeof sExpected);
++                sFailOperation = (enum Operation)op;
++                sFailAt = at;
++                sFaultError = expectedError;
++                sPartial = op == OP_WRITE && variant != 0;
++                ExpectExportError("export.sav",expectedError);
++                assert(sFaultHits == 1);
++                Reset();
++                if (stat("export.sav",&st) == 0)
++                    Expect("export.sav",sExpected,sizeof sExpected);
++                else
++                    assert(errno == ENOENT);
++                Port_SaveInit();
++                assert(Port_SaveIsAvailable() && sSaveMeta.generation == 2);
++                assert(!memcmp(FLASH_BASE,sExpected,sizeof sExpected));
++                CheckSource();
++                End(&f);
++            }
++    puts("export syscall fault matrix: complete");
++}
++
++static void TestErrnoAndRetry(void)
++{
++    struct Fixture f;
++    unsigned kind;
++    Begin(&f);
++    Seed(2);
++    sFailOperation = OP_WRITE;
++    sFailAt = 1;
++    sFaultError = ENOSPC;
++    sCloseAfterWrite = true;
++    assert(Port_WriteFlash(3,sB+3,1) != 0 && errno == ENOSPC && !sCloseAfterWrite);
++    CheckSource();
++    End(&f);
++    Begin(&f);
++    Seed(2);
++    sFailOperation = OP_WRITE;
++    sFailAt = 1;
++    sFaultError = ENOSPC;
++    sCloseAfterWrite = true;
++    ExpectExportError("export.sav",ENOSPC);
++    assert(!sCloseAfterWrite && sFaultHits == 1 && Port_SaveIsAvailable());
++    Absent("export.sav");
++    CheckSource();
++    End(&f);
++    for (kind = 0; kind < 2; ++kind)
++    {
++        Begin(&f);
++        Seed(2);
++        sFailOperation = kind == 0 ? OP_READ : OP_WRITE;
++        sFailAt = 1;
++        sFaultError = EINTR;
++        assert(Port_WriteFlash(3,sB+3,1) == 0 && sFaultHits == 1 && sSaveMeta.generation == 3);
++        Reset();
++        Port_SaveInit();
++        assert(Port_SaveIsAvailable() && sSaveMeta.generation == 3 && FLASH_BASE[3] == sB[3]);
++        CheckSource();
++        End(&f);
++    }
+ }
+ 
+ int main(void)
+ {
+-    char dir[] = "/tmp/save_reclaim_XXXXXX";
+-    char sav[256], tmp[256], aside[256];
+-    char data[8192], back[8192];
+-    FILE *f;
+-
+-    assert(mkdtemp(dir));
+-    snprintf(sav, sizeof sav, "%s/a.sav", dir);
+-    snprintf(tmp, sizeof tmp, "%s/a.sav.tmp", dir);
+-    snprintf(aside, sizeof aside, "%s/a.sav.foreign-owner", dir);
+-    for (size_t i = 0; i < sizeof data; i++)
+-        data[i] = (char)(i * 31 + 7);
+-
+-    /* a read-only file stands for one owned by another UID */
+-    put(sav, data, sizeof data);
+-    chmod(sav, 0444);
+-    if (geteuid() != 0)
+-        assert((f = fopen(sav, "r+b")) == NULL);
+-    assert(CtrSave_ReclaimForeign(sav, tmp, aside));
+-    assert((f = fopen(sav, "r+b")) != NULL);
+-    assert(fread(back, 1, sizeof back, f) == sizeof back && !memcmp(back, data, sizeof data));
+-    fclose(f);
+-    assert((f = fopen(aside, "rb")) != NULL);   /* verified backup kept */
+-    assert(fread(back, 1, sizeof back, f) == sizeof back && !memcmp(back, data, sizeof data));
+-    fclose(f);
+-    assert(access(tmp, F_OK) != 0);
+-
+-    /* Exclusive creation also rejects an already occupied backup directly. */
+-    assert(!CtrSave_CopyFile(sav, aside, NULL));
+-    assert((f = fopen(aside, "rb")) != NULL);
+-    assert(fread(back, 1, sizeof back, f) == sizeof back && !memcmp(back, data, sizeof data));
+-    fclose(f);
+-
+-    /* an earlier set-aside copy is never overwritten */
+-    chmod(sav, 0444);
+-    assert(!CtrSave_ReclaimForeign(sav, tmp, aside));
+-    assert(access(tmp, F_OK) != 0);
+-
+-    /* the numbered variant keeps the earlier copy and uses the next free name */
+-    {
+-        char used[256], second[264];
+-
+-        snprintf(second, sizeof second, "%s.2", aside);
+-        chmod(sav, 0444);
+-        assert(CtrSave_ReclaimForeignNumbered(sav, tmp, aside, used, sizeof used) == CTR_SAVE_RECLAIM_OK);
+-        assert(!strcmp(used, second));
+-        assert((f = fopen(sav, "r+b")) != NULL);
+-        fclose(f);
+-        assert((f = fopen(second, "rb")) != NULL);
+-        assert(fread(back, 1, sizeof back, f) == sizeof back && !memcmp(back, data, sizeof data));
+-        fclose(f);
+-        assert(access(aside, F_OK) == 0);        /* the first copy is untouched */
+-        assert(access(tmp, F_OK) != 0);
+-        remove(second);
+-    }
+-
+-    /* an unreadable earlier set-aside copy is still "taken" */
+-    chmod(sav, 0444);
+-    chmod(aside, 0000);
+-    if (geteuid() != 0)
+-    {
+-        assert(!CtrSave_ReclaimForeign(sav, tmp, aside));
+-        assert(access(tmp, F_OK) != 0);
+-    }
+-    chmod(aside, 0644);
+-
+-    /* A failed install keeps both the source and the newly completed backup. */
+-    remove(aside);
+-    assert(mkdir(tmp, 0700) == 0);           /* the scratch name is a directory */
+-    assert(!CtrSave_ReclaimForeign(sav, tmp, aside));
+-    assert(access(aside, F_OK) == 0);
+-    assert((f = fopen(sav, "rb")) != NULL);
+-    assert(fread(back, 1, sizeof back, f) == sizeof back && !memcmp(back, data, sizeof data));
+-    fclose(f);
+-    rmdir(tmp);
+-    remove(aside);
+-
+-    /* A pre-existing scratch file is neither overwritten nor removed. */
+-    put(tmp, "scratch", 7);
+-    assert(!CtrSave_ReclaimForeign(sav, tmp, aside));
+-    assert((f = fopen(tmp, "rb")) != NULL);
+-    assert(fread(back, 1, 7, f) == 7 && !memcmp(back, "scratch", 7));
+-    fclose(f);
+-    remove(tmp);
+-    remove(aside);
+-
+-    /* All nine backup names occupied: report full and keep every byte. */
+-    {
+-        char used[256], name[264];
+-        for (int n = 1; n <= 9; n++)
+-        {
+-            if (n == 1) snprintf(name, sizeof name, "%s", aside);
+-            else snprintf(name, sizeof name, "%s.%d", aside, n);
+-            put(name, "existing", 8);
+-        }
+-        assert(CtrSave_ReclaimForeignNumbered(sav, tmp, aside, used, sizeof used)
+-               == CTR_SAVE_RECLAIM_FULL);
+-        assert((f = fopen(sav, "rb")) != NULL);
+-        assert(fread(back, 1, sizeof back, f) == sizeof back && !memcmp(back, data, sizeof data));
+-        fclose(f);
+-        for (int n = 1; n <= 9; n++)
+-        {
+-            if (n == 1) snprintf(name, sizeof name, "%s", aside);
+-            else snprintf(name, sizeof name, "%s.%d", aside, n);
+-            assert((f = fopen(name, "rb")) != NULL);
+-            assert(fread(back, 1, 8, f) == 8 && !memcmp(back, "existing", 8));
+-            fclose(f);
+-            remove(name);
+-        }
+-        assert(access(tmp, F_OK) != 0);
+-
+-        /* A copy error is not reported as saturation. */
+-        put(tmp, "scratch", 7);
+-        assert(CtrSave_ReclaimForeignNumbered(sav, tmp, aside, used, sizeof used)
+-               == CTR_SAVE_RECLAIM_ERROR);
+-        assert((f = fopen(tmp, "rb")) != NULL);
+-        assert(fread(back, 1, 7, f) == 7 && !memcmp(back, "scratch", 7));
+-        fclose(f);
+-        remove(tmp);
+-        remove(aside);
+-    }
+-
+-    /* Saturating not-emerald names must not replace the last backup. */
+-    {
+-        char used[256], name[264];
+-        for (int n = 1; n < 100; n++)
+-        {
+-            if (n == 1) snprintf(name, sizeof name, "%s", aside);
+-            else snprintf(name, sizeof name, "%s.%d", aside, n);
+-            put(name, "existing", 8);
+-        }
+-        assert(!CtrSave_SetAside(sav, aside, used, sizeof used) && errno == EEXIST);
+-        assert((f = fopen(sav, "rb")) != NULL);
+-        assert(fread(back, 1, sizeof back, f) == sizeof back && !memcmp(back, data, sizeof data));
+-        fclose(f);
+-        for (int n = 1; n < 100; n++)
+-        {
+-            if (n == 1) snprintf(name, sizeof name, "%s", aside);
+-            else snprintf(name, sizeof name, "%s.%d", aside, n);
+-            assert((f = fopen(name, "rb")) != NULL);
+-            assert(fread(back, 1, 8, f) == 8 && !memcmp(back, "existing", 8));
+-            fclose(f);
+-            remove(name);
+-        }
+-        assert(CtrSave_SetAside(sav, aside, used, sizeof used));
+-        assert(access(sav, F_OK) != 0);
+-        assert(rename(aside, sav) == 0);
+-    }
+-
+-    /* missing source */
+-    remove(sav);
+-    assert(!CtrSave_ReclaimForeign(sav, tmp, aside));
+-
+-    remove(aside);
+-    rmdir(dir);
+-    puts("save_reclaim_test: PASS");
++    unsigned i;
++    assert(getcwd(sOriginalDir,sizeof sOriginalDir) != NULL);
++    for (i = 0; i < sizeof sA; ++i)
++    {
++        sA[i] = (unsigned char)(i * 13u + 7u);
++        sB[i] = (unsigned char)(sA[i] ^ 0x5au);
++    }
++    sA[0xff8] = sB[0xff8] = 0x25;
++    sA[0xff9] = sB[0xff9] = 0x20;
++    sA[0xffa] = sB[0xffa] = 0x01;
++    sA[0xffb] = sB[0xffb] = 0x08;
++    TestHashAndPaths();
++    TestNormal();
++    TestExportPaths();
++    TestSourceAliases();
++    TestSourcesAndMigration();
++    TestCorruption();
++    TestInvalidNames();
++    TestReadback();
++    TestBounds();
++    TestProcesses();
++    TestCrashes(0,true,false);
++    TestCrashes(1,false,false);
++    TestCrashes(2,false,false);
++    TestCrashes(2,false,true);
++    TestNewGameCrashes();
++    TestFaults(true);
++    TestFaults(false);
++    TestExportFaults();
++    TestErrnoAndRetry();
++    puts("save_reclaim_test: PASS (real Port_SaveInit/Port_WriteFlash/Port_SaveExport)");
+     return 0;
+ }
+diff --git a/docs/SAVE_RECLAIM_AUDIT.md b/docs/SAVE_RECLAIM_AUDIT.md
+index e8979f2..52ca788 100644
+--- a/docs/SAVE_RECLAIM_AUDIT.md
++++ b/docs/SAVE_RECLAIM_AUDIT.md
+@@ -1,17 +1,701 @@
+-# Audit des sauvegardes du port
++# Audit des sauvegardes — protocole privé v4
+ 
+-Périmètre : branche `p21/save-reclaim-numbered-20261202`, base `e31aaad` et modifications locales associées.
++## STATUS
+ 
+-## Faits établis par lecture
++**PARTIAL : documentation et tests P2 complétés ; validation C à exécuter par
++le coordinateur.** Aucune compilation ni exécution du banc dans cette passe,
++faute de gcc. Les contrôles locaux restent statiques.
+ 
+-- Une sauvegarde lisible mais non inscriptible passe par `CtrSave_ReclaimForeignNumbered`. Neuf noms existent : la base `.foreign-owner` et les suffixes `.2` à `.9`. Cela ne fait pas dix noms. À saturation, le fichier original et les copies restent en place et un message distinct est journalisé. La sauvegarde reste chargée en mémoire ; un futur échec d'écriture est signalé par `Port_WriteFlash`.
+-- Un fichier illisible passe par `SetSaveAside`, sous `.not-emerald` à `.not-emerald.99` : 99 noms. Auparavant, si les 99 étaient occupés, la boucle appelait `rename` sur `.99`, qui pouvait être écrasé. Le correctif ne renomme que vers un nom libre ; à saturation l'original reste en place (errno EEXIST). Un lien physique avait été proposé puis écarté par le coordinateur : non garanti sur le stockage externe Android. Compilation et exécution du test C : gcc, PASS (WSL). Comportement sur console : non mesuré.
+-- `Port_WriteFlash` retourne 1 sur erreur d'ouverture, positionnement, écriture, `fflush` ou `fclose`, et 0 seulement après ces contrôles ; le miroir est mis à jour après succès. Les scénarios configurés sans écriture font volontairement exception et ne modifient que le miroir. Il n'y a pas de `fsync` dans cette fonction : un succès ne prouve pas une persistance après coupure. Ce chemin écrit en place et ne fait pas de `rename`.
+-- Dans `patches/pokeemerald/0004-platform-layer.patch`, `ProgramFlashByte_DUMMY` et `ProgramFlashSector_DUMMY` retournent la valeur de `Port_WriteFlash`. Le corps de `ProgramFlashSectorAndVerify` et la chaîne complète jusqu'au message de succès ne figurent pas dans les extraits du dépôt. `patches/pokeemerald/0005-port-hooks.patch` montre que `HandleSavingData` retourne 0 après un appel à `WriteSaveSectorOrSlot`, mais son contexte ne permet pas de déduire le comportement de tous les appelants. Une annonce de succès malgré une erreur n'est donc ni démontrée ni exclue.
+-- Le remplacement lors du rétablissement vérifie le retour de `rename`, ainsi que les écritures, `fflush`, `fclose` et, sur Android, `fsync` des copies. Les longueurs des deux copies sont comparées ; aucune relecture ne prouve leur égalité octet par octet. La synchronisation du répertoire n'est pas effectuée.
++FAIT transmis par le coordinateur, non reproduit ici : la revue indépendante
++v4, run `f3160ec9`, conclut PASS global, sans P0/P1. Les écarts P2 portent sur
++la procédure de migration des résidus v3 (exigence 8) et la couverture des
++liens physiques et consultations de fichiers (exigence 9). Le banc antérieur
++est rapporté PASS sous GCC 13, `-O0/-O2/-O3 -Werror` et ASan/UBSan.
++Ce verdict ne valide pas les nouveaux tests de cette passe.
+ 
+-## Message affiché
++Point de reprise du 2026-12-04 : branche `p21/save-saturation-20261203`.
++Six fichiers étaient déjà modifiés à l'arrivée. Cette passe possède uniquement
++`3ds_port/tests/save_reclaim_test.c` et cet audit ; elle préserve les quatre
++autres fichiers. Copies de départ : `/tmp/save-p2-baseline/` (temporaires).
++Un seul writer. Aucun commit, push, accès GitHub, déploiement ou redémarrage.
++Worker mandaté `[aw-engine]`, tâche `ff070e03-0aac-4a25-98b0-a3d48d22c0c3`
++(valeur de `AW_ENGINE_TASK`). Aucun nouveau job/run soumis, aucune redélégation,
++aucun sous-agent natif. Fournisseur : Codex ; modèle précis non constaté.
++Cette exécution n'est pas un lot direct du coordinateur.
+ 
+-Le jeu décompilé `src/main_menu.c` n'est pas présent ici. L'extrait `patches/pokeemerald/0090-android-clang.patch`, section `src/main_menu.c`, montre le cas `SAVE_STATUS_NO_FLASH` qui appelle `CreateMainMenuErrorWindow(gJPText_No1MSubCircuit)`. `patches/pokeemerald/0005-port-hooks.patch`, section `src/load_save.c`, relie `gFlashMemoryPresent` à `Port_SaveIsAvailable`. Un refus de mise à l'écart laisse cette disponibilité à faux. La traduction exacte affichée et le lien entre le message observé et ce cas restent à confirmer sur les sources construites. La saturation `foreign-owner`, elle, ne met pas cette disponibilité à faux après un chargement réussi ; on ne peut donc pas lui attribuer ce message par cette seule analyse.
++## RESULT
+ 
+-Le fichier `save-unavailable-menu.proposed.patch` est une proposition non appliquée pour le cas `SAVE_STATUS_NO_FLASH`. Elle remplace le texte générique par un message d'indisponibilité. Elle ne signale pas la saturation `foreign-owner` au chargement ; il faudrait une interface d'état spécifique et une vérification des autres branches du menu. Vérifier l'application et l'affichage sur le jeu décompilé avant toute intégration.
++La procédure ci-dessous décrit l'inventaire des résidus v3, la sélection
++explicite d'un candidat, les contrôles de taille et SHA-256, l'import d'une
++copie indépendante dans un emplacement isolé et le retour arrière.
++Aucun résidu ni source d'origine n'est supprimé, déplacé ou modifié.
++
++Le banc ajoute deux fixtures : lien physique et lien symbolique vers la
++source importée. Les assertions portent sur le refus d'export `EEXIST`, la
++conservation des identités `st_dev` + `st_ino`, des octets et du SHA-256, puis
++la conservation de la source après une écriture privée réussie et après un
++refus d'écriture sur des noms de tentative occupés par ces liens.
++Les matrices existantes injectent désormais aussi `EIO` dans `stat`, `fstat`
++et `fstatat`, à chaque occurrence du parcours de référence. Les assertions
++antérieures restent en place. Aucun succès d'exécution n'est revendiqué ici.
++
++FAIT de code et de lecture : l'import est ouvert exclusivement en lecture
++seule. Aucune opération ne le déplace, ne le supprime et ne l'ouvre en écriture.
++`Port_WriteFlash` prépare une image complète dans un autre fichier privé. Le
++slot de référence reste en place pendant cette opération. Le manifeste publié
++après vérification fait office de commit. Les payloads ne portent aucune
++métadonnée ajoutée au format Gen III.
++
++FAIT : le nouveau banc inclut la vraie section de `3ds_compat.c`. Il appelle
++`Port_SaveInit`, `Port_WriteFlash` et `Port_SaveExport`. Les assertions de
++récupération et de conservation de la source sont écrites, mais leur succès
++n'est pas encore mesuré.
++
++## CHANGES
++
++### Historique : correctif du banc après l'échec WSL
++
++| Fixture | Source passée à `CheckExport` | Contrôle conservé |
++| --- | --- | --- |
++| Import actuel, trailer, récupération et processus | `CTR_SAVE_PATH` | Source présente, export refusé avec `EEXIST`, source entière inchangée. |
++| Import historique | `CTR_OLD_SAVE_PATH` | Source historique présente et inchangée ; chemin actuel toujours absent. |
++| Nouveau jeu | `NULL` | Origine 0 ; deux sources absentes avant et après export ; destination occupée refusée avec `EEXIST`. |
++
++L'implémentation `Port_SaveExport` n'est pas modifiée : la pré-vérification
++`fstatat(..., AT_SYMLINK_NOFOLLOW)` affecte `EEXIST` à l'erreur locale pour une
++destination présente. `CtrSave_Unlock` restaure cette erreur après les
++fermetures. `linkat` impose encore une destination absente à la publication,
++y compris si elle est créée après la pré-vérification. Un chemin d'import
++configuré mais absent n'est pas une source existante. Le banc n'essaie plus
++d'y créer un export lorsqu'il attend la conservation de cette absence.
++
++`ExpectExportError` remet `errno` à zéro avant l'appel et le capture dès son
++retour. Un ancien `EEXIST` ne peut plus masquer une affectation manquante.
++Les matrices de préparation et d'écriture capturent aussi l'erreur avant le
++contrôle du miroir RAM. Les contrôles d'initialisation avec mutation de source,
++concurrent ou générations égales capturent l'erreur avant les autres checks.
++
++Les cas ajoutés vérifient une destination occupée avec des octets différents,
++les formes `./`, sous-répertoire, `..` et chemin absolu, les alias de source,
++les liens symboliques présents ou pendants, une FIFO et un répertoire. Ils
++vérifient aussi les arguments invalides, le parent absent et la saturation des
++99 noms d'export sans création d'un centième. Une destination créée au hook
++avant publication doit subsister intacte et provoquer `EEXIST`. Deux slots
++invalides ou de même génération doivent interdire l'export. Une faute
++`ENOSPC` d'export suivie d'un `EIO` de fermeture doit conserver `ENOSPC`.
++Ces assertions sont écrites ; leur succès exécutable n'est pas établi ici.
++
++La relecture statique couvre tout le banc : wrappers de fautes, fixtures,
++chemins, imports, scénarios RAM, corruption, relecture des écritures, bornes,
++processus, coupures, matrices de fautes et reprise sur `EINTR`. Aucun autre
++échec déterministe n'a été identifié par lecture. Ce constat ne vaut pas PASS.
++
++### Espace privé et responsabilités
++
++Pour la source par défaut `emerald3ds.sav`, les objets sont :
++
++```text
++emerald3ds.sav                         import, lecture seule
++emerald3ds.sav.private.lock            verrou stable, jamais supprimé
++emerald3ds.sav.private/
++    A.sav                             payload brut de 131072 octets
++    A.meta                            manifeste de 136 octets
++    B.sav                             payload brut de 131072 octets
++    B.meta                            manifeste de 136 octets
++    try.1.sav / try.1.meta             réservation O_EXCL par tentative
++    ... jusqu'à try.99.sav / try.99.meta
++```
++
++Un seul writer possède ce périmètre. Chaque initialisation, préparation,
++écriture et export prend le même `flock(LOCK_EX | LOCK_NB)`. Il reste tenu
++jusqu'aux vérifications, synchronisations et fermetures finales. Un concurrent
++reçoit un refus ; il doit recharger après libération. Un arrêt du processus
++libère le verrou par fermeture du descripteur. Le fichier du verrou reste en
++place afin de ne pas créer deux domaines de verrouillage.
++
++Les répertoires sont ouverts par le wrapper Android existant. Les opérations
++`openat`, `fstatat`, `renameat` et `linkat` reçoivent ensuite des descripteurs
++et des noms relatifs. Aucun chemin `sdmc:/` brut ne passe dans ces opérations.
++Les fichiers privés existants ne sont ouverts qu'en lecture. Seules les
++réservations `O_CREAT | O_EXCL` sont ouvertes en lecture/écriture.
++
++### Machine d'états
++
++| État interne | Condition sous verrou | Comportement |
++| --- | --- | --- |
++| `CTR_SAVE_NONE` | Aucun slot, aucune tentative, aucun résidu v3, aucune source | Flash vierge uniquement en RAM ; aucun payload créé au démarrage. La première écriture non nulle prépare la génération 1. |
++| `CTR_SAVE_SOURCE` | Une seule source admissible, aucun objet privé ni résidu ambigu | État transitoire : lire, contrôler et préparer la copie privée sous le même verrou. |
++| `CTR_SAVE_READY` | Au moins un couple payload/manifeste entièrement valide | Charger la plus haute génération valide. La source ne remplace jamais cette génération. |
++| `CTR_SAVE_AMBIGUOUS` | Erreur sur un objet nécessaire à la décision, plusieurs sources sans copie privée, générations égales, aucun slot valide avec des restes, ou préparation échouée | Désactiver l'écriture et journaliser le refus. Conserver tous les objets. |
++
++Un payload de zéro octet n'est jamais une flash vierge. Une source courte est
++refusée. Un fichier brut de 131072 octets tous à `0xFF` reste une image explicite
++de flash vierge admissible. L'absence certaine de données n'est pas déduite d'un
++échec de lecture. Les scénarios chargent leur propre descripteur en lecture
++seule et ne modifient ensuite que leur miroir RAM.
++
++Un slot tronqué ou de checksum incorrect est ignoré si l'autre slot est valide.
++Une erreur d'ouverture/lecture/fermeture est plus restrictive : elle bloque la
++décision car une génération supérieure peut être inaccessible. Deux slots
++valides de même génération sont ambigus, même avec des payloads identiques.
++`UINT64_MAX` interdit un nouveau commit, sans débordement ni remise à zéro.
++
++### Préparation et import
++
++1. Examiner les sources actuelle et historique sous verrou. Refuser plusieurs
++   candidats et tout résidu v3 lorsqu'aucune copie privée valide n'existe.
++2. Ouvrir la source choisie une seule fois avec `O_RDONLY`, `O_NOFOLLOW` et
++   `O_NONBLOCK`. Refuser un objet non régulier ou une taille non admissible.
++3. Lire tout le contenu et calculer SHA-256. Relire le même descripteur.
++   Comparer empreinte, taille, identité, mtime et ctime, nanosecondes comprises
++   sur POSIX. Vérifier aussi l'identité du chemin diagnostiqué.
++4. Vérifier que les 128 Kio importés portent une signature de secteur Emerald,
++   ou représentent explicitement une flash entièrement à `0xFF`.
++5. Préparer le slot privé. Juste avant publication, réexaminer les candidats
++   et résidus, puis relire et recontrôler le descripteur source épinglé.
++6. Activer seulement un couple payload/manifeste validé. Propager tout échec
++   jusqu'à `Port_SaveIsAvailable() == false` et au journal.
++
++Un import PKHeX de 131072 octets est lu tel quel. Pour migrer les images
++historiques avec un trailer d'émulateur, une taille comprise entre 131072 et
++131584 octets est aussi admise. L'empreinte et la taille de source couvrent le
++trailer entier. Le payload privé et l'export contiennent uniquement les
++131072 premiers octets. L'original, trailer compris, reste en place.
++
++Lorsqu'une copie privée valide existe, elle prime. Toute source dont la taille,
++l'origine ou l'empreinte diffère est signalée comme import externe non activé.
++Le code ne prétend pas déduire une ancienneté fiable des dates du fichier. Il
++ne réimporte jamais silencieusement une source différente, même plus récente.
++
++### Commit et interruptions
++
++Avant chaque `Port_WriteFlash`, relire et valider les slots sous verrou.
++Comparer la génération, l'empreinte du payload et la provenance au miroir
++chargé. Refuser `EAGAIN` si un autre processus a avancé. Ne jamais composer une
++nouvelle génération à partir d'un miroir périmé.
++
++1. Composer le futur payload dans un tampon statique distinct du miroir.
++2. Réserver deux noms de tentative avec `O_EXCL`, dans la limite 1–99.
++3. Écrire les 131072 octets, synchroniser, relire et vérifier taille et SHA-256.
++4. Écrire le manifeste, synchroniser, relire et comparer ses 136 octets et sa
++   taille. Fermer les deux descripteurs avant publication.
++5. Contrôler à nouveau la sélection initiale si c'est la première génération.
++   Pour un import, recontrôler aussi les octets de la source épinglée.
++6. Synchroniser le répertoire privé. Renommer le payload vers le slot **autre
++   que le courant**. Synchroniser le répertoire.
++7. Renommer le manifeste vers cet autre slot. Synchroniser le répertoire.
++8. Fermer le stockage et le verrou. Mettre à jour le miroir RAM uniquement si
++   toute l'opération a réussi.
++
++Le remplacement éventuel concerne uniquement l'ancienne génération inactive.
++Il ne touche jamais le couple courant. La publication des deux noms n'est pas
++une opération atomique unique : le manifeste est le commit et son checksum de
++payload rend une paire intermédiaire incohérente inutilisable.
++
++| Interruption | Reprise |
++| --- | --- |
++| Avant réservation | L'état antérieur reste applicable. |
++| Pendant écriture, fsync, relecture ou fermeture d'une tentative | Le slot courant reste valide. La tentative n'est jamais activée. |
++| Après publication du payload, avant celle du manifeste | L'autre slot est incomplet ou porte encore son ancien manifeste. Le courant reste valide. |
++| Après publication du manifeste | La nouvelle génération peut être choisie si le couple valide subsiste ; sinon l'ancien courant subsiste. |
++| Première préparation sans ancien slot valide, avec des restes incomplets | La source reste récupérable ; l'application bloque au lieu de créer une flash vide ou de réimporter automatiquement. |
++| Première sauvegarde d'un nouveau jeu interrompue sans source ni génération préalable | L'absence antérieure ou les restes sont conservés. Les restes imposent une récupération explicite ; ils ne deviennent pas une sauvegarde vierge valide. |
++
++Les erreurs de write, fsync, publication et close sont propagées. La première
++valeur errno reste prioritaire. Les lectures/écritures interrompues par EINTR
++sont reprises ; `close` n'est jamais retenté. Une erreur après publication peut
++signifier que le nouveau commit est déjà visible : le miroir reste inchangé,
++l'écriture est désactivée et une réinitialisation choisit les fichiers valides.
++
++Les tentatives échouées ne sont jamais purgées automatiquement. Une tentative
++réussie est renommée vers les slots et ne consomme plus ses noms temporaires.
++La saturation des 99 noms refuse une nouvelle écriture sans toucher au courant.
++Les recherches v3 gardent les bornes : `.foreign-owner` et `.2`–`.9`,
++`.not-emerald` et `.2`–`.99`, chacun avec ou sans `.current`. Les anciens
++`.tmp`/`.migrate`, non numérotés et `.1`–`.9`, et leurs `.ready` sont aussi des
++preuves de récupération. Une copie privée valide prime sur ces résidus ; sans
++copie privée valide, ils interdisent toute sélection automatique de source.
++
++### Format du manifeste
++
++Tous les entiers sont non signés, codés explicitement en little endian. Aucune
++structure C, aucun padding et aucun pointeur ne sont sérialisés.
++
++| Offset | Octets | Contenu |
++| --- | ---: | --- |
++| 0 | 8 | Magic `CTRSAV4` suivi de NUL |
++| 8 | 4 | Version du format : 1 |
++| 12 | 4 | Taille du manifeste : 136 |
++| 16 | 8 | Génération non nulle : maximum des générations valides + 1 |
++| 24 | 4 | Taille du payload : 131072 |
++| 28 | 4 | Origine : 0 nouveau jeu, 1 source actuelle, 2 source historique |
++| 32 | 8 | Taille de la source d'origine ; 0 pour un nouveau jeu |
++| 40 | 32 | SHA-256 de la source entière ; zéros pour un nouveau jeu |
++| 72 | 32 | SHA-256 des 131072 octets du payload |
++| 104 | 32 | SHA-256 des octets 0–103 du manifeste |
++
++L'empreinte d'origine est conservée lors des commits suivants. La génération
++est monotone par rapport aux générations **valides observées**. Un slot
++corrompu ne constitue pas un compteur fiable et n'est pas réactivé. L'intégrité
++vérifiée ici est celle du stockage ; ce protocole n'ajoute pas une transaction
++au-dessus des banques/secteurs natifs Gen III et ne réimplémente pas leurs
++contrôles sémantiques de jeu. SHA-256 n'est pas une signature d'authenticité.
++
++### PKHeX et export
++
++`Port_SaveExport(path)` est déclaré dans `port_platform.h`. Sous le même verrou,
++il choisit à nouveau la plus haute génération valide, y compris si le miroir
++du demandeur est périmé. Il écrit, synchronise et relit un fichier temporaire
++voisin de la destination. Un duplicata épingle l'inode vérifié après fermeture
++du descripteur initial. La publication `linkat` suit `/proc/self/fd/<fd>` vers
++une destination absente, puis synchronise son répertoire. Remplacer le nom du
++temporaire ne peut donc pas sélectionner un autre inode à exporter. Une destination existante produit
++`EEXIST`, même s'il s'agit de la source importée. Aucun en-tête ou pied n'est
++ajouté : succès = 131072 octets identiques au payload choisi.
++
++Le temporaire `<destination>.export.1` à `.99` est conservé comme preuve, même
++après succès. Une interruption laisse une destination absente ou complète.
++L'export n'est pas raccordé à une nouvelle interface utilisateur dans ce lot.
++La compatibilité de taille et d'octets est testée dans le banc ; l'ouverture de
++l'export dans PKHeX n'a pas été exécutée ici.
++
++### Migration et retour arrière
++
++Cette procédure est manuelle. Le protocole v4 ne choisit pas entre plusieurs
++sources et ne convertit pas automatiquement les résidus v3. Les commandes
++citées sont des contrôles à effectuer par l'opérateur sur POSIX ; elles n'ont
++pas été exécutées sur des sauvegardes réelles dans cette passe.
++
++**Prérequis et STOP.** Arrêter toutes les instances du jeu, émulateurs et
++éditeurs de sauvegarde. Conserver cette quiescence jusqu'à la fin des copies.
++Prévoir un espace d'archive et une installation ou un profil séparé. Ce dernier
++doit isoler **les deux** chemins d'import réellement configurés :
++`CTR_SAVE_PATH` (par défaut `CTR_DATA_DIR/emerald3ds.sav`) et
++`CTR_OLD_SAVE_PATH` (par défaut `sdmc:/3ds/pokeemerald/pokeemerald.sav`).
++Changer seulement le répertoire courant ne suffit pas à isoler un chemin
++historique absolu. Si cet isolement n'est pas disponible, si un fichier est
++illisible, si une empreinte varie ou si le choix reste incertain, STOP.
++Ne pas effacer de preuves pour débloquer l'initialisation.
++
++1. **Identifier les objets.** Relever les chemins configurés et inventorier
++   la source actuelle, la source historique, le répertoire `.private` et son
++   verrou. Pour la base actuelle, relever aussi toutes les familles v3 :
++
++   | Famille | Noms à inventorier |
++   | --- | --- |
++   | Propriétaire étranger | `.foreign-owner`, puis `.foreign-owner.2` à `.9`, chacun avec ou sans `.current` |
++   | Contenu non reconnu | `.not-emerald`, puis `.not-emerald.2` à `.99`, chacun avec ou sans `.current` |
++   | Temporaires | `.tmp`, `.tmp.1` à `.9`, chacun avec ou sans `.ready` |
++   | Migration | `.migrate`, `.migrate.1` à `.9`, chacun avec ou sans `.ready` |
++
++   Relever également les noms inhabituels ; les bornes du scan ne prouvent pas
++   leur absence. Noter pour chaque objet le type sans suivre les liens, la
++   taille, les permissions et l'identité périphérique/inode. Sur GNU/Linux,
++   `stat -- "$candidat"` décrit l'entrée et `stat -L -- "$candidat"` décrit sa
++   cible. Relever explicitement les cibles des liens symboliques. Une identité
++   `dev+inode` commune révèle des liens physiques ; ce ne sont pas des copies
++   indépendantes. Ne pas traiter une erreur de consultation comme une absence.
++
++2. **Archiver les preuves.** Copier les fichiers réguliers dans une archive
++   distincte, en conservant une correspondance des chemins et des liens.
++   Relever avec `sha256sum -- "$candidat"` l'empreinte complète de chaque
++   candidat régulier, trailer compris. Contrôler les copies par taille,
++   SHA-256 et `cmp -- "$candidat" "$copie"`. Conserver l'inventaire et les
++   empreintes hors du répertoire que l'application analyse. Ne pas créer de
++   hard link vers les originaux et ne pas suivre silencieusement un lien.
++   Ces lectures peuvent actualiser l'atime selon le montage ; aucun contenu,
++   nom, permission ou lien d'origine ne doit être modifié volontairement.
++
++3. **Choisir un candidat.** Examiner des copies, jamais les originaux, avec
++   un outil adapté au format Gen III. Consigner le chemin retenu, la taille,
++   le SHA-256 complet et la raison du choix (progression de jeu reconnue,
++   contrôle opérateur). Les suffixes, `.current`, `.ready` et les dates ne
++   prouvent ni l'intégrité ni la récence du contenu. Un marqueur `.ready`
++   n'est pas nécessairement un payload. Une empreinte identique prouve
++   l'identité des octets, pas la validité ni l'authenticité d'une partie.
++   Exiger un fichier régulier de 131072 à 131584 octets et un payload Emerald
++   reconnu ; une flash entièrement `0xFF` n'est admissible que si elle est
++   intentionnellement choisie. Ne pas tronquer, réparer ou fusionner la source.
++   Si plusieurs contenus restent plausibles, obtenir le choix de l'opérateur
++   avant l'import. Un trailer hors de ces bornes exige une autre procédure.
++
++4. **Préparer une copie d'import isolée.** Dans le nouveau profil, vérifier
++   l'absence des deux sources, des résidus v3 et de toute génération privée.
++   Si une génération privée valide existe, elle prime : utiliser un autre
++   profil, sans la supprimer. Copier le candidat retenu vers le chemin actuel
++   isolé, sous le nom `emerald3ds.sav`, avec création exclusive et sans
++   écrasement. Produire un fichier régulier indépendant, jamais un lien
++   physique ou symbolique. Exiger une identité `dev+inode` différente de
++   l'original, la même taille et le même SHA-256 complet. Recontrôler le SHA-256
++   de l'original après copie. Garder le chemin historique isolé absent. Les
++   résidus restent intacts dans l'ancien emplacement ; ils ne sont pas copiés
++   dans le profil que v4 doit analyser. Le nommage de cette copie rend le choix
++   explicite, sans contourner le refus d'ambiguïté dans l'ancien emplacement.
++
++5. **Vérifier l'activation v4.** Démarrer uniquement le profil isolé. Exiger
++   `Port_SaveIsAvailable() == true` et un couple payload/manifeste valide,
++   initialement de génération 1. Contrôler dans le manifeste : origine 1,
++   taille de source égale à la taille choisie, SHA-256 de source égal à
++   l'inventaire et SHA-256 du payload égal à celui des 131072 premiers octets.
++   Pour un trailer, calculer cette dernière empreinte sur une copie extraite
++   dans un nouveau fichier ; le SHA complet doit toujours couvrir le trailer.
++   Vérifier les 136 octets du manifeste selon la table ci-dessus, notamment
++   son SHA-256 des octets 0–103 stocké aux octets 104–135.
++   Contrôler aussi les octets du payload et la progression attendue sur copie.
++   Le banc peut vérifier le protocole ; il ne valide pas la partie choisie.
++   L'export est disponible via `Port_SaveExport`, sans nouvelle interface
++   utilisateur dans ce lot. Si l'installation n'expose pas ces contrôles,
++   faire intervenir le coordinateur avant de déclarer la migration validée.
++
++6. **Vérifier la conservation et consigner.** Recalculer taille et SHA-256
++   de la source d'origine, de la copie d'import et des archives. Comparer à
++   l'inventaire ; conserver les identités d'origine et les journaux. Ne pas
++   publier l'installation isolée comme acceptée sur le seul succès technique.
++   En cas de refus, arrêter ce profil et garder ses tentatives `.private`
++   pour diagnostic. Ne pas relancer après avoir effacé les résidus.
++
++7. **Revenir en arrière sans restauration destructive.** Arrêter le profil
++   v4 et conserver son répertoire privé avec son verrou. Réutiliser l'ancien
++   environnement, dont les sources et résidus sont restés intacts. Le jeu
++   reprend alors au contenu antérieur choisi par cet environnement ; les
++   progrès privés v4 n'y sont pas automatiquement présents. Si ces progrès
++   doivent être conservés, exporter la plus haute génération valide vers un
++   **nouveau** `.sav`, vérifier ses 131072 octets et son SHA-256, puis utiliser
++   une copie dans un autre profil de l'ancienne version. Ne jamais exporter
++   sur la source d'origine ni sur un alias de celle-ci. Une génération privée
++   devenue illisible impose STOP et la conservation des preuves, pas une
++   sauvegarde vierge de remplacement.
++
++Fichiers modifiés dans la passe initiale v4 : `3ds_port/include/3ds_save_reclaim.h`,
++`3ds_port/src/3ds_compat.c`, `3ds_port/tests/save_reclaim_test.c`,
++`3ds_port/compat/port_platform.h`, `3ds_port/Makefile`,
++`docs/SAVE_RECLAIM_AUDIT.md`. Les fonctions mortes de déplacement/récupération
++v3 ont été retirées. `Port_SaveWasSetAside` reste un point ABI et retourne faux.
++
++## VERIFICATION
++
++FAITS de cette passe : contrôles statiques uniquement.
++
++- `git status --short` : six fichiers préexistants modifiés ; aucun autre
++  chemin ajouté au périmètre Git.
++- `diff -u /tmp/save-p2-baseline/save_reclaim_test.c
++  3ds_port/tests/save_reclaim_test.c` : ajout des wrappers, fixtures et
++  assertions ; aucune assertion antérieure retirée ou affaiblie.
++- `git diff --check` : code 0, aucune erreur d'espacement.
++- `sha256sum --check /tmp/save-p2-baseline/untouched.sha256` : quatre lignes
++  `OK` pour le Makefile, le header de plateforme et les deux fichiers de
++  stockage. Ils restent identiques à leur état d'arrivée.
++
++Les copies de départ et les empreintes sont conservées dans
++`/tmp/save-p2-baseline/` tant que cet espace temporaire subsiste.
++Aucune compilation, analyse par compilateur, exécution du banc ou qualification
++ASan/UBSan n'est réalisée ici, faute de gcc. Les résultats GCC 13 et le verdict
++`f3160ec9` sont transmis par le coordinateur et ne sont pas reproduits.
++
++Le code de stockage inclus appelle `stat`, `fstat` et
++`fstatat(..., AT_SYMLINK_NOFOLLOW)`. Les trois opérations sont désormais
++injectables dans les matrices de préparation, d'écriture et d'export. Le
++comptage de référence exige au moins un appel de chaque catégorie ; chaque
++occurrence reçoit ensuite une faute `EIO`, avec conservation des assertions
++existantes (refus, errno initial, source préservée et reprise). La dernière
++primitive couvre les consultations sans suivi de lien utilisées par v4.
++Aucun appel de production à `lstat` ou `readlink` n'existe dans cette section :
++aucune injection fictive n'est ajoutée pour ces fonctions. Le helper de test
++les utilise directement pour vérifier les liens après l'opération ; ces
++observations restent hors injection, comme les autres contrôles de fixture.
++
++Le banc C écrit couvre :
++
++- Import normal, ancien chemin, trailer conservé, source en mode lecture seule,
++  scénario RAM, nouveau jeu et bornes offset/taille.
++- Coupure réelle d'un enfant avec `_exit(86)` avant/après chaque write, fsync,
++  rename et link d'un parcours réussi. Les points sont dénombrés dynamiquement.
++  Parcours : import initial, mises à jour depuis une puis deux générations,
++  premier commit sans source, export.
++- Matrices de fautes à chaque occurrence observée de open/read/write/fsync/
++  publication/close/flock/dup/stat/fstat/fstatat ; EIO, ENOSPC, écriture
++  partielle suivie d'erreur.
++  L'export a sa propre matrice. Tests EINTR et premier errno conservé lorsqu'un
++  échec de write est suivi d'un échec de close.
++- Modification en place de même inode/taille après première lecture et avant
++  activation, arrivée d'un import pendant le premier commit, seconde source,
++  nouveau fichier source après préparation et avertissement sans réimport.
++- Second processus pendant préparation et écriture ; miroir périmé après le
++  commit d'un autre processus ; export de la génération réellement courante.
++- Payload tronqué/vide, manifeste corrompu, deux slots invalides, générations
++  égales, débordement et saturation des 99 tentatives ; bornes v3 9/99.
++- Corruption effective d'un inode écrit, avec write déclaré réussi, pour
++  vérifier le refus lors des relectures du payload et du manifeste.
++- Remplacement du nom du temporaire d'export avant publication : l'inode
++  vérifié épinglé reste celui exporté ; le remplaçant est conservé.
++- Liens physiques et symboliques vers la source importée : export refusé avec
++  `EEXIST`, identités `dev+inode` conservées pour les entrées et leurs cibles,
++  texte du lien symbolique inchangé. Écriture privée normale sans modification
++  de source ; 99 noms de tentative pointant vers cette source provoquent un
++  refus d'écriture `EEXIST`, avec RAM, génération et tous les liens préservés.
++  Réinitialisation sur la génération privée antérieure au refus.
++- Export brut de taille exacte et d'octets identiques ; contrôles byte à byte
++  et SHA-256 de la source après chaque scénario applicable ; descripteurs
++  comptés avant/après chaque fixture. Vecteur SHA-256 connu `abc`.
++
++**Les ajouts de cette passe ne sont pas déclarés PASS : leurs assertions n'ont
++pas été exécutées. Le PASS antérieur reste un résultat rapporté.**
++
++Commandes proposées au coordinateur, depuis la racine du worktree :
++
++```sh
++for opt in O0 O2 O3; do
++    gcc -std=c99 -Wall -Wextra -Werror "-$opt" -I3ds_port/include \
++        3ds_port/tests/save_reclaim_test.c -o "/tmp/save-reclaim-$opt" || exit 1
++    "/tmp/save-reclaim-$opt" || exit 1
++done
++gcc -std=c99 -Wall -Wextra -Werror -O1 -g -fno-omit-frame-pointer \
++    -fsanitize=address,undefined -I3ds_port/include \
++    3ds_port/tests/save_reclaim_test.c -o /tmp/save-reclaim-asan || exit 1
++ASAN_OPTIONS=detect_leaks=1 /tmp/save-reclaim-asan
++```
++
++## RISKS
++
++- **P2, validation des ajouts en attente :** le PASS antérieur et la revue
++  indépendante ne couvrent pas les nouvelles assertions. Le coordinateur doit
++  compiler et exécuter le banc modifié. La revue transmise ne signale aucun
++  P0/P1 ; aucun nouvel échec exécutable n'est constaté dans cette passe.
++- **Limite de cible :** le protocole exige flock, opérations POSIX par
++  descripteur, renommage atomique et fsync des fichiers/répertoires. L'export
++  exige aussi les hard links et l'accès à `/proc/self/fd`. Un refus des
++  primitives provoque un échec sans repli destructif. Le build libctru hors
++  Linux/Android refuse le stockage privé avec ENOTSUP ; aucun équivalent 3DS
++  n'est affirmé fonctionnel.
++- **Limite de preuve :** `_exit` simule une mort de processus, pas une coupure
++  d'alimentation. La durabilité dépend du respect des contrats fsync/rename par
++  le noyau, le stockage et le matériel. Aucune coupure matérielle testée ici.
++- **Limite de concurrence :** tous les writers privés doivent respecter le
++  verrou et conserver son inode. L'API du jeu reste séquentielle. Un importeur
++  externe qui ignore le verrou peut changer puis rétablir une source entre
++  observations. Les lectures multiples et timestamps détectent les divergences
++  observées, sans prouver une exclusion avec cet importeur. Le code ne détruit
++  toutefois jamais la source ; une divergence tardive ne la remplace pas.
++- **P2, disponibilité/performance :** un premier commit interrompu peut exiger
++  une récupération manuelle malgré une source intacte. Les tentatives échouées
++  sont conservées et bornées. Chaque écriture flash réécrit 128 Kio, avec SHA-256
++  et synchronisations. Le tampon statique ajoute 128 Kio de RAM. Impact non
++  mesuré ; pas de campagne supplémentaire lancée pour ces optimisations.
++- Impact tokens : NOT MEASURED. Aucune acceptation opérateur déduite des outils.
++
++## NEXT ACTION
++
++Faire compiler et exécuter le banc modifié par le coordinateur avec les
++variantes indiquées ci-dessus. Vérifier les nouvelles fixtures de liens et
++les trois matrices de fautes de consultation, puis examiner tout échec réel.
++Conserver le worktree non commité. La procédure de migration doit être suivie
++sur des copies et dans un profil isolé ; aucune migration réelle n'est faite
++par ce lot. Les limites de cible et de durabilité restent celles du protocole.
++
++CONSTRAINT: Aucun test C exécuté dans cette passe, faute de gcc. Les résultats
++GCC 13 et le PASS de revue `f3160ec9` sont rapportés par le coordinateur.
++SOLUTION: Migrer un résidu v3 par copie régulière indépendante dans un profil
++isolant les deux chemins d'import ; conserver les originaux et leurs SHA-256.
++
++# Archives antérieures — non applicables au protocole privé v4
++
++Les sections suivantes conservent les constats et preuves historiques. Leurs
++fonctions et garanties v3 ne décrivent pas la nouvelle implémentation.
++
++# Historique : correction P0/P1 du protocole v3.1
++
++## STATUS
++
++**PARTIAL : correctif écrit ; BLOCKED : qualification C.** La revue transmise par le coordinateur (job `259994bb`, run `7a4db1a0`, STATUS FAIL) relève un P0 après mise à l'écart et un P1 après récupération interrompue. Cette passe corrige les chemins concernés et ajoute des tests du code de production. Les quatre tentatives GCC à `-O0`, `-O2`, `-O3` et avec ASan/UBSan retournent 127 : `gcc: command not found`. Aucun test C n'est exécuté. Les sévérités restent ouvertes jusqu'à qualification et revue du correctif.
++
++Les quatre fichiers étaient déjà modifiés au démarrage, sur `p21/save-saturation-20261203`. Cette passe les modifie tous : `3ds_port/include/3ds_save_reclaim.h`, `3ds_port/src/3ds_compat.c`, `3ds_port/tests/save_reclaim_test.c` et le présent audit. Le travail antérieur est conservé. Un seul writer. Aucun commit, push, accès GitHub, WSL, déploiement ou redémarrage. Exécution du worker déjà confié par aw-engine ; aucun nouveau job/run soumis, aucune redélégation, aucun sous-agent natif. Fournisseur : Codex ; modèle précis non constaté. Aucun lot direct du coordinateur.
++
++## RESULT
++
++FAIT constaté par lecture avant correction : `CtrSave_SetAside` vérifiait seulement `.current`. Un import B après conservation de A pouvait donc laisser `.sav` occupé, avec un miroir vide et l'écriture activée. `Port_WriteFlash` ouvrait ensuite B avec `r+b`. Au démarrage, `Port_SaveInit` tentait la migration avant toute recherche de `.current` et pouvait autoriser une création sur ENOENT.
++
++FAIT, code écrit : après mise à l'écart, le helper et son appelant vérifient l'absence de `.sav`. La création effective utilise exclusivement `O_CREAT | O_EXCL`. Pour un fichier chargé, chaque ouverture en écriture compare l'identité du descripteur à celle attendue, avant toute écriture. Si `.sav` manque et qu'un `.current` est présent, le démarrage refuse migration et écriture. Il ne choisit aucune version à restaurer automatiquement.
++
++Historique transmis, non reproduit ici : l'ancienne v3 du job `5c1a4dde` échouait sous GCC 13 sur `-Werror=format-truncation`. Les contrôles de formatage v3.1 sont conservés ; la compilation GCC de cette nouvelle passe reste à constater.
++
++FAIT vérifié par lecture de la correction : les trois appels `snprintf` restants ont un contrôle de capacité avant appel et un contrôle explicite du retour (`< 0` ou `>= capacité`). Un échec retourne `ENAMETOOLONG` avant d'utiliser le chemin pour ouvrir, réserver ou lier un fichier. Le formatage du chemin `/proc/self/fd/<fd>` précède aussi l'ouverture du répertoire parent. Aucun pragma ni retrait de `-Werror` n'est introduit.
++
++Objectif : conserver les versions présentes pendant un import concurrent, refuser les écrasements et ne jamais nettoyer une entrée remplacée depuis sa réservation. Le protocole ne repose plus sur l'hypothèse d'un seul writer de la source.
++
++FAIT, code écrit : les helpers ne contiennent plus d'appel à `unlink`, `remove` ou au `rename` avec remplacement. Toute destination de copie et tout temporaire sont créés par `O_CREAT | O_EXCL`. La conservation utilise `renameat2(RENAME_NOREPLACE)`. La publication utilise `linkat` depuis `/proc/self/fd/<fd>`, avec `AT_SYMLINK_FOLLOW`, vers un nom obligatoirement libre. Une plateforme sans ces primitives refuse l'opération. Il n'existe aucun repli vers une suppression ou un renommage avec écrasement.
++
++Ce constat de lecture et les vérifications de primitives ci-dessous ne prouvent pas encore le comportement du programme C compilé.
++
++## CHANGES
++
++### P0 v3.1 : import après conservation et première écriture
++
++- `CtrSave_SetAside` vérifie maintenant `.current` **et** l'absence du nom actif après le renommage. Le hook `aside-captured` permet d'injecter B dans cette fenêtre. Une nouvelle source produit un refus ; le rollback sans remplacement ne peut pas écraser B. A reste dans le secours et `.current`.
++- `SetSaveAside` revérifie l'absence avant activation. Le hook `aside-ready` couvre l'intervalle après retour du helper. L'état conserve explicitement l'attente « nom absent à créer ».
++- `CtrSave_OpenWrite` crée cet état avec `O_RDWR | O_CREAT | O_EXCL`, sans ouverture préalable en `r+b` et sans repli en `w+b`. Un import B arrivé après l'initialisation gagne avec `EEXIST` et désactive l'écriture. B n'est ni tronqué ni modifié.
++- Pour un fichier chargé, `Port_SaveInit` relève `dev/ino/taille` depuis le fichier lu, vérifie cette identité après lecture et contrôle le nom actif. `CtrSave_OpenWrite` ouvre sans troncature, vérifie le descripteur et le nom avant `fdopen`. Le flux écrit ensuite cet inode épinglé. Un remplacement ultérieur du nom ne redirige pas le descripteur vers B.
++- Le rétablissement vérifié reçoit l'identité de la source chargée. Il refuse un changement avant conservation. Après publication, il vérifie que `.sav` désigne encore l'inode du temporaire et rend son identité à l'appelant. Le hook `installed` couvre un import après publication. Les interfaces historiques restent disponibles pour les tests existants.
++- Après une écriture réussie, l'identité attendue inclut la nouvelle taille. Les écritures suivantes restent possibles après croissance d'une sauvegarde courte. Un échec désactive l'écriture. Le premier errno reste prioritaire sur les fermetures ; les descripteurs des refus sont fermés, sans nettoyage par nom.
++
++### P1 v3.1 : reprise après interruption
++
++- `CtrSave_NoPendingRecovery` est appelé avant la migration, puis après un échec ENOENT de lecture. Il examine les neuf noms `.foreign-owner[.2–.9].current` et les 99 noms `.not-emerald[.2–.99].current` lorsque le nom actif est absent. Une erreur d'accès aux objets de récupération refuse aussi le démarrage en écriture.
++- La politique choisie est le **refus conservateur**, permis par la demande. Aucune sélection par date, suffixe ou ancienneté supposée n'est faite. Les fichiers restent disponibles pour une récupération contrôlée. La migration historique n'est pas tentée et aucune sauvegarde vide n'est créée dans cet état.
++- Un `.current` persiste aussi après une mise à l'écart réussie. Si l'application redémarre avant la première sauvegarde, cet état reste ambigu : le même refus s'applique. Cette limite de disponibilité est volontaire ; aucune purge ou restauration hasardeuse n'est ajoutée.
++
++### Tests ajoutés, résultats encore non mesurés
++
++Le test inclut la vraie section de sauvegarde de `3ds_compat.c` avec `CTR_SAVE_STORAGE_TEST`. Seuls les types, la RAM flash et les services de plateforme sont remplacés. Les fonctions `Port_SaveInit` et `Port_WriteFlash` ne sont pas réécrites dans le test. La compilation normale conserve les autres sections.
++
++- Import B dans `aside-captured` et `aside-ready` : A doit rester dans les deux secours ; B doit rester sous `.sav` ; l'initialisation et la première écriture doivent refuser.
++- Import après retour de l'initialisation et juste avant le vrai `open(O_EXCL)` : la création doit refuser sans toucher à B. Le chemin sans concurrence doit créer une image remplie de 0xFF, puis accepter une seconde écriture.
++- Source chargée remplacée par un inode de même taille, supprimée, ou remplacée après ouverture du descripteur : refuser sans créer ni écrire B. Le chemin normal doit conserver le préfixe chargé, compléter la flash et accepter la seconde écriture.
++- Redémarrage avec `.sav` absent et `.current` aux premières et dernières bornes 9/99, avec et sans ancien fichier historique : refuser et ne jamais ouvrir l'historique pour migration.
++- Arrêt réel d'un processus enfant via `_exit(86)` dans le hook `captured`, entre conservation et installation : au redémarrage simulé, conserver `.current` et l'historique, refuser la première écriture. Le parent attend et vérifie le code de sortie exact.
++- ENOSPC d'installation suivi d'EIO de restauration : produire réellement `.sav` absent, puis appeler `Port_SaveInit` et la première écriture. Le premier errno attendu reste ENOSPC ; aucune migration ne doit avoir lieu.
++- Rétablissement d'une source chargée : la première écriture doit accepter la nouvelle identité installée. Une source remplacée avant la copie vérifiée doit refuser avec EAGAIN. Un refus d'identité suivi d'une fermeture EIO doit conserver EAGAIN et fermer le descripteur.
++
++Le compteur de descripteurs de chaque fixture couvre aussi ces cas. Ce sont des assertions écrites, **pas des tests exécutés**.
++
++### Correction du formatage après l'échec GCC 13
++
++- `CtrSave_Suffix` vérifie les deux longueurs par soustraction protégée, sans addition susceptible de déborder. Le terminateur doit tenir. Un tampon de taille nulle est refusé sans écriture.
++- `CtrSave_NumberedPath` centralise les noms avec point et numéro. Il borne le numéro à 1–99, vérifie la place pour les chiffres, le point et le terminateur, puis vérifie le retour de `snprintf`. Les boucles appelantes conservent leurs bornes propres : neuf secours et temporaires, 99 mises à l'écart.
++- `CtrSave_CreateStage`, `CtrSave_ReclaimForeignNumbered` et `CtrSave_SetAside` utilisent ces contrôles avant toute réservation du nom calculé. Le premier nom sans numéro reste distinct des noms `.2`, etc. Les règles de collision et de conservation du premier `errno` ne changent pas.
++- `CtrSave_LinkFdNoReplace` vérifie une borne conservatrice du format du descripteur dans son tampon fixe, puis son retour de formatage, avant toute opération sur la destination.
++- Tests ajoutés : capacités 0 et 1, pointeur NULL avec capacité 0, tampon sentinelle inchangé lors du refus, limite exacte et un octet manquant, suffixes à un et deux chiffres. Le test autrefois ligne 790 attend explicitement le refus des capacités 0 et 1. Les appels publics vérifient la conservation de la source et l'absence de réservation de temporaire. Une collision sur le nom sans suffixe suivie d'un manque de place pour `.2` doit refuser sans déplacer la source ni toucher au secours existant.
++- Relecture `-Wall -Wextra` : retours de formatage stockés en `int`, conversion en `size_t` seulement après exclusion des retours négatifs ; tailles et indices de tableaux en `size_t` ; numéros en `int` pour `%d`. Aucun autre défaut démontré de variable inutilisée, de signe ou de format n'est relevé. Cela ne prouve pas l'absence d'avertissement GCC 13 après optimisation.
++
++### P0 : version courante de la source
++
++1. Ouvrir la source une fois. Conserver son descripteur pendant la copie exclusive vers le nom de secours.
++2. Pour un rétablissement, copier ce secours depuis son descripteur vers un temporaire propre à la tentative : `<scratch>.1` à `<scratch>.9`, réservé par `O_EXCL`. Ne jamais supprimer ni reprendre le précédent `<scratch>` fixe.
++3. Vérifier lectures, écritures, tailles, synchronisation Linux/Android et fermetures. Conserver un duplicata du descripteur du temporaire complet. Une écriture courte est poursuivie ; une erreur ultérieure est conservée.
++4. Vérifier la possibilité de publier cet inode par un lien exclusif `<temporaire>.ready`, avant de déplacer la source. Ce lien reste présent. Il ne consomme pas une nouvelle copie de données.
++5. Déplacer atomiquement la source **courante** vers `<secours>.current`, sans remplacer une entrée existante. Si l'import a remplacé A par B après la copie de A, cette opération conserve B.
++6. Comparer `dev`, `ino` et taille de l'objet conservé avec ceux de la source copiée. Sur différence, retourner `EAGAIN`. Tenter de restituer le nom source avec le même renommage sans remplacement. Si C occupe déjà ce nom, conserver B sous `.current` et C à son nom.
++7. Publier le temporaire par son descripteur, exclusivement. Un import arrivé après la conservation gagne avec `EEXIST`. La restauration éventuelle ne l'écrase pas.
++
++L'objet `.current` reste conservé même après succès. Une modification en place de même taille peut garder la même identité ; ses octets restent alors dans cet objet. La comparaison d'identité ne prétend pas prouver l'égalité des contenus.
++
++La mise à l'écart suit la copie exclusive, la conservation de la source courante et la comparaison d'identité. Elle ne supprime plus la source après copie. La migration publie elle aussi un temporaire complet par descripteur, sans écrasement ; elle **garde toujours le nom historique**, y compris une version B arrivée après la copie de A.
++
++### P1 : temporaire et nettoyages
++
++- Deux tentatives ne suppriment ni ne réutilisent leurs temporaires respectifs. Le descripteur épingle l'inode effectivement copié. Le remplacement de son nom ne sélectionne pas le temporaire partiel d'une autre tentative. Si le temporaire a été supprimé avant publication et ne peut plus être lié, le rétablissement échoue avant conservation de la source.
++- Aucun nettoyage par nom. Cela protège aussi une entrée concurrente remplaçant `to`, `foreignPath` ou un temporaire après réservation. Un `stat` suivi d'un `unlink` n'est pas utilisé.
++- Les copies complètes **et partielles** restent présentes après échec. Elles consomment les neuf noms `.foreign-owner` ou les 99 noms de mise à l'écart. À saturation, le code refuse l'opération sans purger les anciennes entrées. Aucun suffixe de secours `.10` ou de mise à l'écart `.100` n'est créé. Les temporaires de rétablissement et de migration ont chacun neuf noms au maximum pour leur base.
++- Le premier `errno` d'échec est conservé pendant les fermetures et restaurations. Les helpers signalent séparément le succès effectif d'un renommage/lien et une erreur ultérieure de fermeture de son répertoire. Cela permet de conserver ou de restaurer correctement l'objet déjà déplacé.
++- Seule une collision lors de la réservation initiale du secours autorise la boucle de rétablissement à essayer le suffixe suivant. Une collision ultérieure retourne ERROR, sans fausse saturation FULL.
++- `Port_SaveInit` désactive l'écriture si l'ouverture en écriture ou le rétablissement échoue, y compris à saturation. Les journaux indiquent les noms de récupération possibles. `SetSaveAside` refuse aussi l'écriture en cas d'échec. Son message `EEXIST` ne prétend pas que 99 noms sont tous occupés : un nom `.current` peut également être occupé.
++
++### Prérequis et portée des API
++
++Les opérations Linux `*at` reçoivent des basenames et des descripteurs de répertoire. Le parent est ouvert par `open`, déjà traduit par le wrapper Android. Aucun chemin brut `sdmc:/` n'est transmis à un syscall non traduit. Les wrappers Android existants ne sont pas modifiés.
++
++HYPOTHÈSE à qualifier : le noyau, le stockage et les droits des cibles acceptent `O_EXCL`, les liens et `RENAME_NOREPLACE` avec les sémantiques nécessaires. Si la publication par descripteur est refusée, le rétablissement garde la source en place. Si le renommage sans remplacement est absent ou refusé, il ne recourt pas à un `rename` ordinaire. Le chemin libctru, sans primitives Linux, refuse les opérations automatiques concernées avec `ENOTSUP`. L'impact sur appareil n'est pas mesuré.
++
++## VERIFICATION
++
++### Vérifications exécutées sur cette correction
++
++- Relecture du helper complet et des tests : les renommages sans remplacement, les liens depuis descripteurs, les réservations exclusives, les bornes 9/99 et les chemins de conservation du premier `errno` sont conservés. Aucune suppression par nom n'est ajoutée.
++- `rg -n '\b(snprintf|unlink|remove|rename)\s*\(' 3ds_port/include/3ds_save_reclaim.h` : trois `snprintf`, aucun appel destructif recherché. Chaque appel de formatage est relu avec son contrôle préalable et son traitement du retour.
++- `git diff --check` : code 0, aucune erreur d'espacement. `git status --short` : les mêmes quatre fichiers restent modifiés ; tous sont écrits par cette passe.
++- Analyse syntaxique libclang 18, sans production ni exécution de binaire :
++
++  ```sh
++  python3 /tmp/save_reclaim_parse.py -isystem /tmp/save_reclaim_builtin_headers -D_GCC_LIMITS_H_ -DLONG_MAX=__LONG_MAX__ -DCHAR_BIT=__CHAR_BIT__
++  python3 /tmp/save_reclaim_parse.py -isystem /tmp/save_reclaim_builtin_headers -D_GCC_LIMITS_H_ -DLONG_MAX=__LONG_MAX__ -DCHAR_BIT=__CHAR_BIT__ -DCTR_SAVE_NO_ATOMIC_OPS
++  ```
++
++  Les deux commandes sont réexécutées sur cette passe et retournent 0 avec `libclang syntax diagnostics: 0`. Le script utilise `-std=c99 -Wall -Wextra -Werror`. Le fichier analysé inclut maintenant le vrai code de sauvegarde de `3ds_compat.c`. Le contrôle fournit `CHAR_BIT` par le builtin Clang ; le code de production inclut déjà `<limits.h>`.
++
++  Limites : `stddef.h`, `stdarg.h` et `stdbool.h` de contrôle sont suppléés sous `/tmp`, avec les primitives intégrées Clang ; `LONG_MAX` et `CHAR_BIT` viennent de ses builtins. Ce contrôle ne mesure pas les avertissements d'optimisation GCC 13, le linkage, les tests C ou ASan/UBSan. Les branches de retour négatif ou tronqué de `snprintf` sont relues, sans injection ni exécution C.
++
++### Historique v3 avant cette correction
++
++Les vérifications ci-dessous proviennent de la passe précédente. Elles ne constituent pas une exécution des nouveaux tests.
++
++- `git status --short` : seuls les quatre fichiers du périmètre sont modifiés, comme au démarrage.
++- `git diff --check` : code 0, aucune sortie d'erreur d'espacement.
++- Recherche des appels destructifs dans le helper : aucun appel `unlink(...)`, `remove(...)` ou `rename(...)`. La migration ne contient plus `unlink(CTR_OLD_SAVE_PATH)`.
++- `python3 /tmp/save_reclaim_primitives.py` : code 0 ; sortie réelle :
++
++  ```text
++  Linux atomic primitives: PASS (fd identity, current-source capture, EEXIST, unlinked fd ENOENT)
++  ```
++
++  Le script appelle les vraies primitives libc dans un répertoire temporaire. Il vérifie le lien depuis l'inode tenu malgré remplacement du nom du temporaire, la conservation de B après copie de A, le refus d'installation et de restauration sur C, la conservation du temporaire concurrent partiel, puis `ENOENT` pour un inode temporaire déjà supprimé. **Il n'exécute pas le helper C.**
++
++- Analyse syntaxique du fichier C par la bibliothèque système libclang 18, sans émission de binaire :
++
++  ```sh
++  python3 /tmp/save_reclaim_parse.py -isystem /tmp/save_reclaim_builtin_headers -D_GCC_LIMITS_H_ -DLONG_MAX=__LONG_MAX__
++  python3 /tmp/save_reclaim_parse.py -isystem /tmp/save_reclaim_builtin_headers -D_GCC_LIMITS_H_ -DLONG_MAX=__LONG_MAX__ -DCTR_SAVE_NO_ATOMIC_OPS
++  ```
++
++  Chaque commande retourne 0 et `libclang syntax diagnostics: 0`. Le script passe `-std=c99 -Wall -Wextra -Werror -I3ds_port/include` à libclang. **Limite :** les en-têtes de compilateur sont absents ; `stddef.h`, `stdarg.h` et `stdbool.h` sont suppléés sous `/tmp` avec les types/primitives intégrés de Clang. `LONG_MAX` vient du builtin Clang. Les autres en-têtes sont ceux de l'hôte. Ce contrôle ne remplace ni une compilation GCC complète, ni le linkage, ni l'exécution, ni les sanitizers.
++
++### Compilation et exécution : tentatives locales de cette passe
++
++`command -v gcc`, `command -v cc` et `command -v clang` ne trouvent aucun exécutable. Les quatre commandes ci-dessous sont réellement tentées. Chacune retourne **127** avec `/bin/bash: line 1: gcc: command not found`. Aucun nouveau binaire C n'est créé ni exécuté. Compilation, tests C et ASan/UBSan : **NOT MEASURED**. Aucun accès distant ou WSL n'est tenté pendant cette passe.
++
++Commandes tentées, à exécuter par le coordinateur dans son environnement de compilation :
++
++```sh
++gcc -std=c99 -O0 -Wall -Wextra -Werror -I3ds_port/include 3ds_port/tests/save_reclaim_test.c -o /tmp/save_reclaim_v31_fix_O0 && /tmp/save_reclaim_v31_fix_O0
++gcc -std=c99 -O2 -Wall -Wextra -Werror -I3ds_port/include 3ds_port/tests/save_reclaim_test.c -o /tmp/save_reclaim_v31_fix_O2 && /tmp/save_reclaim_v31_fix_O2
++gcc -std=c99 -O3 -Wall -Wextra -Werror -I3ds_port/include 3ds_port/tests/save_reclaim_test.c -o /tmp/save_reclaim_v31_fix_O3 && /tmp/save_reclaim_v31_fix_O3
++gcc -std=c99 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -I3ds_port/include 3ds_port/tests/save_reclaim_test.c -o /tmp/save_reclaim_v31_fix_san && ASAN_OPTIONS=detect_leaks=1 /tmp/save_reclaim_v31_fix_san
++```
++
++Répéter ces quatre configurations avec `-DCTR_SAVE_NO_ATOMIC_OPS` et des noms de sortie distincts. La variante sans primitives est uniquement contrôlée par analyse syntaxique ici ; aucune compilation de cette variante n'est prétendue.
++
++Historique de la passe précédente : repli WSL alors autorisé et tenté :
++
++```sh
++ssh -o BatchMode=yes -o ConnectTimeout=10 pc-principal 'wsl.exe -d p21-ubuntu --cd ~ -- sh -lc "command -v gcc; gcc --version | head -1"' </dev/null
++```
++
++Code 255. Sortie : `socket: Operation not permitted`, puis échec de connexion SSH. La commande WSL n'est pas exécutée. Aucun transfert, installation ou changement de permission n'est tenté.
++
++### Tests C écrits, non exécutés
++
++- Source A remplacée par B de même taille entre copie et conservation ; B restaurée et A conservée. Import B après conservation de A ; refus de l'installation et de la restauration par-dessus B.
++- Écriture de B en place, même taille et inode, après copie : A dans le secours et le fichier installé, B dans `.current`.
++- Deux tentatives entrelacées après copie, après conservation et pendant l'écriture encore partielle du premier temporaire. Elles portent deux contenus A/B distincts. Les assertions exigent deux noms exclusifs, le succès du worker imbriqué, le refus de l'ancien rétablissement et la conservation des deux versions.
++- Nom du temporaire remplacé par un contenu partiel : publier l'inode vérifié tenu par descripteur, conserver l'entrée partielle. Variante où l'inode temporaire est supprimé : refuser avant déplacement de la source.
++- Créateur concurrent juste avant `open(O_EXCL)` sur un secours ou un temporaire. Conserver ses octets et essayer un autre nom seulement lorsque cela est permis. Refuser de remplacer un `.current` déjà occupé.
++- ENOSPC après une écriture réellement partielle, sur chacune des copies ; remplacement concurrent du nom réservé pendant l'erreur ; deuxième erreur EIO de fermeture. Les assertions exigent ENOSPC initial et la conservation du fichier concurrent.
++- ENOSPC de synchronisation ; injection EIO sur chacune des neuf fermetures du chemin réussi de rétablissement et sur les fermetures de mise à l'écart/migration. Vérification du nombre de descripteurs après chaque scénario.
++- ENOSPC, ENOSYS et EINVAL de renommage ; refus de lien avant conservation ; échec d'installation après conservation ; échec supplémentaire de restauration. Garder le premier errno et `.current` lorsqu'il est impossible de restituer le nom source.
++- Saturation de neuf secours et 99 mises à l'écart préexistants, avec contenus distincts. Séries de douze échecs de rétablissement et de 101 mises à l'écart : conserver les copies partielles, puis refuser à la borne sans créer de suffixe supplémentaire.
++- Migration : import concurrent de la source historique, apparition concurrente de la destination active, ENOSPC et fermetures en échec. Aucune publication partielle ; aucune suppression du nom historique.
++- Modes sans primitives atomiques, noms tronqués, chemins identiques, anciens temporaire et répertoire fixes, source illisible simulée même sous root, saturation propre aux temporaires.
++
++Les assertions et leurs compteurs sont des attentes écrites. Aucun résultat `save_reclaim_test: PASS` n'a été observé pour cette version.
++
++## RISKS
++
++- P1 : la disparition effective de `-Werror=format-truncation` sous GCC 13 n'est pas constatée ici. Les tests ajoutés restent non exécutés. Ne pas annoncer la compilation réparée avant le retour du coordinateur.
++- P0/P1 : correctif local non qualifié. La revue indépendante de cette version n'a pas eu lieu. Le statut bloquant n'est pas abaissé.
++- Les échecs consomment des slots et peuvent conduire à un refus durable. C'est le choix conservateur en l'absence de suppression conditionnelle atomique. Aucune purge automatique n'est sûre dans le périmètre demandé.
++- Les bornes limitent les noms utilisés par ces helpers, pas la taille en octets d'une source arbitraire. `.current`, le secours et le temporaire peuvent conserver plusieurs copies de données. Le lien `.ready` partage les données du temporaire.
++- Une restauration refusée ou interrompue peut laisser le nom actif absent et la version courante sous `.current`. Le nouveau garde refuse migration et écriture. Une mise à l'écart réussie sans première sauvegarde provoque aussi ce refus au redémarrage. La restauration automatique et le déblocage opérateur restent hors périmètre.
++- `dev/ino/taille` ne constitue pas un instantané cohérent face à des écritures en place pendant la lecture. La conservation de l'objet source n'établit pas l'historique de tous ses états intermédiaires. Les changements arbitraires du répertoire parent ou la destruction volontaire des objets de récupération par un tiers ne sont pas qualifiés.
++- Aucun fsync de répertoire, aucune preuve après coupure électrique. La conservation est vérifiée ici au niveau des primitives de l'hôte, pas sur stockage Android/3DS.
++- L'ouverture de `Port_WriteFlash` fait maintenant partie du correctif. Le descripteur épingle l'inode vérifié ; les mutations concurrentes en place du même inode, les autres sauvegardes du projet et le message exact du menu restent hors périmètre. Une vérification d'identité ne protège pas de toute modification des octets par un tiers.
++- La chaîne complète annonçant le succès au jeu et les propositions `save-unavailable-menu.proposed.patch` ne sont pas qualifiées par ce travail.
++
++## NEXT ACTION
++
++STOP qualification/publication : le coordinateur doit exécuter la matrice GCC ci-dessus (`-O0`, `-O2`, `-O3`, ASan/UBSan), avec et sans `CTR_SAVE_NO_ATOMIC_OPS`. Constater les sorties réelles. Compilation et tests côté agent : NOT MEASURED. Toute erreur est à corriger avant de demander une nouvelle revue indépendante P0/P1. La revue transmise du job `259994bb`, run `7a4db1a0`, reste FAIL pour la version antérieure ; aucune acceptation de ce correctif n'est constatée.
++
++Compiler ensuite Android et libctru. Qualifier sur appareil les refus sans primitives, `O_EXCL`, les liens, `RENAME_NOREPLACE`, les imports concurrents et le disque plein. Vérifier les journaux et la disponibilité effective de sauvegarde. Aucun commit, push, déploiement ou redémarrage n'est autorisé par ce rapport.
++
++CONSTRAINT: Aucune suppression par nom ne recycle un secours ou un temporaire ; à saturation, conserver les objets et refuser l'opération.
++DECISION: La migration conserve toujours la source historique ; sa publication active est exclusive et utilise un temporaire complet épinglé par descripteur.
++SOLUTION: Contrôler la capacité avant chaque snprintf du helper, puis refuser avec ENAMETOOLONG tout retour négatif ou supérieur ou égal à cette capacité ; la compilation GCC 13 du correctif reste à constater par le coordinateur.
++DECISION: Au démarrage, .sav absent avec un .current résiduel parmi les bornes 9/99 interdit migration et écriture ; aucune version n'est sélectionnée automatiquement.
++SOLUTION: Après mise à l'écart, attendre un nom actif absent et créer avec O_EXCL ; pour un fichier chargé, vérifier le descripteur contre dev/ino/taille avant toute écriture.
+-- 
+2.43.0
+

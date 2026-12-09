@@ -1,0 +1,125 @@
+From e31aaad347c9113c9f02c92356b361399d7c1a22 Mon Sep 17 00:00:00 2001
+From: codex-qualif <codex-qualif@localhost>
+Date: Wed, 2 Dec 2026 17:58:25 +0000
+Subject: [PATCH] fix(save): keep every foreign-owner backup when re-owning an
+ imported save
+
+A second import of a save pushed by adb found emerald3ds.sav.foreign-owner
+already present, so the reclaim was refused and the save stayed read-only:
+in-game saving failed with "Erreur de sauvegarde" (write errno=13) and the
+log printed the stale errno of the earlier writability probe.
+
+CtrSave_ReclaimForeignNumbered uses the first free name among
+.foreign-owner, .foreign-owner.2 ... .9, never overwriting a backup. The
+original function and its refusal rule are unchanged. The log now names the
+backup used, or says no free name remained.
+
+Evidence: Thor a83d49c2, 2026-12-02 (import of a Poussifeu save: load OK,
+write failed errno=13, restored by moving the app-owned copy back).
+Test: save_reclaim_test PASS (WSL gcc). Not yet rebuilt into an APK.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ 3ds_port/include/3ds_save_reclaim.h | 34 +++++++++++++++++++++++++++++
+ 3ds_port/src/3ds_compat.c           | 11 ++++++----
+ 3ds_port/tests/save_reclaim_test.c  | 18 +++++++++++++++
+ 3 files changed, 59 insertions(+), 4 deletions(-)
+
+diff --git a/3ds_port/include/3ds_save_reclaim.h b/3ds_port/include/3ds_save_reclaim.h
+index f2ceb7e..d904616 100644
+--- a/3ds_port/include/3ds_save_reclaim.h
++++ b/3ds_port/include/3ds_save_reclaim.h
+@@ -96,4 +96,38 @@ static inline bool CtrSave_ReclaimForeign(const char *path, const char *scratch,
+     return true;
+ }
+ 
++/*
++ * Same, for a backup name that may already be taken by an earlier import:
++ * the first of `foreignPath`, `foreignPath.2` ... `foreignPath.9` that is
++ * free is used, so no earlier backup is ever overwritten. The name used is
++ * written to `usedPath`. Returns false when every name is taken or the copy
++ * fails, leaving `path` as it was.
++ */
++static inline bool CtrSave_ReclaimForeignNumbered(const char *path, const char *scratch,
++                                                  const char *foreignPath,
++                                                  char *usedPath, size_t usedSize)
++{
++    int n;
++
++    for (n = 1; n <= 9; n++)
++    {
++        FILE *probe;
++        int len = n == 1 ? snprintf(usedPath, usedSize, "%s", foreignPath)
++                         : snprintf(usedPath, usedSize, "%s.%d", foreignPath, n);
++
++        if (len < 0 || (size_t)len >= usedSize)
++            return false;
++        probe = fopen(usedPath, "rb");
++        if (probe != NULL)
++        {
++            fclose(probe);
++            continue;
++        }
++        if (errno != ENOENT)
++            continue;
++        return CtrSave_ReclaimForeign(path, scratch, usedPath);
++    }
++    return false;
++}
++
+ #endif
+diff --git a/3ds_port/src/3ds_compat.c b/3ds_port/src/3ds_compat.c
+index a6abc16..9892bdf 100644
+--- a/3ds_port/src/3ds_compat.c
++++ b/3ds_port/src/3ds_compat.c
+@@ -543,11 +543,14 @@ void Port_SaveInit(void)
+             CtrLog_Write(CTR_LOG_ERROR, "save loaded but not writable: %s (errno=%d)", path, err);
+             if (err == EACCES || err == EPERM)
+             {
+-                if (CtrSave_ReclaimForeign(path, CTR_DATA_DIR "emerald3ds.sav.tmp",
+-                                           CTR_DATA_DIR "emerald3ds.sav.foreign-owner"))
+-                    CtrLog_Write(CTR_LOG_FS, "save re-owned: original kept as emerald3ds.sav.foreign-owner");
++                char kept[256];
++
++                if (CtrSave_ReclaimForeignNumbered(path, CTR_DATA_DIR "emerald3ds.sav.tmp",
++                                                   CTR_DATA_DIR "emerald3ds.sav.foreign-owner",
++                                                   kept, sizeof kept))
++                    CtrLog_Write(CTR_LOG_FS, "save re-owned: original kept as %s", kept);
+                 else
+-                    CtrLog_Write(CTR_LOG_ERROR, "save could not be re-owned (errno=%d)", errno);
++                    CtrLog_Write(CTR_LOG_ERROR, "save could not be re-owned: no free backup name or copy failed");
+             }
+         }
+         else
+diff --git a/3ds_port/tests/save_reclaim_test.c b/3ds_port/tests/save_reclaim_test.c
+index 2d4bc10..2e3597a 100644
+--- a/3ds_port/tests/save_reclaim_test.c
++++ b/3ds_port/tests/save_reclaim_test.c
+@@ -47,6 +47,24 @@ int main(void)
+     assert(!CtrSave_ReclaimForeign(sav, tmp, aside));
+     assert(access(tmp, F_OK) != 0);
+ 
++    /* the numbered variant keeps the earlier copy and uses the next free name */
++    {
++        char used[256], second[264];
++
++        snprintf(second, sizeof second, "%s.2", aside);
++        chmod(sav, 0444);
++        assert(CtrSave_ReclaimForeignNumbered(sav, tmp, aside, used, sizeof used));
++        assert(!strcmp(used, second));
++        assert((f = fopen(sav, "r+b")) != NULL);
++        fclose(f);
++        assert((f = fopen(second, "rb")) != NULL);
++        assert(fread(back, 1, sizeof back, f) == sizeof back && !memcmp(back, data, sizeof data));
++        fclose(f);
++        assert(access(aside, F_OK) == 0);        /* the first copy is untouched */
++        assert(access(tmp, F_OK) != 0);
++        remove(second);
++    }
++
+     /* an unreadable earlier set-aside copy is still "taken" */
+     chmod(sav, 0444);
+     chmod(aside, 0000);
+-- 
+2.43.0
+

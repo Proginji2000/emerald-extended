@@ -1,0 +1,437 @@
+From 31755f6adffc8f3d599df1ea381517191d97a209 Mon Sep 17 00:00:00 2001
+From: Proginji <229738577+Proginji2000@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 09:14:55 +0000
+Subject: [PATCH 2/4] =?UTF-8?q?fix(save):=20journal=20explicite=20=C3=A0?=
+ =?UTF-8?q?=20saturation,=20copies=20cr=C3=A9=C3=A9es=20en=20exclusif,=20m?=
+ =?UTF-8?q?ise=20=C3=A0=20l'=C3=A9cart=20sans=20=C3=A9crasement?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Intègre le run Codex dd1f9386 (codex-dev) du job 722353cf, relu par le
+coordinateur : le lien physique proposé pour SetSaveAside est remplacé par un
+rename vers un nom libre (liens non garantis sur stockage externe Android).
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ 3ds_port/include/3ds_save_reclaim.h        | 99 +++++++++++++++++-----
+ 3ds_port/src/3ds_compat.c                  | 30 +++----
+ 3ds_port/tests/save_reclaim_test.c         | 85 ++++++++++++++++++-
+ docs/EMERALD_EXTENDED_STATUS_2026-11-29.md |  2 +-
+ docs/SAVE_RECLAIM_AUDIT.md                 | 17 ++++
+ docs/save-unavailable-menu.proposed.patch  | 19 +++++
+ 6 files changed, 209 insertions(+), 43 deletions(-)
+ create mode 100644 docs/SAVE_RECLAIM_AUDIT.md
+ create mode 100644 docs/save-unavailable-menu.proposed.patch
+
+diff --git a/3ds_port/include/3ds_save_reclaim.h b/3ds_port/include/3ds_save_reclaim.h
+index d904616..3717070 100644
+--- a/3ds_port/include/3ds_save_reclaim.h
++++ b/3ds_port/include/3ds_save_reclaim.h
+@@ -2,12 +2,11 @@
+ #define CTR_SAVE_RECLAIM_H
+ 
+ #include <errno.h>
++#include <fcntl.h>
+ #include <stdbool.h>
+ #include <stdio.h>
+ #include <string.h>
+-#if defined(__ANDROID__)
+ #include <unistd.h>
+-#endif
+ 
+ /*
+  * A save copied into an Android app's external data by a file-transfer tool
+@@ -16,14 +15,16 @@
+  * is replaced by a copy the app owns.
+  *
+  * Order matters: `path` is never absent. The bytes are first copied to
+- * `foreignPath` (a verified backup, never over an existing file) and to
+- * `scratch`; then `scratch` replaces `path` in one rename. A failure or an
+- * interruption at any step leaves `path` as it was, so the next start sees the
+- * same save. Returns true when `path` now holds a byte-identical copy.
++ * `foreignPath` (an exclusive backup, never over an existing file) and to
++ * `scratch`; then `scratch` replaces `path` in one rename. Until that rename,
++ * a failure or interruption leaves `path` as it was. Success means both
++ * copies were written and had equal lengths;
++ * it does not verify their contents by reading them back.
+  */
+ static inline bool CtrSave_CopyFile(const char *from, const char *to, long *sizeOut)
+ {
+     FILE *in = fopen(from, "rb"), *out;
++    int fd;
+     char buf[4096];
+     size_t n;
+     long total = 0;
+@@ -31,10 +32,22 @@ static inline bool CtrSave_CopyFile(const char *from, const char *to, long *size
+ 
+     if (in == NULL)
+         return false;
+-    out = fopen(to, "wb");
++    fd = open(to, O_WRONLY | O_CREAT | O_EXCL, 0600);
++    if (fd < 0)
++    {
++        int err = errno;
++        fclose(in);
++        errno = err;
++        return false;
++    }
++    out = fdopen(fd, "wb");
+     if (out == NULL)
+     {
++        int err = errno;
++        close(fd);
++        remove(to);
+         fclose(in);
++        errno = err;
+         return false;
+     }
+     while ((n = fread(buf, 1, sizeof(buf), in)) > 0)
+@@ -81,31 +94,35 @@ static inline bool CtrSave_ReclaimForeign(const char *path, const char *scratch,
+         return false;
+     if (!CtrSave_CopyFile(path, foreignPath, &backupSize))
+         return false;
+-    if (!CtrSave_CopyFile(path, scratch, &copySize) || copySize != backupSize)
++    if (!CtrSave_CopyFile(path, scratch, &copySize))
++        return false;
++    if (copySize != backupSize)
+     {
+         remove(scratch);
+-        remove(foreignPath);
++        errno = EIO;
+         return false;
+     }
+     if (rename(scratch, path) != 0)
+     {
++        int err = errno;
+         remove(scratch);
+-        remove(foreignPath);
++        errno = err;
+         return false;
+     }
+     return true;
+ }
+ 
+-/*
+- * Same, for a backup name that may already be taken by an earlier import:
+- * the first of `foreignPath`, `foreignPath.2` ... `foreignPath.9` that is
+- * free is used, so no earlier backup is ever overwritten. The name used is
+- * written to `usedPath`. Returns false when every name is taken or the copy
+- * fails, leaving `path` as it was.
+- */
+-static inline bool CtrSave_ReclaimForeignNumbered(const char *path, const char *scratch,
+-                                                  const char *foreignPath,
+-                                                  char *usedPath, size_t usedSize)
++/* Nine backup names: the base name and suffixes .2 through .9. */
++enum CtrSaveReclaimResult
++{
++    CTR_SAVE_RECLAIM_OK,
++    CTR_SAVE_RECLAIM_FULL,
++    CTR_SAVE_RECLAIM_ERROR
++};
++
++static inline enum CtrSaveReclaimResult CtrSave_ReclaimForeignNumbered(
++    const char *path, const char *scratch, const char *foreignPath,
++    char *usedPath, size_t usedSize)
+ {
+     int n;
+ 
+@@ -116,17 +133,55 @@ static inline bool CtrSave_ReclaimForeignNumbered(const char *path, const char *
+                          : snprintf(usedPath, usedSize, "%s.%d", foreignPath, n);
+ 
+         if (len < 0 || (size_t)len >= usedSize)
+-            return false;
++            return CTR_SAVE_RECLAIM_ERROR;
+         probe = fopen(usedPath, "rb");
+         if (probe != NULL)
+         {
+             fclose(probe);
+             continue;
+         }
++        if (errno == EACCES || errno == EPERM)
++            continue;
+         if (errno != ENOENT)
++            return CTR_SAVE_RECLAIM_ERROR;
++        return CtrSave_ReclaimForeign(path, scratch, usedPath)
++             ? CTR_SAVE_RECLAIM_OK : CTR_SAVE_RECLAIM_ERROR;
++    }
++    return CTR_SAVE_RECLAIM_FULL;
++}
++
++/* Renames `path` to the first free `base`, `base.2` ... `base.99`; an existing
++ * entry is never replaced. When every name is taken the original stays in
++ * place (errno = EEXIST). A plain rename is used because hard links are not
++ * available on Android external storage. */
++static inline bool CtrSave_SetAside(const char *path, const char *base,
++                                    char *usedPath, size_t usedSize)
++{
++    int n;
++
++    for (n = 1; n < 100; n++)
++    {
++        FILE *probe;
++        int len = n == 1 ? snprintf(usedPath, usedSize, "%s", base)
++                         : snprintf(usedPath, usedSize, "%s.%d", base, n);
++        if (len < 0 || (size_t)len >= usedSize)
++        {
++            errno = ENAMETOOLONG;
++            return false;
++        }
++        probe = fopen(usedPath, "rb");
++        if (probe != NULL)
++        {
++            fclose(probe);
++            continue;
++        }
++        if (errno != ENOENT && errno != EACCES && errno != EPERM)
++            return false;
++        if (errno == EACCES || errno == EPERM)
+             continue;
+-        return CtrSave_ReclaimForeign(path, scratch, usedPath);
++        return rename(path, usedPath) == 0;
+     }
++    errno = EEXIST;
+     return false;
+ }
+ 
+diff --git a/3ds_port/src/3ds_compat.c b/3ds_port/src/3ds_compat.c
+index 9892bdf..87ed975 100644
+--- a/3ds_port/src/3ds_compat.c
++++ b/3ds_port/src/3ds_compat.c
+@@ -410,29 +410,21 @@ static bool FlashIsBlank(void)
+     return true;
+ }
+ 
+-/* Renames the file out of the way (never over another set aside before) and
+- * starts as if there were no save: the next save creates the file afresh. */
++/* Set the file aside without replacing an earlier copy. When every backup
++ * name is taken, leave the original in place and refuse saving. */
+ static void SetSaveAside(const char *path, const char *why)
+ {
+     char aside[256];
+ 
+-    snprintf(aside, sizeof(aside), "%s", CTR_SAVE_ASIDE_PATH);
+-    for (int n = 2; n < 100; n++)
+-    {
+-        FILE *probe = fopen(aside, "rb");
+-
+-        if (probe == NULL)
+-            break;
+-        fclose(probe);
+-        snprintf(aside, sizeof(aside), "%s.%d", CTR_SAVE_ASIDE_PATH, n);
+-    }
+     memset(FLASH_BASE, 0xFF, sizeof(FLASH_BASE));
+-    if (rename(path, aside) == 0)
++    if (CtrSave_SetAside(path, CTR_SAVE_ASIDE_PATH, aside, sizeof(aside)))
+     {
+         sSaveSetAside = true;
+         sSaveAvailable = true;
+         CtrLog_Write(CTR_LOG_ERROR, "save set aside: %s %s; kept as %s", path, why, aside);
+     }
++    else if (errno == EEXIST)
++        CtrLog_Write(CTR_LOG_ERROR, "save refused: all 99 not-emerald backup names occupied; original and backups kept");
+     else
+         CtrLog_Write(CTR_LOG_ERROR, "save refused: %s %s, and could not be set aside (errno=%d)",
+                      path, why, errno);
+@@ -545,12 +537,16 @@ void Port_SaveInit(void)
+             {
+                 char kept[256];
+ 
+-                if (CtrSave_ReclaimForeignNumbered(path, CTR_DATA_DIR "emerald3ds.sav.tmp",
+-                                                   CTR_DATA_DIR "emerald3ds.sav.foreign-owner",
+-                                                   kept, sizeof kept))
++                enum CtrSaveReclaimResult result = CtrSave_ReclaimForeignNumbered(
++                    path, CTR_DATA_DIR "emerald3ds.sav.tmp",
++                    CTR_DATA_DIR "emerald3ds.sav.foreign-owner", kept, sizeof kept);
++
++                if (result == CTR_SAVE_RECLAIM_OK)
+                     CtrLog_Write(CTR_LOG_FS, "save re-owned: original kept as %s", kept);
++                else if (result == CTR_SAVE_RECLAIM_FULL)
++                    CtrLog_Write(CTR_LOG_ERROR, "save re-own refused: all 9 foreign-owner backup names occupied; original and backups kept");
+                 else
+-                    CtrLog_Write(CTR_LOG_ERROR, "save could not be re-owned: no free backup name or copy failed");
++                    CtrLog_Write(CTR_LOG_ERROR, "save re-own failed: backup or copy error (errno=%d); original kept", errno);
+             }
+         }
+         else
+diff --git a/3ds_port/tests/save_reclaim_test.c b/3ds_port/tests/save_reclaim_test.c
+index 2e3597a..19149a9 100644
+--- a/3ds_port/tests/save_reclaim_test.c
++++ b/3ds_port/tests/save_reclaim_test.c
+@@ -42,6 +42,12 @@ int main(void)
+     fclose(f);
+     assert(access(tmp, F_OK) != 0);
+ 
++    /* Exclusive creation also rejects an already occupied backup directly. */
++    assert(!CtrSave_CopyFile(sav, aside, NULL));
++    assert((f = fopen(aside, "rb")) != NULL);
++    assert(fread(back, 1, sizeof back, f) == sizeof back && !memcmp(back, data, sizeof data));
++    fclose(f);
++
+     /* an earlier set-aside copy is never overwritten */
+     chmod(sav, 0444);
+     assert(!CtrSave_ReclaimForeign(sav, tmp, aside));
+@@ -53,7 +59,7 @@ int main(void)
+ 
+         snprintf(second, sizeof second, "%s.2", aside);
+         chmod(sav, 0444);
+-        assert(CtrSave_ReclaimForeignNumbered(sav, tmp, aside, used, sizeof used));
++        assert(CtrSave_ReclaimForeignNumbered(sav, tmp, aside, used, sizeof used) == CTR_SAVE_RECLAIM_OK);
+         assert(!strcmp(used, second));
+         assert((f = fopen(sav, "r+b")) != NULL);
+         fclose(f);
+@@ -75,15 +81,88 @@ int main(void)
+     }
+     chmod(aside, 0644);
+ 
+-    /* a failed install leaves the save in place and no residue */
++    /* A failed install keeps both the source and the newly completed backup. */
+     remove(aside);
+     assert(mkdir(tmp, 0700) == 0);           /* the scratch name is a directory */
+     assert(!CtrSave_ReclaimForeign(sav, tmp, aside));
+-    assert(access(aside, F_OK) != 0);
++    assert(access(aside, F_OK) == 0);
+     assert((f = fopen(sav, "rb")) != NULL);
+     assert(fread(back, 1, sizeof back, f) == sizeof back && !memcmp(back, data, sizeof data));
+     fclose(f);
+     rmdir(tmp);
++    remove(aside);
++
++    /* A pre-existing scratch file is neither overwritten nor removed. */
++    put(tmp, "scratch", 7);
++    assert(!CtrSave_ReclaimForeign(sav, tmp, aside));
++    assert((f = fopen(tmp, "rb")) != NULL);
++    assert(fread(back, 1, 7, f) == 7 && !memcmp(back, "scratch", 7));
++    fclose(f);
++    remove(tmp);
++    remove(aside);
++
++    /* All nine backup names occupied: report full and keep every byte. */
++    {
++        char used[256], name[264];
++        for (int n = 1; n <= 9; n++)
++        {
++            if (n == 1) snprintf(name, sizeof name, "%s", aside);
++            else snprintf(name, sizeof name, "%s.%d", aside, n);
++            put(name, "existing", 8);
++        }
++        assert(CtrSave_ReclaimForeignNumbered(sav, tmp, aside, used, sizeof used)
++               == CTR_SAVE_RECLAIM_FULL);
++        assert((f = fopen(sav, "rb")) != NULL);
++        assert(fread(back, 1, sizeof back, f) == sizeof back && !memcmp(back, data, sizeof data));
++        fclose(f);
++        for (int n = 1; n <= 9; n++)
++        {
++            if (n == 1) snprintf(name, sizeof name, "%s", aside);
++            else snprintf(name, sizeof name, "%s.%d", aside, n);
++            assert((f = fopen(name, "rb")) != NULL);
++            assert(fread(back, 1, 8, f) == 8 && !memcmp(back, "existing", 8));
++            fclose(f);
++            remove(name);
++        }
++        assert(access(tmp, F_OK) != 0);
++
++        /* A copy error is not reported as saturation. */
++        put(tmp, "scratch", 7);
++        assert(CtrSave_ReclaimForeignNumbered(sav, tmp, aside, used, sizeof used)
++               == CTR_SAVE_RECLAIM_ERROR);
++        assert((f = fopen(tmp, "rb")) != NULL);
++        assert(fread(back, 1, 7, f) == 7 && !memcmp(back, "scratch", 7));
++        fclose(f);
++        remove(tmp);
++        remove(aside);
++    }
++
++    /* Saturating not-emerald names must not replace the last backup. */
++    {
++        char used[256], name[264];
++        for (int n = 1; n < 100; n++)
++        {
++            if (n == 1) snprintf(name, sizeof name, "%s", aside);
++            else snprintf(name, sizeof name, "%s.%d", aside, n);
++            put(name, "existing", 8);
++        }
++        assert(!CtrSave_SetAside(sav, aside, used, sizeof used) && errno == EEXIST);
++        assert((f = fopen(sav, "rb")) != NULL);
++        assert(fread(back, 1, sizeof back, f) == sizeof back && !memcmp(back, data, sizeof data));
++        fclose(f);
++        for (int n = 1; n < 100; n++)
++        {
++            if (n == 1) snprintf(name, sizeof name, "%s", aside);
++            else snprintf(name, sizeof name, "%s.%d", aside, n);
++            assert((f = fopen(name, "rb")) != NULL);
++            assert(fread(back, 1, 8, f) == 8 && !memcmp(back, "existing", 8));
++            fclose(f);
++            remove(name);
++        }
++        assert(CtrSave_SetAside(sav, aside, used, sizeof used));
++        assert(access(sav, F_OK) != 0);
++        assert(rename(aside, sav) == 0);
++    }
+ 
+     /* missing source */
+     remove(sav);
+diff --git a/docs/EMERALD_EXTENDED_STATUS_2026-11-29.md b/docs/EMERALD_EXTENDED_STATUS_2026-11-29.md
+index 2f8c85f..cec4e44 100644
+--- a/docs/EMERALD_EXTENDED_STATUS_2026-11-29.md
++++ b/docs/EMERALD_EXTENDED_STATUS_2026-11-29.md
+@@ -13,7 +13,7 @@ Branche de travail : `work/ee-lot1-20261129` (base : `fix/thor-runtime-feedback-
+ La cause du « erreur de sauvegarde » est le propriétaire étranger du `.sav` importé. Non confirmé par `port.log` (`debug.txt` absent, aucune écriture faite sur la console).
+ 
+ ## Correctif source (non testé sur Thor)
+-`CtrSave_ReclaimForeign` (`3ds_port/include/3ds_save_reclaim.h`) : sur EACCES/EPERM, copie le `.sav` dans un fichier de l'application, renomme l'original en `emerald3ds.sav.foreign-owner` (jamais écrasé ni supprimé), puis installe la copie. Test hôte `save_reclaim_test` : PASS (WSL gcc, 29/11/2026). Cible `make verify-save-reclaim`.
++Mise à jour : si le `.sav` est lisible mais non inscriptible (EACCES/EPERM), `CtrSave_ReclaimForeignNumbered` copie ses octets vers une sauvegarde créée exclusivement, puis installe une copie temporaire par `rename`. Neuf noms sont disponibles : `emerald3ds.sav.foreign-owner`, puis `.foreign-owner.2` à `.foreign-owner.9`. Ils ne sont jamais remplacés ; à saturation, le port journalise le refus et conserve les fichiers. Une erreur ultérieure peut laisser une nouvelle copie de sauvegarde. Test historique : `save_reclaim_test` PASS (WSL gcc, 29/11/2026), avant les changements ultérieurs ; il ne valide pas ces derniers. Cible : `make verify-save-reclaim`.
+ 
+ ## BLOCKED
+ - APK Dev : VM9501 et WSL `p21-ubuntu` n'ont ni JDK, ni SDK/NDK Android, ni ROM FR. Aucune installation n'est autorisée sans demande. Entrées nécessaires : toolchain Android (ou machine qui la possède) et ROM BPEF livrée par le propriétaire.
+diff --git a/docs/SAVE_RECLAIM_AUDIT.md b/docs/SAVE_RECLAIM_AUDIT.md
+new file mode 100644
+index 0000000..e8979f2
+--- /dev/null
++++ b/docs/SAVE_RECLAIM_AUDIT.md
+@@ -0,0 +1,17 @@
++# Audit des sauvegardes du port
++
++Périmètre : branche `p21/save-reclaim-numbered-20261202`, base `e31aaad` et modifications locales associées.
++
++## Faits établis par lecture
++
++- Une sauvegarde lisible mais non inscriptible passe par `CtrSave_ReclaimForeignNumbered`. Neuf noms existent : la base `.foreign-owner` et les suffixes `.2` à `.9`. Cela ne fait pas dix noms. À saturation, le fichier original et les copies restent en place et un message distinct est journalisé. La sauvegarde reste chargée en mémoire ; un futur échec d'écriture est signalé par `Port_WriteFlash`.
++- Un fichier illisible passe par `SetSaveAside`, sous `.not-emerald` à `.not-emerald.99` : 99 noms. Auparavant, si les 99 étaient occupés, la boucle appelait `rename` sur `.99`, qui pouvait être écrasé. Le correctif ne renomme que vers un nom libre ; à saturation l'original reste en place (errno EEXIST). Un lien physique avait été proposé puis écarté par le coordinateur : non garanti sur le stockage externe Android. Compilation et exécution du test C : gcc, PASS (WSL). Comportement sur console : non mesuré.
++- `Port_WriteFlash` retourne 1 sur erreur d'ouverture, positionnement, écriture, `fflush` ou `fclose`, et 0 seulement après ces contrôles ; le miroir est mis à jour après succès. Les scénarios configurés sans écriture font volontairement exception et ne modifient que le miroir. Il n'y a pas de `fsync` dans cette fonction : un succès ne prouve pas une persistance après coupure. Ce chemin écrit en place et ne fait pas de `rename`.
++- Dans `patches/pokeemerald/0004-platform-layer.patch`, `ProgramFlashByte_DUMMY` et `ProgramFlashSector_DUMMY` retournent la valeur de `Port_WriteFlash`. Le corps de `ProgramFlashSectorAndVerify` et la chaîne complète jusqu'au message de succès ne figurent pas dans les extraits du dépôt. `patches/pokeemerald/0005-port-hooks.patch` montre que `HandleSavingData` retourne 0 après un appel à `WriteSaveSectorOrSlot`, mais son contexte ne permet pas de déduire le comportement de tous les appelants. Une annonce de succès malgré une erreur n'est donc ni démontrée ni exclue.
++- Le remplacement lors du rétablissement vérifie le retour de `rename`, ainsi que les écritures, `fflush`, `fclose` et, sur Android, `fsync` des copies. Les longueurs des deux copies sont comparées ; aucune relecture ne prouve leur égalité octet par octet. La synchronisation du répertoire n'est pas effectuée.
++
++## Message affiché
++
++Le jeu décompilé `src/main_menu.c` n'est pas présent ici. L'extrait `patches/pokeemerald/0090-android-clang.patch`, section `src/main_menu.c`, montre le cas `SAVE_STATUS_NO_FLASH` qui appelle `CreateMainMenuErrorWindow(gJPText_No1MSubCircuit)`. `patches/pokeemerald/0005-port-hooks.patch`, section `src/load_save.c`, relie `gFlashMemoryPresent` à `Port_SaveIsAvailable`. Un refus de mise à l'écart laisse cette disponibilité à faux. La traduction exacte affichée et le lien entre le message observé et ce cas restent à confirmer sur les sources construites. La saturation `foreign-owner`, elle, ne met pas cette disponibilité à faux après un chargement réussi ; on ne peut donc pas lui attribuer ce message par cette seule analyse.
++
++Le fichier `save-unavailable-menu.proposed.patch` est une proposition non appliquée pour le cas `SAVE_STATUS_NO_FLASH`. Elle remplace le texte générique par un message d'indisponibilité. Elle ne signale pas la saturation `foreign-owner` au chargement ; il faudrait une interface d'état spécifique et une vérification des autres branches du menu. Vérifier l'application et l'affichage sur le jeu décompilé avant toute intégration.
+diff --git a/docs/save-unavailable-menu.proposed.patch b/docs/save-unavailable-menu.proposed.patch
+new file mode 100644
+index 0000000..cd8b77c
+--- /dev/null
++++ b/docs/save-unavailable-menu.proposed.patch
+@@ -0,0 +1,19 @@
++diff --git a/src/main_menu.c b/src/main_menu.c
++--- a/src/main_menu.c
+++++ b/src/main_menu.c
++@@ -40,6 +40,7 @@
++ #include "mystery_gift_menu.h"
++ #ifdef PORT_BRIDGE
++ #include "port_platform.h"
+++static const u8 sText_SaveUnavailable[] = _("SAUVEGARDE INDISPONIBLE.\pVERIFIEZ L'ACCES ET LES COPIES.");
++ static const u8 sText_SaveFileNotEmerald[] = _("This save file is not from\nPOKéMON EMERALD.\pIt was set aside, untouched,\nand a new game can be started.");
++ #endif
++ 
++@@ -837,3 +838,7 @@
++                 break;
++             case SAVE_STATUS_NO_FLASH:
+++#ifdef PORT_BRIDGE
+++                CreateMainMenuErrorWindow(sText_SaveUnavailable);
+++#else
++                 CreateMainMenuErrorWindow(gJPText_No1MSubCircuit);
+++#endif
+-- 
+2.43.0
+
