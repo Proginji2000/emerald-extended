@@ -1,4 +1,6 @@
-<h1 align="center">Emerald for Android</h1>
+<h1 align="center">Emerald Extended for Android</h1>
+
+**Scope.** This repository tracks Emerald Extended. Links to `emerald-android` describe related development. Check the target repository and commit before applying build instructions.
 
 <p align="center">
   <strong>Hoenn on two screens, natively on Android.</strong><br>
@@ -21,7 +23,7 @@ new angle, rendered at the device's full resolution.
 
 This is an independent development fork of [Cer0-D/emerald-android](https://github.com/Cer0-D/emerald-android), based on v0.5.0.3. The goal is to extend the original Hoenn adventure with optional quality-of-life features while preserving the vanilla experience and save compatibility. The initial target is the AYN Thor and the French BPEF cartridge.
 
-**Development status — 24 November 2026:** the first local French Android development APK was built, signed and launched on the AYN Thor. Saving is currently a blocker. The latest runtime fixes are not yet qualified on the device. There is no new validated fork release to download.
+**Local test record — 24 November 2026:** the first local French Android development APK was built, signed and launched on the AYN Thor. Saving was blocked in that build. Open runtime pull requests require separate device testing. There is no new validated fork release to download.
 
 | Feature / milestone | Status |
 | :--- | :--- |
